@@ -1,0 +1,263 @@
+# Advent calendar — Dutch content + UI strings.
+
+year: 2026
+
+ui:
+  badge_demo: "Demomodus — alle 24 deuren ontgrendeld"
+  badge_holiday: "Fijne decembermaand van Wombat"
+  hero_title_line1: "Open een deur."
+  hero_accent: "Ontdek"
+  hero_title_line2: "een idee."
+  hero_lead: "Vierentwintig kleine huisjes van de Wombat-community: elke dag één idee — pijlers, controls, tools en manieren om mee te doen. De huisjes openen in december en blijven open zodra hun dag voorbij is."
+  btn_calendar: "Naar de kalender"
+  btn_framework: "Ontdek het framework"
+  hero_note: "Geopende huisjes worden alleen in deze browser onthouden. Geen account, geen tracking."
+  hero_holiday: "Fijne feestdagen van de Wombat-community"
+  month: "december"
+  board_sub: "Elk huisje opent om middernacht lokale tijd en blijft open zodra zijn dag voorbij is. Je klikken worden in deze browser onthouden."
+  opened_word: "geopend"
+  demo_chip: "Demo"
+  open_all: "Alles openen"
+  reset: "Resetten"
+  noscript: "De kalender heeft JavaScript nodig om de huisjes te openen. Elk idee erachter linkt naar een pagina die ook via de navigatie bereikbaar is."
+  how_title: "Zo werkt de kalender."
+  how_1_title: "Eén huisje per dag"
+  how_1_desc: "Elk huisje opent op zijn decemberdag, om middernacht lokale tijd. Een dag gemist? Het blijft open — de kalender haalt het voor je in."
+  how_2_title: "Elke deur leidt verder"
+  how_2_desc: "Niets achter een deur is een doodlopende weg. Elk idee verwijst naar de pijler, control, tool of pagina met de echte details."
+  how_3_title: "Niets verlaat je browser"
+  how_3_desc: "Welke huisjes je hebt geopend, wordt opgeslagen in <code>localStorage</code> op dit apparaat. Geen account, geen server, geen analytics-event."
+  cta_title: "De kalender eindigt. Het framework niet."
+  cta_lead: "Wombat is Apache-2.0, communitygedreven en open ontwikkeld. Begin met één pijler, scan één workload of sluit je aan bij de volgende RFC."
+  cta_primary: "Start met WOMBATpass"
+  cta_docs: "Documentatie"
+  cta_contribute: "Bijdragen"
+  cta_holiday: "Tot in januari"
+  modal_close: "Deur sluiten"
+  modal_title_fallback: "Deur"
+  intro_kicker: "Fijne decembermaand van Wombat"
+  intro_title: "Kersttijd bij Wombat."
+  intro_body: "De adventskalender is open — vierentwintig kleine huisjes, elke dag één idee tot kerstavond. Eerdere deurtjes blijven open, zodat er tijdens de feestdagen niets verloren gaat. Namens de hele Wombat-community: fijne en vredevolle feestdagen."
+  intro_open: "Kalender openen"
+  intro_close: "Sluiten"
+  intro_note: "Tot in januari"
+  intro_close_aria: "Groet sluiten"
+  js:
+    locked: "Vergrendeld"
+    open: "Open"
+    opened: "Geopend"
+    today: "Vandaag"
+    modal_day: "{day} december"
+    aria_door: "Deur {day}, {state}. {title}"
+    aria_opens: "Opent op {date}."
+    announce_locked: "Deur {day} opent op {date}."
+    announce_openall: "Demomodus: alle deuren zijn open."
+    announce_reset: "Kalender gereset."
+
+doors:
+  - day: 1
+    title: "Acht pijlers, één framework"
+    body: >-
+      Beveiliging, kostenoptimalisatie, performance-efficiëntie,
+      betrouwbaarheid, operationele excellentie, duurzaamheid, soevereiniteit
+      en agentic — acht pijlers, elk met eigen controls en bewijseisen. Elke
+      bevinding hoort bij precies één ervan.
+    link: /saeulen/
+    link_label: "Bekijk de acht pijlers"
+
+  - day: 2
+    title: "De rekening is een architectuursignaal"
+    body: >-
+      Kostenoptimalisatie kijkt naar verspilling, onbenutte capaciteit en
+      rightsizing — niet om minder uit te geven, maar om te zien waar de
+      architectuur niet meer bij de vraag past.
+    link: /pillars/cost-optimization/
+    link_label: "Lees de pijler Kosten"
+
+  - day: 3
+    title: "Recht op de werkelijke belasting"
+    body: >-
+      Performance-efficiëntie gaat over schalen, caching en workloadplaatsing.
+      Het doel is meetbare ruimte, geen capaciteit op de gok.
+    link: /pillars/performance-efficiency/
+    link_label: "Lees de pijler Performance"
+
+  - day: 4
+    title: "Ga uit van de storing"
+    body: >-
+      Betrouwbaarheid gaat over herstel: back-ups, multi-zone-ontwerp, health
+      checks en duidelijke degradatiepaden. Wombat vraagt hoe een workload
+      zich gedraagt wanneer een component wegvalt.
+    link: /pillars/reliability/
+    link_label: "Lees de pijler Betrouwbaarheid"
+
+  - day: 5
+    title: "Runbooks zijn ook code"
+    body: >-
+      Operationele excellentie omvat monitoring, alarmering, automatisering en
+      change management. Een alert zonder runbook telt als een gat.
+    link: /pillars/operational-excellence/
+    link_label: "Lees de pijler Operationele excellentie"
+
+  - day: 6
+    title: "Efficiëntie is een klimaatkeuze"
+    body: >-
+      Duurzaamheid kijkt naar resourcegebruik, regiokeuze en CO2-bewust
+      ontwerp. Uitzetten wat je niet gebruikt is de goedkoopste optimalisatie.
+    link: /pillars/sustainability/
+    link_label: "Lees de pijler Duurzaamheid"
+
+  - day: 7
+    title: "Ken je uitweg"
+    body: >-
+      Soevereiniteit gaat over dataresidentie, leveranciersafhankelijkheid en
+      portabiliteit. De ongemakkelijke vraag: als deze leverancier morgen zijn
+      voorwaarden wijzigt, wat werkt dan nog?
+    link: /pillars/sovereign/
+    link_label: "Lees de pijler Soevereiniteit"
+
+  - day: 8
+    title: "AI-hulp met beleid eraan vast"
+    body: >-
+      Agentic is de nieuwe pijler van Wombat: AI-ondersteuning voor reviews,
+      remediatie en operations, gebonden aan dezelfde controls en bewijseisen
+      als al het andere.
+    link: /pillars/agentic/
+    link_label: "Lees de pijler Agentic"
+
+  - day: 9
+    title: "Elke bevinding heeft een ID"
+    body: >-
+      De controllbibliotheek is de eenheid van bewijs. Elke control heeft een
+      code zoals WAF-SEC-010, een pijler, een leveranciersmapping en een
+      automatiseerbare check.
+    link: /controls/
+    link_label: "Bekijk de controls"
+
+  - day: 10
+    title: "Zie waar frameworks overlappen"
+    body: >-
+      De vergelijkingspagina zet Wombat naast de bekende cloudframeworks,
+      zodat je ziet wat je hergebruikt en wat je toevoegt — in plaats van je
+      bestaande proces te vervangen.
+    link: /comparison/
+    link_label: "Vergelijk de frameworks"
+
+  - day: 11
+    title: "Een checklist zegt wat, niet waarom"
+    body: >-
+      Waarom niet gewoon een leverancierschecklist, een spreadsheet of het
+      framework dat je al hebt? De why-not-pagina beantwoordt die bezwaren
+      direct.
+    link: /why-not/
+    link_label: "Lees de eerlijke bezwaren"
+
+  - day: 12
+    title: "Beslissingen laten een spoor achter"
+    body: >-
+      Wijzigingen aan het framework lopen via publieke RFC's. Je kunt elk
+      voorstel lezen, erop reageren en het volgen tot het changelog-item dat
+      het opleverde.
+    link: /rfc/
+    link_label: "Open de RFC-tracker"
+
+  - day: 13
+    title: "Woorden betekenen hier hetzelfde"
+    body: >-
+      Soevereiniteit, control, bewijs, gat — de glossary legt de begrippen
+      vast, zodat een bevinding in een designreview, audit en pipeline hetzelfde
+      betekent.
+    link: /glossary/
+    link_label: "Open de glossary"
+
+  - day: 14
+    title: "Beoordeel zelf een workload"
+    body: >-
+      WOMBATpass is de open CLI: hij scant je infrastructure as code, toetst
+      die aan de controls en levert een resultaat dat je kunt versioneren,
+      vergelijken en delen.
+    link: /wombatpass/
+    link_label: "Maak kennis met WOMBATpass"
+
+  - day: 15
+    title: "Van nul naar een eerste scan"
+    body: >-
+      De installatiegids behandelt de CLI, server, dashboard en
+      container-images, met kopieer-en-plakcommando's per platform.
+    link: /wombatpass-install/
+    link_label: "Lees de installatiegids"
+
+  - day: 16
+    title: "Compliance bij elke pull request"
+    body: >-
+      De GitHub Action draait WOMBATpass in CI voor Terraform, Bicep, CDK of
+      Pulumi en kan de build laten stoppen bij beleidsschendingen.
+    link: /wombatpass-action/
+    link_label: "Bekijk de GitHub Action"
+
+  - day: 17
+    title: "Vraag het je infrastructuur"
+    body: >-
+      De MCP-bridge stelt WOMBATpass-resultaten en endpoints beschikbaar als
+      tools voor AI-assistenten, zodat een agent een run kan opzoeken in
+      plaats van te gokken.
+    link: /wombatpass-mcp/
+    link_label: "Bekijk de MCP-bridge"
+
+  - day: 18
+    title: "Deel het resultaat, niet alleen het cijfer"
+    body: >-
+      De scorecard maakt van een WOMBATpass-run een afbeelding van 1200×630,
+      een README-badge en kopieerbare snippets. Alles gebeurt in je browser.
+    link: /wombatpass/scorecard/
+    link_label: "Maak een scorecard"
+
+  - day: 19
+    title: "Niets verandert stilletjes"
+    body: >-
+      Elke frameworkrelease, scoringwijziging en nieuwe control komt in de
+      changelog terecht, met een link naar de RFC of pull request die eraan
+      ten grondslag lag.
+    link: /changelog/
+    link_label: "Lees de changelog"
+
+  - day: 20
+    title: "Zie wat er komt"
+    body: >-
+      De roadmap laat zien wat gepland is, wat loopt en wat nog open staat voor
+      discussie. Het is een plan, geen belofte — en hij is openbaar.
+    link: /roadmap/
+    link_label: "Bekijk de roadmap"
+
+  - day: 21
+    title: "Veldnotities, geen marketing"
+    body: >-
+      De blog verzamelt technische artikelen en ervaringsverhalen van mensen
+      die Wombat in echte omgevingen gebruiken.
+    link: /blog/
+    link_label: "Lees de blog"
+
+  - day: 22
+    title: "Je staat er niet alleen voor"
+    body: >-
+      Conferenties, Slack en GitHub Discussions zijn de plekken waar het
+      framework wordt bediscussieerd, verbeterd en uitgelegd. Neem een vraag
+      mee.
+    link: /conferences/
+    link_label: "Vind de community"
+
+  - day: 23
+    title: "De beste control is degene die je zelf schreef"
+    body: >-
+      Bijdragen omvat RFC's, controlvoorstellen, documentatiefixes en code.
+      Kleine, gerichte pull requests zijn welkom.
+    link: /contributing/
+    link_label: "Zo kun je bijdragen"
+
+  - day: 24
+    title: "Een laatste huisje"
+    body: >-
+      Vierentwintig ideeën, één open framework. Wat je ook bouwt tijdens de
+      feestdagen: blijf soeverein, blijf meetbaar — en vertel ons wat je vindt.
+    link: /stay-updated/
+    link_label: "Volg de volgende release"

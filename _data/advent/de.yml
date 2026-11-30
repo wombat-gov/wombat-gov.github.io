@@ -1,0 +1,265 @@
+# Advent calendar — German content + UI strings.
+
+year: 2026
+
+ui:
+  badge_demo: "Demo-Modus — alle 24 Türen freigeschaltet"
+  badge_holiday: "Frohe Adventszeit von Wombat"
+  hero_title_line1: "Öffne eine Tür."
+  hero_accent: "Entdecke"
+  hero_title_line2: "eine Idee."
+  hero_lead: "Vierundzwanzig kleine Häuser aus der Wombat-Community: jeden Tag eine Idee — Säulen, Controls, Werkzeuge und Wege, mitzumachen. Die Häuser öffnen sich im Dezember und bleiben offen, wenn ihr Tag vorbei ist."
+  btn_calendar: "Zum Kalender"
+  btn_framework: "Framework entdecken"
+  hero_note: "Geöffnete Häuser werden nur in diesem Browser gespeichert. Kein Konto, kein Tracking."
+  hero_holiday: "Schöne Feiertage von der Wombat-Community"
+  month: "Dezember"
+  board_sub: "Jedes Haus öffnet um Mitternacht Ortszeit und bleibt offen, wenn sein Tag vorbei ist. Deine Klicks werden in diesem Browser gespeichert."
+  opened_word: "geöffnet"
+  demo_chip: "Demo"
+  open_all: "Alle öffnen"
+  reset: "Zurücksetzen"
+  noscript: "Der Kalender benötigt JavaScript, um seine Häuser zu öffnen. Jede Idee dahinter verlinkt auf eine Seite, die auch über die Navigation erreichbar ist."
+  how_title: "So funktioniert der Kalender."
+  how_1_title: "Ein Haus pro Tag"
+  how_1_desc: "Jedes Haus öffnet an seinem Dezembertag, um Mitternacht Ortszeit. Einen Tag verpasst? Es bleibt offen — der Kalender holt für dich auf."
+  how_2_title: "Jede Tür führt weiter"
+  how_2_desc: "Nichts hinter einer Tür ist eine Sackgasse. Jede Idee verweist auf die Säule, den Control, das Tool oder die Seite mit den echten Details."
+  how_3_title: "Nichts verlässt deinen Browser"
+  how_3_desc: "Welche Häuser du geöffnet hast, wird in <code>localStorage</code> auf diesem Gerät gespeichert. Kein Konto, kein Server, kein Analytics-Event."
+  cta_title: "Der Kalender endet. Das Framework nicht."
+  cta_lead: "Wombat ist Apache-2.0, community-getrieben und offen entwickelt. Starte mit einer Säule, scanne eine Workload oder bring dich im nächsten RFC ein."
+  cta_primary: "Mit WOMBATpass starten"
+  cta_docs: "Dokumentation"
+  cta_contribute: "Mitmachen"
+  cta_holiday: "Bis Januar"
+  modal_close: "Haus schließen"
+  modal_title_fallback: "Haus"
+  intro_kicker: "Frohe Adventszeit von Wombat"
+  intro_title: "Weihnachtszeit bei Wombat."
+  intro_body: "Der Adventskalender ist offen — vierundzwanzig kleine Häuser, jeden Tag eine Idee bis Heiligabend. Vergangene Türen bleiben offen, damit über die Feiertage nichts verloren geht. Von uns allen in der Wombat-Community: eine friedliche und fröhliche Weihnachtszeit."
+  intro_open: "Kalender öffnen"
+  intro_close: "Schließen"
+  intro_note: "Bis Januar"
+  intro_close_aria: "Begrüßung schließen"
+  js:
+    locked: "Gesperrt"
+    open: "Offen"
+    opened: "Geöffnet"
+    today: "Heute"
+    modal_day: "{day}. Dezember"
+    aria_door: "Haus {day}, {state}. {title}"
+    aria_opens: "Öffnet am {date}."
+    announce_locked: "Haus {day} öffnet am {date}."
+    announce_openall: "Demo-Modus: Alle Häuser sind offen."
+    announce_reset: "Kalender zurückgesetzt."
+
+doors:
+  - day: 1
+    title: "Acht Säulen, ein Framework"
+    body: >-
+      Sicherheit, Kostenoptimierung, Leistungseffizienz, Zuverlässigkeit,
+      Operative Exzellenz, Nachhaltigkeit, Souveränität und Agentic — acht
+      Säulen mit eigenen Controls und Evidenzanforderungen. Jeder Befund
+      gehört genau zu einer von ihnen.
+    link: /saeulen/
+    link_label: "Die acht Säulen ansehen"
+
+  - day: 2
+    title: "Die Rechnung ist ein Architektursignal"
+    body: >-
+      Kostenoptimierung betrachtet Verschwendung, Leerlauf und Rightsizing —
+      nicht um billiger zu sein, sondern um zu sehen, wo die Architektur nicht
+      mehr zur Nachfrage passt.
+    link: /pillars/cost-optimization/
+    link_label: "Die Kostenoptimierungs-Säule lesen"
+
+  - day: 3
+    title: "Rechtzeitig richtig dimensionieren"
+    body: >-
+      Leistungseffizienz umfasst Skalierung, Caching und Workload-Platzierung.
+      Ziel ist messbarer Spielraum, nicht Kapazität auf Verdacht.
+    link: /pillars/performance-efficiency/
+    link_label: "Die Leistungseffizienz-Säule lesen"
+
+  - day: 4
+    title: "Geh vom Ausfall aus"
+    body: >-
+      Zuverlässigkeit bedeutet Wiederherstellung: Backups, Multi-Zone-Design,
+      Health Checks und klare Degradationspfade. Wombat fragt, wie sich eine
+      Workload verhält, wenn eine Komponente verschwindet.
+    link: /pillars/reliability/
+    link_label: "Die Zuverlässigkeits-Säule lesen"
+
+  - day: 5
+    title: "Runbooks sind auch Code"
+    body: >-
+      Operative Exzellenz umfasst Monitoring, Alarmierung, Automatisierung und
+      Change-Management. Ein Alarm ohne Runbook zählt als Lücke.
+    link: /pillars/operational-excellence/
+    link_label: "Die Exzellenz-Säule lesen"
+
+  - day: 6
+    title: "Effizienz ist eine Klimaentscheidung"
+    body: >-
+      Nachhaltigkeit betrachtet Ressourcennutzung, Regionswahl und
+      CO2-bewusste Architektur. Abschalten, was man nicht braucht, ist die
+      günstigste Optimierung.
+    link: /pillars/sustainability/
+    link_label: "Die Nachhaltigkeits-Säule lesen"
+
+  - day: 7
+    title: "Kenne deinen Ausstiegspfad"
+    body: >-
+      Souveränität umfasst Datenresidenz, Anbieterabhängigkeit und
+      Portabilität. Die unbequeme Frage: Wenn dieser Anbieter morgen seine
+      Bedingungen ändert, was würde noch funktionieren?
+    link: /pillars/sovereign/
+    link_label: "Die Souveränitäts-Säule lesen"
+
+  - day: 8
+    title: "KI-Hilfe mit angehängten Policies"
+    body: >-
+      Agentic ist Wombats neue Säule: KI-Unterstützung für Reviews,
+      Remediation und Betrieb — gebunden an dieselben Controls und
+      Evidenzanforderungen wie alles andere.
+    link: /pillars/agentic/
+    link_label: "Die Agentic-Säule lesen"
+
+  - day: 9
+    title: "Jeder Befund hat eine ID"
+    body: >-
+      Die Control-Bibliothek ist die Einheit der Evidenz. Jeder Control hat
+      einen Code wie WAF-SEC-010, eine Säule, ein Anbieter-Mapping und einen
+      automatisierbaren Check.
+    link: /controls/
+    link_label: "Controls durchsuchen"
+
+  - day: 10
+    title: "Sieh, wo Frameworks sich überschneiden"
+    body: >-
+      Die Vergleichsseite stellt Wombat den bekannten Cloud-Frameworks
+      gegenüber, damit du siehst, was du übernehmen und was du ergänzen
+      kannst — statt deinen Prozess zu ersetzen.
+    link: /comparison/
+    link_label: "Frameworks vergleichen"
+
+  - day: 11
+    title: "Eine Checkliste sagt was, nicht warum"
+    body: >-
+      Warum nicht einfach eine Anbieter-Checkliste, eine Tabellenkalkulation
+      oder das Framework, das du schon hast? Die Warum-nicht-Seite beantwortet
+      diese Einwände direkt.
+    link: /why-not/
+    link_label: "Die ehrlichen Einwände lesen"
+
+  - day: 12
+    title: "Entscheidungen hinterlassen Spuren"
+    body: >-
+      Framework-Änderungen laufen über öffentliche RFCs. Du kannst jeden
+      offenen Vorschlag lesen, kommentieren und bis zum Changelog-Eintrag
+      verfolgen.
+    link: /rfc/
+    link_label: "RFC-Tracker öffnen"
+
+  - day: 13
+    title: "Wörter bedeuten hier dasselbe"
+    body: >-
+      Souveränität, Control, Evidenz, Lücke — das Glossar legt die Begriffe
+      fest, damit ein Befund im Design-Review, im Audit und in der Pipeline
+      dasselbe bedeutet.
+    link: /glossary/
+    link_label: "Glossar öffnen"
+
+  - day: 14
+    title: "Bewerte eine Workload selbst"
+    body: >-
+      WOMBATpass ist die offene CLI: Sie scannt deine Infrastructure as Code,
+      prüft sie gegen die Controls und erzeugt ein Ergebnis, das du
+      versionieren, vergleichen und teilen kannst.
+    link: /wombatpass/
+    link_label: "WOMBATpass entdecken"
+
+  - day: 15
+    title: "Von null zum ersten Scan"
+    body: >-
+      Die Installationsanleitung deckt CLI, Server, Dashboard und
+      Container-Images ab — mit Copy-Paste-Befehlen für jede Plattform.
+    link: /wombatpass-install/
+    link_label: "Installationsanleitung lesen"
+
+  - day: 16
+    title: "Compliance bei jedem Pull Request"
+    body: >-
+      Die GitHub Action führt WOMBATpass in CI für Terraform, Bicep, CDK oder
+      Pulumi aus und kann den Build bei Policy-Verstößen stoppen.
+    link: /wombatpass-action/
+    link_label: "Die GitHub Action ansehen"
+
+  - day: 17
+    title: "Frag deine Infrastruktur"
+    body: >-
+      Die MCP-Bridge stellt WOMBATpass-Ergebnisse und Endpunkte als Werkzeuge
+      für KI-Assistenten bereit, damit ein Agent einen Lauf nachschlagen kann,
+      statt zu raten.
+    link: /wombatpass-mcp/
+    link_label: "Die MCP-Bridge ansehen"
+
+  - day: 18
+    title: "Teile das Ergebnis, nicht nur die Zahl"
+    body: >-
+      Die Scorecard macht aus einem WOMBATpass-Lauf ein 1200×630-Bild, ein
+      README-Badge und Copy-Paste-Snippets. Sie läuft vollständig in deinem
+      Browser.
+    link: /wombatpass/scorecard/
+    link_label: "Scorecard erstellen"
+
+  - day: 19
+    title: "Nichts ändert sich still"
+    body: >-
+      Jedes Framework-Release, jede Scoring-Änderung und jeder neue Control
+      landet im Changelog mit Link zum RFC oder Pull Request, der sie
+      ausgelöst hat.
+    link: /changelog/
+    link_label: "Changelog lesen"
+
+  - day: 20
+    title: "Sieh, was kommt"
+    body: >-
+      Die Roadmap zeigt, was geplant ist, was in Arbeit ist und was noch zur
+      Diskussion steht. Sie ist ein Plan, kein Versprechen — und öffentlich.
+    link: /roadmap/
+    link_label: "Roadmap ansehen"
+
+  - day: 21
+    title: "Feldnotizen statt Marketing"
+    body: >-
+      Der Blog sammelt technische Artikel und Erfahrungsberichte von Leuten,
+      die Wombat in echten Umgebungen einsetzen.
+    link: /blog/
+    link_label: "Blog lesen"
+
+  - day: 22
+    title: "Du bist damit nicht allein"
+    body: >-
+      Konferenzen, Slack und GitHub Discussions sind der Ort, an dem das
+      Framework diskutiert, verbessert und erklärt wird. Bring eine Frage mit.
+    link: /conferences/
+    link_label: "Community finden"
+
+  - day: 23
+    title: "Der beste Control ist der, den du geschrieben hast"
+    body: >-
+      Mitmachen umfasst RFCs, Control-Vorschläge, Doku-Fixes und Code. Kleine,
+      fokussierte Pull Requests sind willkommen.
+    link: /contributing/
+    link_label: "So kannst du beitragen"
+
+  - day: 24
+    title: "Ein letztes Haus"
+    body: >-
+      Vierundzwanzig Ideen, ein offenes Framework. Was immer du über die
+      Feiertage baust: bleib souverän, bleib messbar — und erzähl uns, was du
+      findest.
+    link: /stay-updated/
+    link_label: "Dem nächsten Release folgen"

@@ -1,0 +1,29 @@
+{%- include lang-vars.html -%}
+{%- assign intro_data = site.data.advent[lang] | default: site.data.advent.en -%}
+{%- if intro_data -%}
+{%- assign intro_ui = intro_data.ui -%}
+<div class="adv-intro" data-adv-intro data-year="{{ intro_data.year }}" hidden>
+  <div class="adv-intro__overlay" data-adv-intro-close></div>
+  <div class="adv-intro__card" role="dialog" aria-modal="true" aria-labelledby="adv-intro-title">
+    <button class="adv-intro__close" type="button" data-adv-intro-close aria-label="{{ intro_ui.intro_close_aria }}">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+    <svg class="adv-intro__star" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+      <path d="m12 2.6 2.9 6.1 6.6.9-4.8 4.7 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6-4.8-4.7 6.6-.9Z" fill="currentColor"/>
+    </svg>
+    <p class="adv-intro__kicker">{{ intro_ui.intro_kicker }}</p>
+    <h2 class="adv-intro__title" id="adv-intro-title">{{ intro_ui.intro_title }}</h2>
+    <p class="adv-intro__body">{{ intro_ui.intro_body }}</p>
+    <div class="adv-intro__actions">
+      <a class="wf6-btn wf6-btn--pill" href="{% if page.ref == 'advent' %}#calendar{% else %}{{ lang_prefix | append: '/advent/' | relative_url }}{% endif %}" data-adv-intro-open>
+        {{ intro_ui.intro_open }}
+        <span class="wf6-btn__arrow" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+        </span>
+      </a>
+      <button class="wf6-btn wf6-btn--line" type="button" data-adv-intro-close>{{ intro_ui.intro_close }}</button>
+    </div>
+    <p class="adv-intro__note"><span aria-hidden="true">★</span> {{ intro_ui.intro_note }} <span aria-hidden="true">★</span></p>
+  </div>
+</div>
+{%- endif -%}

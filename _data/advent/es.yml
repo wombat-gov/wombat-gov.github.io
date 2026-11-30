@@ -1,0 +1,267 @@
+# Advent calendar — Spanish content + UI strings.
+
+year: 2026
+
+ui:
+  badge_demo: "Modo demo — las 24 puertas desbloqueadas"
+  badge_holiday: "Feliz diciembre de parte de Wombat"
+  hero_title_line1: "Abre una puerta."
+  hero_accent: "Descubre"
+  hero_title_line2: "una idea."
+  hero_lead: "Veinticuatro casitas de la comunidad Wombat: una idea cada día — pilares, controles, herramientas y formas de participar. Las casas se abren en diciembre y permanecen abiertas cuando su día ha pasado."
+  btn_calendar: "Ir al calendario"
+  btn_framework: "Explorar el framework"
+  hero_note: "Las casas abiertas se recuerdan solo en este navegador. Sin cuenta, sin seguimiento."
+  hero_holiday: "Felices fiestas de la comunidad Wombat"
+  month: "diciembre"
+  board_sub: "Cada casa se abre a medianoche, hora local, y permanece abierta cuando su día ha pasado. Tus clics se recuerdan en este navegador."
+  opened_word: "abiertos"
+  demo_chip: "Demo"
+  open_all: "Abrir todas"
+  reset: "Restablecer"
+  noscript: "El calendario necesita JavaScript para abrir sus casas. Cada idea enlaza a una página a la que también se puede llegar desde la navegación."
+  how_title: "Cómo funciona el calendario."
+  how_1_title: "Una casa por día"
+  how_1_desc: "Cada casa se abre en su día de diciembre, a medianoche hora local. ¿Te perdiste un día? Sigue abierta: el calendario se pone al día por ti."
+  how_2_title: "Cada puerta lleva más lejos"
+  how_2_desc: "Nada tras una puerta es un callejón sin salida. Cada idea apunta al pilar, control, herramienta o página donde están los detalles reales."
+  how_3_title: "Nada sale de tu navegador"
+  how_3_desc: "Las casas que has abierto se guardan en <code>localStorage</code> en este dispositivo. Sin cuenta, sin servidor, sin eventos de analítica."
+  cta_title: "El calendario termina. El framework no."
+  cta_lead: "Wombat es Apache-2.0, impulsado por la comunidad y desarrollado en abierto. Empieza por un pilar, analiza una carga de trabajo o únete al próximo RFC."
+  cta_primary: "Empezar con WOMBATpass"
+  cta_docs: "Documentación"
+  cta_contribute: "Contribuir"
+  cta_holiday: "Nos vemos en enero"
+  modal_close: "Cerrar la puerta"
+  modal_title_fallback: "Puerta"
+  intro_kicker: "Feliz diciembre de parte de Wombat"
+  intro_title: "Es Navidad en Wombat."
+  intro_body: "El calendario de adviento está abierto: veinticuatro casitas, una idea al día hasta Nochebuena. Las puertas pasadas siguen abiertas para que nada se pierda en las fiestas. De parte de toda la comunidad Wombat: felices y tranquilas fiestas."
+  intro_open: "Abrir el calendario"
+  intro_close: "Cerrar"
+  intro_note: "Nos vemos en enero"
+  intro_close_aria: "Cerrar el saludo"
+  js:
+    locked: "Bloqueado"
+    open: "Abierto"
+    opened: "Abierto"
+    today: "Hoy"
+    modal_day: "{day} de diciembre"
+    aria_door: "Puerta {day}, {state}. {title}"
+    aria_opens: "Se abre el {date}."
+    announce_locked: "La puerta {day} se abre el {date}."
+    announce_openall: "Modo demo: todas las puertas están abiertas."
+    announce_reset: "Calendario restablecido."
+
+doors:
+  - day: 1
+    title: "Ocho pilares, un framework"
+    body: >-
+      Seguridad, optimización de costes, eficiencia del rendimiento,
+      fiabilidad, excelencia operativa, sostenibilidad, soberanía y agéntica —
+      ocho pilares, cada uno con sus controles y requisitos de evidencia. Cada
+      hallazgo pertenece exactamente a uno de ellos.
+    link: /saeulen/
+    link_label: "Ver los ocho pilares"
+
+  - day: 2
+    title: "La factura es una señal de arquitectura"
+    body: >-
+      La optimización de costes analiza el desperdicio, la capacidad inactiva
+      y el rightsizing — no para gastar menos, sino para ver dónde la
+      arquitectura dejó de ajustarse a la demanda.
+    link: /pillars/cost-optimization/
+    link_label: "Leer el pilar de Costes"
+
+  - day: 3
+    title: "Dimensionar para la carga real"
+    body: >-
+      La eficiencia del rendimiento cubre el escalado, la caché y la ubicación
+      de cargas de trabajo. El objetivo es margen medible, no capacidad
+      esperada.
+    link: /pillars/performance-efficiency/
+    link_label: "Leer el pilar de Rendimiento"
+
+  - day: 4
+    title: "Supón que el fallo ocurrirá"
+    body: >-
+      La fiabilidad trata de la recuperación: copias de seguridad, diseño
+      multizona, comprobaciones de estado y rutas de degradación claras.
+      Wombat pregunta cómo se comporta una carga cuando desaparece un
+      componente.
+    link: /pillars/reliability/
+    link_label: "Leer el pilar de Fiabilidad"
+
+  - day: 5
+    title: "Los runbooks también son código"
+    body: >-
+      La excelencia operativa cubre monitorización, alertas, automatización y
+      gestión del cambio. Una alerta sin runbook cuenta como una carencia.
+    link: /pillars/operational-excellence/
+    link_label: "Leer el pilar de Excelencia operativa"
+
+  - day: 6
+    title: "La eficiencia es una decisión climática"
+    body: >-
+      El pilar de Sostenibilidad analiza el uso de recursos, la elección de
+      región y el diseño consciente del carbono. Apagar lo que no se usa es la
+      optimización más barata.
+    link: /pillars/sustainability/
+    link_label: "Leer el pilar de Sostenibilidad"
+
+  - day: 7
+    title: "Conoce tu vía de salida"
+    body: >-
+      La soberanía cubre la residencia de datos, la dependencia de proveedores
+      y la portabilidad. La pregunta incómoda: si este proveedor cambiara sus
+      condiciones mañana, ¿qué seguiría funcionando?
+    link: /pillars/sovereign/
+    link_label: "Leer el pilar de Soberanía"
+
+  - day: 8
+    title: "IA con las políticas adjuntas"
+    body: >-
+      Agéntica es el nuevo pilar de Wombat: asistencia de IA para revisiones,
+      remediación y operaciones, sujeta a los mismos controles y requisitos de
+      evidencia que todo lo demás.
+    link: /pillars/agentic/
+    link_label: "Leer el pilar Agéntico"
+
+  - day: 9
+    title: "Cada hallazgo tiene un ID"
+    body: >-
+      La biblioteca de controles es la unidad de evidencia. Cada control tiene
+      un código como WAF-SEC-010, un pilar, un mapeo de proveedor y una
+      comprobación automatizable.
+    link: /controls/
+    link_label: "Explorar los controles"
+
+  - day: 10
+    title: "Ver dónde se solapan los frameworks"
+    body: >-
+      La página de comparación sitúa a Wombat frente a los frameworks cloud
+      conocidos, para ver qué reutilizar y qué añadir — en lugar de reemplazar
+      el proceso que ya tienes.
+    link: /comparison/
+    link_label: "Comparar los frameworks"
+
+  - day: 11
+    title: "Una checklist dice qué, no por qué"
+    body: >-
+      ¿Por qué no usar simplemente una checklist de proveedor, una hoja de
+      cálculo o el framework que ya tienes? La página de por qué no responde
+      directamente a esas objeciones.
+    link: /why-not/
+    link_label: "Leer las objeciones honestas"
+
+  - day: 12
+    title: "Las decisiones dejan rastro"
+    body: >-
+      Los cambios del framework pasan por RFC públicas. Puedes leer cada
+      propuesta, comentarla y seguirla hasta la entrada del changelog que
+      produjo.
+    link: /rfc/
+    link_label: "Abrir el seguimiento de RFC"
+
+  - day: 13
+    title: "Las palabras significan lo mismo aquí"
+    body: >-
+      Soberanía, control, evidencia, brecha — el glosario fija el vocabulario
+      para que un hallazgo signifique lo mismo en una revisión de diseño, una
+      auditoría y una ejecución de pipeline.
+    link: /glossary/
+    link_label: "Abrir el glosario"
+
+  - day: 14
+    title: "Puntúa tú mismo una carga de trabajo"
+    body: >-
+      WOMBATpass es la CLI abierta: escanea tu infraestructura como código, la
+      contrasta con los controles y genera un resultado que puedes versionar,
+      comparar y compartir.
+    link: /wombatpass/
+    link_label: "Conocer WOMBATpass"
+
+  - day: 15
+    title: "De cero al primer escaneo"
+    body: >-
+      La guía de instalación cubre la CLI, el servidor, el panel y las imágenes
+      de contenedor, con comandos para copiar y pegar en cada plataforma.
+    link: /wombatpass-install/
+    link_label: "Leer la guía de instalación"
+
+  - day: 16
+    title: "Cumplimiento en cada pull request"
+    body: >-
+      La GitHub Action ejecuta WOMBATpass en CI para Terraform, Bicep, CDK o
+      Pulumi, y puede hacer fallar el build ante violaciones de políticas.
+    link: /wombatpass-action/
+    link_label: "Ver la GitHub Action"
+
+  - day: 17
+    title: "Pregúntale a tu infraestructura"
+    body: >-
+      El puente MCP expone los resultados y endpoints de WOMBATpass como
+      herramientas para asistentes de IA, para que un agente consulte una
+      ejecución en lugar de adivinar.
+    link: /wombatpass-mcp/
+    link_label: "Ver el puente MCP"
+
+  - day: 18
+    title: "Comparte el resultado, no solo el número"
+    body: >-
+      La scorecard convierte una ejecución de WOMBATpass en una imagen de
+      1200×630, una insignia para el README y fragmentos para copiar. Todo se
+      ejecuta en tu navegador.
+    link: /wombatpass/scorecard/
+    link_label: "Crear una scorecard"
+
+  - day: 19
+    title: "Nada cambia en silencio"
+    body: >-
+      Cada release del framework, cambio de scoring y nuevo control llega al
+      changelog con un enlace a la RFC o pull request que lo originó.
+    link: /changelog/
+    link_label: "Leer el changelog"
+
+  - day: 20
+    title: "Ver lo que viene"
+    body: >-
+      La hoja de ruta muestra lo planificado, lo que está en marcha y lo que
+      sigue abierto a debate. Es un plan, no una promesa — y es público.
+    link: /roadmap/
+    link_label: "Ver la hoja de ruta"
+
+  - day: 21
+    title: "Notas de campo, no marketing"
+    body: >-
+      El blog reúne artículos técnicos y experiencias de personas que usan
+      Wombat en entornos reales.
+    link: /blog/
+    link_label: "Leer el blog"
+
+  - day: 22
+    title: "No estás solo en esto"
+    body: >-
+      Las conferencias, Slack y GitHub Discussions son donde el framework se
+      debate, se mejora y se explica. Trae una pregunta.
+    link: /conferences/
+    link_label: "Encontrar la comunidad"
+
+  - day: 23
+    title: "El mejor control es el que escribiste tú"
+    body: >-
+      Contribuir cubre RFC, propuestas de controles, correcciones de
+      documentación y código. Las pull requests pequeñas y centradas son
+      bienvenidas.
+    link: /contributing/
+    link_label: "Cómo contribuir"
+
+  - day: 24
+    title: "Una última casa"
+    body: >-
+      Veinticuatro ideas, un framework abierto. Construyas lo que construyas
+      estas fiestas, mantén la soberanía y la medición — y cuéntanos qué
+      encuentras.
+    link: /stay-updated/
+    link_label: "Seguir la próxima release"
