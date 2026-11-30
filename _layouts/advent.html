@@ -1,0 +1,279 @@
+---
+layout: default
+---
+{%- include lang-vars.html -%}
+{%- assign advent = site.data.advent[lang] | default: site.data.advent.en -%}
+{%- assign ui = advent.ui -%}
+{%- assign door_count = advent.doors.size -%}
+{%- assign demo = false -%}
+{%- if jekyll.environment == "development" -%}{%- assign demo = true -%}{%- endif -%}
+
+<div class="adv-page">
+
+  <svg class="adv-sprite" aria-hidden="true" width="0" height="0" focusable="false">
+    <symbol id="adv-mistletoe" viewBox="0 0 140 110">
+      <path d="M70 108C70 92 68 74 72 56" fill="none" stroke="#2f6b3f" stroke-width="2.5" stroke-linecap="round"/>
+      <g fill="#4f8f63">
+        <ellipse cx="50" cy="54" rx="21" ry="9" transform="rotate(-30 50 54)"/>
+        <ellipse cx="91" cy="52" rx="21" ry="9" transform="rotate(28 91 52)"/>
+        <ellipse cx="42" cy="78" rx="19" ry="8.5" transform="rotate(-16 42 78)"/>
+        <ellipse cx="99" cy="77" rx="19" ry="8.5" transform="rotate(18 99 77)"/>
+        <ellipse cx="70" cy="28" rx="19" ry="9" transform="rotate(-90 70 28)"/>
+      </g>
+      <g fill="#f7f3e8" stroke="#2f6b3f" stroke-width="1">
+        <circle cx="61" cy="64" r="5"/>
+        <circle cx="79" cy="66" r="4.5"/>
+        <circle cx="70" cy="80" r="5"/>
+        <circle cx="56" cy="44" r="4"/>
+        <circle cx="86" cy="42" r="4"/>
+      </g>
+    </symbol>
+
+    <symbol id="adv-wreath" viewBox="0 0 120 120">
+      <circle cx="60" cy="60" r="42" fill="none" stroke="#3f7d52" stroke-width="13"/>
+      <circle cx="60" cy="60" r="42" fill="none" stroke="#79b389" stroke-width="7" stroke-dasharray="7 6"/>
+      <g fill="#f7f3e8" stroke="#2f6b3f" stroke-width="1">
+        <circle cx="60" cy="14" r="4"/>
+        <circle cx="82" cy="21" r="3.5"/>
+        <circle cx="102" cy="42" r="4"/>
+        <circle cx="105" cy="68" r="3.5"/>
+        <circle cx="90" cy="94" r="4"/>
+        <circle cx="33" cy="98" r="4"/>
+        <circle cx="16" cy="76" r="3.5"/>
+        <circle cx="15" cy="48" r="4"/>
+        <circle cx="34" cy="24" r="3.5"/>
+      </g>
+    </symbol>
+
+    <symbol id="adv-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="8" width="18" height="4" rx="1"/>
+      <path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8"/>
+      <path d="M12 8v13"/>
+      <path d="M12 8c-1.8-4.5-4-5.5-5.5-4.2C5 5.2 6.5 8 12 8Z"/>
+      <path d="M12 8c1.8-4.5 4-5.5 5.5-4.2C19 5.2 17.5 8 12 8Z"/>
+    </symbol>
+
+    <symbol id="adv-star" viewBox="0 0 24 24" fill="currentColor">
+      <path d="m12 2.6 2.9 6.1 6.6.9-4.8 4.7 1.2 6.6-5.9-3.2-5.9 3.2 1.2-6.6-4.8-4.7 6.6-.9Z"/>
+    </symbol>
+
+    <symbol id="adv-snowflake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
+      <path d="M12 2v20M3.4 7l17.2 10M20.6 7 3.4 17"/>
+      <path d="M9 4.2 12 6l3-1.8M9 19.8 12 18l3 1.8M4.6 10.2l3.6.7M19.4 10.2l-3.6.7M4.6 13.8l3.6-.7M19.4 13.8l-3.6-.7"/>
+    </symbol>
+  </svg>
+
+  <!-- Hero -->
+  <section class="adv-hero">
+    <div class="adv-snowfall" aria-hidden="true">
+      {% for i in (1..28) %}<span class="adv-flake" style="--x: {{ i | times: 37 | modulo: 100 }}%; --delay: {{ i | times: 3 | modulo: 11 }}s; --dur: {{ i | times: 2 | modulo: 8 | plus: 9 }}s; --size: {{ i | times: 3 | modulo: 4 | plus: 2 }}px"></span>{% endfor %}
+    </div>
+    <div class="dl-wrap">
+      <div class="adv-hero__inner">
+        <svg class="adv-wreath" viewBox="0 0 120 120" aria-hidden="true" focusable="false"><use href="#adv-wreath"></use></svg>
+        <svg class="adv-mistletoe adv-mistletoe--hero adv-mistletoe--left" viewBox="0 0 140 110" aria-hidden="true" focusable="false"><use href="#adv-mistletoe"></use></svg>
+        <svg class="adv-mistletoe adv-mistletoe--hero adv-mistletoe--right" viewBox="0 0 140 110" aria-hidden="true" focusable="false"><use href="#adv-mistletoe"></use></svg>
+
+        <p class="adv-badge adv-badge--holiday">
+          <span class="adv-badge__star" aria-hidden="true">★</span>
+          {% if demo %}{{ ui.badge_demo }}{% else %}{{ ui.badge_holiday }}{% endif %}
+          <span class="adv-badge__star" aria-hidden="true">★</span>
+        </p>
+        <h1 class="adv-hero__title dl-rise">{{ ui.hero_title_line1 }}<br><span class="adv-hero__accent">{{ ui.hero_accent }}</span> {{ ui.hero_title_line2 }}</h1>
+        <p class="adv-hero__lead dl-rise dl-d1">{{ ui.hero_lead }}</p>
+        <div class="adv-hero__actions dl-rise dl-d2">
+          <a class="wf6-btn wf6-btn--pill" href="#calendar">
+            {{ ui.btn_calendar }}
+            <span class="wf6-btn__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </span>
+          </a>
+          <a class="wf6-btn wf6-btn--line" href="{{ lang_prefix | append: '/saeulen/' | relative_url }}">{{ ui.btn_framework }}</a>
+        </div>
+        <p class="adv-hero__note dl-rise dl-d3">{{ ui.hero_note }}</p>
+        <p class="adv-hero__holiday"><span aria-hidden="true">★</span> {{ ui.hero_holiday }} <span aria-hidden="true">★</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Calendar -->
+  <section class="adv-calendar-section" id="calendar">
+    <div class="dl-wrap">
+      <div class="adv-board">
+        <div class="adv-board__sky" aria-hidden="true">
+          <svg viewBox="0 0 1200 620" preserveAspectRatio="none" focusable="false">
+            <g fill="#ffffff">
+              <circle cx="60" cy="80" r="2" opacity=".35"/>
+              <circle cx="150" cy="210" r="1.5" opacity=".28"/>
+              <circle cx="230" cy="60" r="1.8" opacity=".42"/>
+              <circle cx="320" cy="340" r="1.4" opacity=".3"/>
+              <circle cx="410" cy="120" r="2" opacity=".45"/>
+              <circle cx="500" cy="260" r="1.5" opacity=".32"/>
+              <circle cx="580" cy="70" r="1.6" opacity=".4"/>
+              <circle cx="640" cy="420" r="1.4" opacity=".28"/>
+              <circle cx="720" cy="180" r="1.8" opacity=".38"/>
+              <circle cx="810" cy="90" r="1.4" opacity=".3"/>
+              <circle cx="900" cy="300" r="2" opacity=".42"/>
+              <circle cx="980" cy="140" r="1.5" opacity=".3"/>
+              <circle cx="1060" cy="240" r="1.7" opacity=".38"/>
+              <circle cx="1140" cy="70" r="1.6" opacity=".45"/>
+              <circle cx="120" cy="470" r="1.5" opacity=".3"/>
+              <circle cx="260" cy="540" r="1.8" opacity=".36"/>
+              <circle cx="380" cy="460" r="1.4" opacity=".28"/>
+              <circle cx="470" cy="580" r="1.6" opacity=".34"/>
+              <circle cx="600" cy="520" r="1.4" opacity=".3"/>
+              <circle cx="700" cy="590" r="1.5" opacity=".32"/>
+              <circle cx="840" cy="480" r="1.7" opacity=".38"/>
+              <circle cx="960" cy="560" r="1.4" opacity=".28"/>
+              <circle cx="1080" cy="500" r="1.6" opacity=".36"/>
+              <circle cx="1160" cy="420" r="1.5" opacity=".3"/>
+              <circle cx="180" cy="330" r="1.3" opacity=".26"/>
+              <circle cx="760" cy="320" r="1.3" opacity=".26"/>
+              <circle cx="1020" cy="380" r="1.9" opacity=".4"/>
+              <circle cx="45" cy="260" r="1.4" opacity=".28"/>
+            </g>
+          </svg>
+        </div>
+        <div class="adv-board__head">
+          <div>
+            <h2 class="adv-board__title">{{ ui.month }} {{ advent.year }}</h2>
+            <p class="adv-board__sub">{{ ui.board_sub }}</p>
+          </div>
+          <div class="adv-board__meta">
+            <span class="adv-progress"><span data-adv-count>0</span> / {{ door_count }} {{ ui.opened_word }}</span>
+            {% if demo %}
+            <div class="adv-demo">
+              <span class="adv-demo__chip">{{ ui.demo_chip }}</span>
+              <button class="adv-linkbtn" type="button" data-adv-openall>{{ ui.open_all }}</button>
+              <button class="adv-linkbtn" type="button" data-adv-reset>{{ ui.reset }}</button>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+
+        <div class="adv-garland-wrap adv-garland-wrap--top">
+          {% include advent-garland-wide.html %}
+          {% include advent-garland-narrow.html %}
+        </div>
+
+        <ol class="adv-grid" data-adv-board data-demo="{{ demo }}" data-year="{{ advent.year }}" data-count="{{ door_count }}">
+          {% for door in advent.doors %}
+          {%- assign door_href = door.link -%}
+          {%- if lang != 'en' -%}
+            {%- if door.link == '/blog/' or door.link == '/wombatpass/scorecard/' -%}
+              {%- if lang == 'de' -%}{%- assign door_href = lang_prefix | append: door.link -%}{%- endif -%}
+            {%- else -%}
+              {%- assign door_href = lang_prefix | append: door.link -%}
+            {%- endif -%}
+          {%- endif -%}
+          <li class="adv-cell adv-cell--{{ door.day }}">
+            <button class="adv-door{% if door.day == 6 or door.day == 24 %} adv-door--big{% endif %} is-locked" type="button" data-adv-door="{{ door.day }}" data-title="{{ door.title | escape }}" aria-haspopup="dialog" aria-label="{{ door.day }}. {{ ui.js.locked }}. {{ door.title | escape }}">
+              <span class="adv-house">
+                <span class="adv-house__deco" aria-hidden="true">
+                  <span class="adv-house__chimney"></span>
+                  <span class="adv-house__roof"></span>
+                  <span class="adv-house__wall"></span>
+                  <span class="adv-house__door"></span>
+                </span>
+                <span class="adv-door__num">{{ door.day }}</span>
+                <span class="adv-door__state" data-adv-state>{{ ui.js.locked }}</span>
+              </span>
+            </button>
+          </li>
+          {% endfor %}
+        </ol>
+
+        <div class="adv-garland-wrap adv-garland-wrap--bottom">
+          {% include advent-garland-wide.html %}
+          {% include advent-garland-narrow.html %}
+        </div>
+
+        <p class="adv-live" data-adv-live aria-live="polite"></p>
+        <noscript><p class="adv-board__foot">{{ ui.noscript }}</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <!-- How it works -->
+  <section class="adv-section">
+    <div class="dl-wrap">
+      <h2 class="dl-heading dl-rise">{{ ui.how_title }}</h2>
+      <div class="adv-grid-3 dl-rise dl-d1">
+        <div class="adv-item">
+          <div class="adv-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#adv-gift"></use></svg></div>
+          <h3 class="adv-item__title">{{ ui.how_1_title }}</h3>
+          <p class="adv-item__desc">{{ ui.how_1_desc }}</p>
+        </div>
+        <div class="adv-item">
+          <div class="adv-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#adv-star"></use></svg></div>
+          <h3 class="adv-item__title">{{ ui.how_2_title }}</h3>
+          <p class="adv-item__desc">{{ ui.how_2_desc }}</p>
+        </div>
+        <div class="adv-item">
+          <div class="adv-item__icon" aria-hidden="true"><svg viewBox="0 0 24 24"><use href="#adv-snowflake"></use></svg></div>
+          <h3 class="adv-item__title">{{ ui.how_3_title }}</h3>
+          <p class="adv-item__desc">{{ ui.how_3_desc }}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="adv-cta-section">
+    <div class="dl-wrap">
+      <div class="adv-cta dl-rise">
+        <svg class="adv-mistletoe adv-mistletoe--cta adv-mistletoe--cta-l" viewBox="0 0 140 110" aria-hidden="true" focusable="false"><use href="#adv-mistletoe"></use></svg>
+        <svg class="adv-mistletoe adv-mistletoe--cta adv-mistletoe--cta-r" viewBox="0 0 140 110" aria-hidden="true" focusable="false"><use href="#adv-mistletoe"></use></svg>
+        <svg class="adv-cta__star" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#adv-star"></use></svg>
+        <h2 class="dl-heading">{{ ui.cta_title }}</h2>
+        <p class="dl-lead">{{ ui.cta_lead }}</p>
+        <div class="adv-cta__actions">
+          <a class="wf6-btn wf6-btn--pill" href="{{ lang_prefix | append: '/wombatpass/' | relative_url }}">
+            {{ ui.cta_primary }}
+            <span class="wf6-btn__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M7 7h10v10"/></svg>
+            </span>
+          </a>
+          <a class="wf6-btn wf6-btn--line" href="{{ '/docs/' | relative_url }}">{{ ui.cta_docs }}</a>
+          <a class="wf6-btn wf6-btn--line" href="{{ lang_prefix | append: '/contributing/' | relative_url }}">{{ ui.cta_contribute }}</a>
+        </div>
+        <p class="adv-cta__holiday"><span aria-hidden="true">★</span> {{ ui.cta_holiday }} <span aria-hidden="true">★</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Door dialog -->
+  <div class="adv-modal" data-adv-modal hidden>
+    <div class="adv-modal__overlay" data-adv-close></div>
+    <div class="adv-modal__card" role="dialog" aria-modal="true" aria-labelledby="adv-modal-title">
+      <button class="adv-modal__close" type="button" data-adv-close aria-label="{{ ui.modal_close }}">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+      <p class="adv-modal__kicker" data-adv-modal-day></p>
+      <h2 class="adv-modal__title" id="adv-modal-title" data-adv-modal-title>{{ ui.modal_title_fallback }}</h2>
+      <div class="adv-modal__body adv-rich" data-adv-modal-body></div>
+    </div>
+  </div>
+
+  <!-- Door content -->
+  {% for door in advent.doors %}
+  {%- assign door_href = door.link -%}
+  {%- if lang != 'en' -%}
+    {%- if door.link == '/blog/' or door.link == '/wombatpass/scorecard/' -%}
+      {%- if lang == 'de' -%}{%- assign door_href = lang_prefix | append: door.link -%}{%- endif -%}
+    {%- else -%}
+      {%- assign door_href = lang_prefix | append: door.link -%}
+    {%- endif -%}
+  {%- endif -%}
+  <template data-adv-template="{{ door.day }}">
+    <p>{{ door.body }}</p>
+    {% if door.link %}
+    <a class="adv-rich__link" href="{{ door_href | relative_url }}">{{ door.link_label | default: 'Read more' }} <span aria-hidden="true">→</span></a>
+    {% endif %}
+  </template>
+  {% endfor %}
+
+</div>
+
+<script type="application/json" data-adv-i18n>{{ ui.js | jsonify }}</script>
+<script src="{{ '/assets/js/advent.js' | relative_url }}?v={{ site.time | date: '%s' }}" defer></script>
