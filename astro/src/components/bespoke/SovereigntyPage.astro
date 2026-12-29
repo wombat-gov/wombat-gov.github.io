@@ -1,0 +1,183 @@
+---
+import type { Locale } from '../../i18n/routes';
+import { sovereigntyData } from '../../data/sovereignty';
+import { pillarList } from '../../data/clouds';
+import HubBreadcrumb from '../hub/HubBreadcrumb.astro';
+import HubReveal from '../hub/HubReveal.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const de = lang === 'de';
+const sov = sovereigntyData[de ? 'de' : 'en'];
+
+const copy = de
+  ? {
+      compliance: 'Compliance-Hubs',
+      facts: 'Residenz · Zugriff · Exit · Evidenz',
+      pillarsFact: (count: number) => `${count} Wombat-Säulen`,
+      introTitle: 'Souveränität ist mehr als eine Region.',
+      principle: 'Prinzip',
+      assessTitle: 'Was zu bewerten ist.',
+      assessLead: 'Diese Signale übersetzt die Sovereign-Säule in Controls. Sie sind bewusst breiter als Datenresidenz.',
+      pillarsTitle: 'Säulen, die die Souveränitätsstory tragen.',
+      pillarsLead: 'Souveränität ist kein einzelnes Control. Sie entsteht aus dem Zusammenspiel von Residenz, Sicherheit, Betrieb und Portabilität.',
+      readPillar: (label: string) => `Mehr zur Säule ${label} →`,
+      planTitle: 'So wird daraus ein Plan.',
+      planLead: 'Eine Souveränitätsprüfung ist nur nützlich, wenn sie eine Verlängerung, eine Architekturentscheidung oder ein Evidenzpaket verändert.',
+      step: 'SCHRITT',
+      open: 'Öffnen →',
+      disclaimer: 'Souveränität ist eine technische und organisatorische Bewertung, keine Rechtsberatung. Jurisdiktion und vertragliche Fragen solltest du mit Legal und Beschaffung klären.',
+      crumb: 'Compliance',
+      current: 'Souveränität',
+      complianceHref: '/de/compliance/',
+    }
+  : {
+      compliance: 'Compliance hubs',
+      facts: 'Residency · Access · Exit · Evidence',
+      pillarsFact: (count: number) => `${count} Wombat pillars`,
+      introTitle: 'Sovereignty is more than a region.',
+      principle: 'Principle',
+      assessTitle: 'What to assess.',
+      assessLead: 'These are the signals the Sovereign pillar turns into controls. They are deliberately broader than data residency.',
+      pillarsTitle: 'Pillars that carry the sovereignty story.',
+      pillarsLead: 'Sovereignty is not a single control. It is the interaction between residency, security, operations and portability.',
+      readPillar: (label: string) => `Read the ${label} pillar →`,
+      planTitle: 'How to turn it into a plan.',
+      planLead: 'A sovereignty review is only useful if it changes a renewal, an architecture decision or an evidence pack.',
+      step: 'STEP',
+      open: 'Open →',
+      disclaimer: 'Sovereignty is a technical and organisational assessment, not a legal opinion. Validate jurisdiction and contractual questions with your legal and procurement teams.',
+      crumb: 'Compliance',
+      current: 'Sovereignty',
+      complianceHref: '/compliance/',
+    };
+
+function pillarHref(url: string): string {
+  return de ? `/de${url}` : url;
+}
+---
+
+<div class="hub-page">
+  <section class="hub-hero">
+    <div class="dl-wrap">
+      <HubBreadcrumb
+        lang={lang}
+        crumbs={[{ name: copy.crumb, url: copy.complianceHref }]}
+        current={copy.current}
+      />
+      <h1 class="hub-hero__title dl-rise">{sov.title}</h1>
+      <p class="hub-hero__lead dl-rise dl-d1">{sov.summary}</p>
+      <div class="hub-hero__actions dl-rise dl-d2">
+        <a class="dl-btn dl-btn--primary" href={sov.cta.primary_url}>{sov.cta.primary_label} →</a>
+        <a class="dl-btn dl-btn--line" href={sov.cta.secondary_url}>{sov.cta.secondary_label}</a>
+        <a class="dl-btn dl-btn--line" href={copy.complianceHref}>{copy.compliance}</a>
+      </div>
+      <ul class="hub-hero__facts dl-rise dl-d3">
+        <li class="hub-hero__fact">{sov.kicker}</li>
+        <li class="hub-hero__fact">{copy.facts}</li>
+        <li class="hub-hero__fact">{copy.pillarsFact(sov.pillars.length)}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="hub-section">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.introTitle}</h2>
+        <p class="hub-section__lead">{sov.intro}</p>
+      </div>
+      <div class="hub-grid hub-grid--2 dl-rise">
+        {sov.principles.map((principle, index) => (
+          <article class="hub-card">
+            <div class="hub-card__kicker">{copy.principle} {index + 1}</div>
+            <h3 class="hub-card__title">{principle.title}</h3>
+            <p class="hub-card__text">{principle.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-section hub-section--alt">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.assessTitle}</h2>
+        <p class="hub-section__lead">{copy.assessLead}</p>
+      </div>
+      <div class="hub-pill-row dl-rise">
+        {sov.signals.map((signal) => <span class="hub-pill">{signal}</span>)}
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-section">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.pillarsTitle}</h2>
+        <p class="hub-section__lead">{copy.pillarsLead}</p>
+      </div>
+      <div class="hub-grid hub-grid--2 dl-rise">
+        {sov.pillars.map((entry) => {
+          const pillar = pillarList.find((candidate) => candidate.slug === entry.slug);
+          const label = pillar ? (de ? pillar.label_de ?? pillar.label : pillar.label) : entry.slug;
+          return (
+            <article class="hub-card">
+              <div class="hub-card__kicker">{pillar ? pillar.code : entry.slug}</div>
+              <h3 class="hub-card__title">{label}</h3>
+              <p class="hub-card__text">{entry.why}</p>
+              {pillar && (
+                <a class="hub-card__link" href={pillarHref(pillar.url)}>{copy.readPillar(label)}</a>
+              )}
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-section hub-section--alt">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.planTitle}</h2>
+        <p class="hub-section__lead">{copy.planLead}</p>
+      </div>
+
+      <div class="hub-steps dl-rise">
+        {sov.steps.map((step, index) => (
+          <div class="hub-step">
+            <div class="hub-step__num">{copy.step} {index + 1}</div>
+            <p class="hub-step__text">{step}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="hub-grid hub-grid--2 dl-rise" style="margin-top: 24px;">
+        {sov.links.map((link) => (
+          <article class="hub-card">
+            <h3 class="hub-card__title">{link.label}</h3>
+            <a class="hub-card__link" href={link.url}>{copy.open}</a>
+          </article>
+        ))}
+      </div>
+
+      <div class="hub-cta dl-rise">
+        <div class="hub-cta__inner">
+          <div>
+            <h2 class="hub-cta__title">{sov.cta.title}</h2>
+            <p class="hub-cta__text">{sov.cta.text}</p>
+          </div>
+          <div class="hub-cta__actions">
+            <a class="dl-btn dl-btn--primary" href={sov.cta.primary_url}>{sov.cta.primary_label} →</a>
+            <a class="dl-btn dl-btn--line" href={sov.cta.secondary_url}>{sov.cta.secondary_label}</a>
+          </div>
+        </div>
+      </div>
+
+      <p class="hub-disclaimer dl-rise">{copy.disclaimer}</p>
+    </div>
+  </section>
+</div>
+<HubReveal />

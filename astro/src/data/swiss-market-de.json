@@ -1,0 +1,100 @@
+{
+  "last_reviewed": "2026-12-09",
+  "next_release_version": "v1.2",
+  "swiss_regulations": [
+    "nfadp",
+    "finma",
+    "isg"
+  ],
+  "intro": "Die Schweiz ist jetzt ein First-Class-Markt für Wombat. nFADP/revDSG, die FINMA-Regeln zu Outsourcing und Resilienz sowie die ISG/NCSC-Meldepflicht greifen auf dieselbe Acht-Säulen-Baseline zu — Schweizer Teams können Architektur bewerten, Evidenz sammeln und Aufsichtsgespräche vorbereiten, ohne ein separates Framework.",
+  "disclaimer": "Diese Seite fasst Wombats öffentliche Schweizer Abdeckung und Planung zusammen. Sie ist keine Rechtsberatung und keine Zertifizierung. Die offiziellen Rechtstexte und die Control-Metadaten bleiben maßgeblich; prüfe die Zuordnung gegen den offiziellen Text und mit deinem Auditor.",
+  "current_title": "Heute verfügbar.",
+  "current_lead": "Die Schweizer Arbeit beginnt mit Controls, die bereits existieren. Für eine Baseline muss man nicht auf ein neues Release warten.",
+  "current_items": [
+    {
+      "title": "Acht-Säulen-Baseline inklusive Souveränität",
+      "text": "Sicherheit, Zuverlässigkeit, Betrieb und Souveränität werden gemeinsam bewertet. Ein Schweizer Review beginnt damit bei den relevanten Entscheidungen statt bei einer Standort-Checkbox."
+    },
+    {
+      "title": "Residenz- und Jurisdiktions-Controls",
+      "text": "WAF-SOV-010 (Datenresidenz und Geolokation) und WAF-SOV-020 (Management von Verschlüsselungsschlüsseln) liefern die zentrale Evidenz für Datenstandort, Zugriff und Schlüsselverwahrung."
+    },
+    {
+      "title": "Schweizer Regionen bereits im Inventar",
+      "text": "AWS Zürich, Azure Switzerland North und West, Google Cloud Zürich, Exoscale Zürich sowie Infomaniak Cham, Zürich und Genf sind im Provider- und Regionen-Inventar enthalten."
+    },
+    {
+      "title": "Statische Analyse ohne Zugangsdaten",
+      "text": "WOMBATpass liest Terraform direkt. Keine Cloud-Zugangsdaten, keine API-Aufrufe, keine Agents — der Scan läuft in der CI oder auf dem Laptop."
+    },
+    {
+      "title": "Evidenz, die einer Prüfung standhält",
+      "text": "Exportiere eine Scorecard und ein hash-verifiziertes Evidenzpaket, das Auditor, Beschaffung oder Aufsicht unabhängig prüfen können."
+    },
+    {
+      "title": "Open Source und anbieterneutral",
+      "text": "Apache-2.0-Code und CC-BY-4.0-Dokumentation. Das Control-Modell bevorzugt weder einen Hypervisor noch einen Anbieter oder eine Jurisdiktion."
+    }
+  ],
+  "next_release_title": "Was das nächste Release für die Schweiz ergänzt.",
+  "next_release_lead": "Das nächste Wombat-Framework- und WOMBATpass-Release (v1.2) macht aus der aktuellen Schweizer Baseline dedizierte Regulierungspakete, Evidenz-Ansichten und Provider-Abdeckung.",
+  "next_release_items": [
+    {
+      "title": "nFADP-Regulierungspaket",
+      "text": "Control-Zuordnung für Datenschutz durch Technik und Voreinstellungen, Sicherheit der Verarbeitung, Auftragsbearbeiter-Aufsicht, Meldung von Verletzungen und grenzüberschreitende Bekanntgabe — inklusive der erwarteten Evidenz pro Control."
+    },
+    {
+      "title": "FINMA-Resilienz-Evidenz",
+      "text": "Vorbereitete Ansichten für Outsourcing-Inventar, Toleranzen kritischer Funktionen, Resilienztests und den 24-Stunden-/72-Stunden-Pfad zur Cyber-Meldung aus Rundschreiben 2023/1."
+    },
+    {
+      "title": "Bereitschaft für die ISG/NCSC-Meldung",
+      "text": "Eine Checkliste für die 24-Stunden-Erstmeldung und den 14-Tage-Vollbericht, die die Meldepflicht mit den Logs, Verantwortlichen und Zeitlinien verbindet, die ein Team liefern muss."
+    },
+    {
+      "title": "Schweizer Regionenprofile",
+      "text": "Regionsabhängige Voreinstellungen für Zürich, Genf und Cham, inklusive Residenz- und Grenzüberschreitungs-Markierungen für standortabhängige Controls."
+    },
+    {
+      "title": "Exoscale- und Infomaniak-Checks",
+      "text": "Terraform-Abdeckung für die beiden Schweizer Anbieter, die bereits im Regionen-Inventar sind — zuerst für Residenz, Verschlüsselung und Zugriffskontrollen."
+    },
+    {
+      "title": "Deutschsprachige Evidenz-Vorlagen",
+      "text": "Evidenz-Vorlagen und Review-Hinweise auf Deutsch, abgestimmt auf die Terminologie von Schweizer Auditoren und Beschaffungsteams."
+    }
+  ],
+  "next_release_note": "Geplant für v1.2 und im öffentlichen Roadmap- und RFC-Prozess nachverfolgt. Pläne werden zu Zusagen, wenn sie ausgeliefert sind — nicht, wenn sie hier stehen.",
+  "regions_title": "Schweizer Regionen bereits abgedeckt.",
+  "regions_lead": "Das Regionen-Inventar ist anbieterneutral. Das sind die Schweizer Standorte, die Wombat bereits kennt; v1.2 ergänzt regionsabhängige Checks.",
+  "regions_providers": [
+    {
+      "name": "AWS",
+      "locations": "Zürich · eu-central-2"
+    },
+    {
+      "name": "Microsoft Azure",
+      "locations": "Zürich · switzerlandnorth; Genf · switzerlandwest"
+    },
+    {
+      "name": "Google Cloud",
+      "locations": "Zürich · europe-west6"
+    },
+    {
+      "name": "Exoscale",
+      "locations": "Zürich · ch-dk-2 / ch-dk-3"
+    },
+    {
+      "name": "Infomaniak",
+      "locations": "Cham · chi-1/2/3; Zürich · zrh-1/2/3; Genf · gva-1/2"
+    }
+  ],
+  "cta": {
+    "title": "Mit einer Schweizer Baseline starten.",
+    "text": "Bewerte die aktuelle Architektur, öffne die Schweizer Regulierungs-Hubs und nutze die Lückenliste, um die Evidenz für das nächste Audit oder Provider-Review zu planen.",
+    "primary_label": "Scorecard starten",
+    "primary_url": "/de/wombatpass/scorecard/",
+    "secondary_label": "Compliance-Hubs öffnen",
+    "secondary_url": "/de/compliance/"
+  }
+}

@@ -1,0 +1,1810 @@
+{
+  "de": {
+    "year": 2026,
+    "ui": {
+      "badge_demo": "Demo-Modus — alle 24 Türen freigeschaltet",
+      "badge_holiday": "Frohe Adventszeit von Wombat",
+      "hero_title_line1": "Öffne eine Tür.",
+      "hero_accent": "Entdecke",
+      "hero_title_line2": "eine Idee.",
+      "hero_lead": "Vierundzwanzig kleine Häuser aus der Wombat-Community: jeden Tag eine Idee — Säulen, Controls, Werkzeuge und Wege, mitzumachen. Die Häuser öffnen sich im Dezember und bleiben offen, wenn ihr Tag vorbei ist.",
+      "btn_calendar": "Zum Kalender",
+      "btn_framework": "Framework entdecken",
+      "hero_note": "Geöffnete Häuser werden nur in diesem Browser gespeichert. Kein Konto, kein Tracking.",
+      "hero_holiday": "Schöne Feiertage von der Wombat-Community",
+      "month": "Dezember",
+      "board_sub": "Jedes Haus öffnet um Mitternacht Ortszeit und bleibt offen, wenn sein Tag vorbei ist. Deine Klicks werden in diesem Browser gespeichert.",
+      "opened_word": "geöffnet",
+      "demo_chip": "Demo",
+      "open_all": "Alle öffnen",
+      "reset": "Zurücksetzen",
+      "noscript": "Der Kalender benötigt JavaScript, um seine Häuser zu öffnen. Jede Idee dahinter verlinkt auf eine Seite, die auch über die Navigation erreichbar ist.",
+      "how_title": "So funktioniert der Kalender.",
+      "how_1_title": "Ein Haus pro Tag",
+      "how_1_desc": "Jedes Haus öffnet an seinem Dezembertag, um Mitternacht Ortszeit. Einen Tag verpasst? Es bleibt offen — der Kalender holt für dich auf.",
+      "how_2_title": "Jede Tür führt weiter",
+      "how_2_desc": "Nichts hinter einer Tür ist eine Sackgasse. Jede Idee verweist auf die Säule, den Control, das Tool oder die Seite mit den echten Details.",
+      "how_3_title": "Nichts verlässt deinen Browser",
+      "how_3_desc": "Welche Häuser du geöffnet hast, wird in <code>localStorage</code> auf diesem Gerät gespeichert. Kein Konto, kein Server, kein Analytics-Event.",
+      "cta_title": "Der Kalender endet. Das Framework nicht.",
+      "cta_lead": "Wombat ist Apache-2.0, community-getrieben und offen entwickelt. Starte mit einer Säule, scanne eine Workload oder bring dich im nächsten RFC ein.",
+      "cta_primary": "Mit WOMBATpass starten",
+      "cta_docs": "Dokumentation",
+      "cta_contribute": "Mitmachen",
+      "cta_holiday": "Bis Januar",
+      "modal_close": "Haus schließen",
+      "modal_title_fallback": "Haus",
+      "intro_kicker": "Frohe Adventszeit von Wombat",
+      "intro_title": "Weihnachtszeit bei Wombat.",
+      "intro_body": "Der Adventskalender ist offen — vierundzwanzig kleine Häuser, jeden Tag eine Idee bis Heiligabend. Vergangene Türen bleiben offen, damit über die Feiertage nichts verloren geht. Von uns allen in der Wombat-Community: eine friedliche und fröhliche Weihnachtszeit.",
+      "intro_open": "Kalender öffnen",
+      "intro_close": "Schließen",
+      "intro_note": "Bis Januar",
+      "intro_close_aria": "Begrüßung schließen",
+      "js": {
+        "locked": "Gesperrt",
+        "open": "Offen",
+        "opened": "Geöffnet",
+        "today": "Heute",
+        "modal_day": "{day}. Dezember",
+        "aria_door": "Haus {day}, {state}. {title}",
+        "aria_opens": "Öffnet am {date}.",
+        "announce_locked": "Haus {day} öffnet am {date}.",
+        "announce_openall": "Demo-Modus: Alle Häuser sind offen.",
+        "announce_reset": "Kalender zurückgesetzt."
+      }
+    },
+    "doors": [
+      {
+        "day": 1,
+        "title": "Acht Säulen, ein Framework",
+        "body": "Sicherheit, Kostenoptimierung, Leistungseffizienz, Zuverlässigkeit, Operative Exzellenz, Nachhaltigkeit, Souveränität und Agentic — acht Säulen mit eigenen Controls und Evidenzanforderungen. Jeder Befund gehört genau zu einer von ihnen.",
+        "link": "/saeulen/",
+        "link_label": "Die acht Säulen ansehen"
+      },
+      {
+        "day": 2,
+        "title": "Die Rechnung ist ein Architektursignal",
+        "body": "Kostenoptimierung betrachtet Verschwendung, Leerlauf und Rightsizing — nicht um billiger zu sein, sondern um zu sehen, wo die Architektur nicht mehr zur Nachfrage passt.",
+        "link": "/pillars/cost-optimization/",
+        "link_label": "Die Kostenoptimierungs-Säule lesen"
+      },
+      {
+        "day": 3,
+        "title": "Rechtzeitig richtig dimensionieren",
+        "body": "Leistungseffizienz umfasst Skalierung, Caching und Workload-Platzierung. Ziel ist messbarer Spielraum, nicht Kapazität auf Verdacht.",
+        "link": "/pillars/performance-efficiency/",
+        "link_label": "Die Leistungseffizienz-Säule lesen"
+      },
+      {
+        "day": 4,
+        "title": "Geh vom Ausfall aus",
+        "body": "Zuverlässigkeit bedeutet Wiederherstellung: Backups, Multi-Zone-Design, Health Checks und klare Degradationspfade. Wombat fragt, wie sich eine Workload verhält, wenn eine Komponente verschwindet.",
+        "link": "/pillars/reliability/",
+        "link_label": "Die Zuverlässigkeits-Säule lesen"
+      },
+      {
+        "day": 5,
+        "title": "Runbooks sind auch Code",
+        "body": "Operative Exzellenz umfasst Monitoring, Alarmierung, Automatisierung und Change-Management. Ein Alarm ohne Runbook zählt als Lücke.",
+        "link": "/pillars/operational-excellence/",
+        "link_label": "Die Exzellenz-Säule lesen"
+      },
+      {
+        "day": 6,
+        "title": "Effizienz ist eine Klimaentscheidung",
+        "body": "Nachhaltigkeit betrachtet Ressourcennutzung, Regionswahl und CO2-bewusste Architektur. Abschalten, was man nicht braucht, ist die günstigste Optimierung.",
+        "link": "/pillars/sustainability/",
+        "link_label": "Die Nachhaltigkeits-Säule lesen"
+      },
+      {
+        "day": 7,
+        "title": "Kenne deinen Ausstiegspfad",
+        "body": "Souveränität umfasst Datenresidenz, Anbieterabhängigkeit und Portabilität. Die unbequeme Frage: Wenn dieser Anbieter morgen seine Bedingungen ändert, was würde noch funktionieren?",
+        "link": "/pillars/sovereign/",
+        "link_label": "Die Souveränitäts-Säule lesen"
+      },
+      {
+        "day": 8,
+        "title": "KI-Hilfe mit angehängten Policies",
+        "body": "Agentic ist Wombats neue Säule: KI-Unterstützung für Reviews, Remediation und Betrieb — gebunden an dieselben Controls und Evidenzanforderungen wie alles andere.",
+        "link": "/pillars/agentic/",
+        "link_label": "Die Agentic-Säule lesen"
+      },
+      {
+        "day": 9,
+        "title": "Jeder Befund hat eine ID",
+        "body": "Die Control-Bibliothek ist die Einheit der Evidenz. Jeder Control hat einen Code wie WAF-SEC-010, eine Säule, ein Anbieter-Mapping und einen automatisierbaren Check.",
+        "link": "/controls/",
+        "link_label": "Controls durchsuchen"
+      },
+      {
+        "day": 10,
+        "title": "Sieh, wo Frameworks sich überschneiden",
+        "body": "Die Vergleichsseite stellt Wombat den bekannten Cloud-Frameworks gegenüber, damit du siehst, was du übernehmen und was du ergänzen kannst — statt deinen Prozess zu ersetzen.",
+        "link": "/comparison/",
+        "link_label": "Frameworks vergleichen"
+      },
+      {
+        "day": 11,
+        "title": "Eine Checkliste sagt was, nicht warum",
+        "body": "Warum nicht einfach eine Anbieter-Checkliste, eine Tabellenkalkulation oder das Framework, das du schon hast? Die Warum-nicht-Seite beantwortet diese Einwände direkt.",
+        "link": "/why-not/",
+        "link_label": "Die ehrlichen Einwände lesen"
+      },
+      {
+        "day": 12,
+        "title": "Entscheidungen hinterlassen Spuren",
+        "body": "Framework-Änderungen laufen über öffentliche RFCs. Du kannst jeden offenen Vorschlag lesen, kommentieren und bis zum Changelog-Eintrag verfolgen.",
+        "link": "/rfc/",
+        "link_label": "RFC-Tracker öffnen"
+      },
+      {
+        "day": 13,
+        "title": "Wörter bedeuten hier dasselbe",
+        "body": "Souveränität, Control, Evidenz, Lücke — das Glossar legt die Begriffe fest, damit ein Befund im Design-Review, im Audit und in der Pipeline dasselbe bedeutet.",
+        "link": "/glossary/",
+        "link_label": "Glossar öffnen"
+      },
+      {
+        "day": 14,
+        "title": "Bewerte eine Workload selbst",
+        "body": "WOMBATpass ist die offene CLI: Sie scannt deine Infrastructure as Code, prüft sie gegen die Controls und erzeugt ein Ergebnis, das du versionieren, vergleichen und teilen kannst.",
+        "link": "/wombatpass/",
+        "link_label": "WOMBATpass entdecken"
+      },
+      {
+        "day": 15,
+        "title": "Von null zum ersten Scan",
+        "body": "Die Installationsanleitung deckt CLI, Server, Dashboard und Container-Images ab — mit Copy-Paste-Befehlen für jede Plattform.",
+        "link": "/wombatpass-install/",
+        "link_label": "Installationsanleitung lesen"
+      },
+      {
+        "day": 16,
+        "title": "Compliance bei jedem Pull Request",
+        "body": "Die GitHub Action führt WOMBATpass in CI für Terraform, Bicep, CDK oder Pulumi aus und kann den Build bei Policy-Verstößen stoppen.",
+        "link": "/wombatpass-action/",
+        "link_label": "Die GitHub Action ansehen"
+      },
+      {
+        "day": 17,
+        "title": "Frag deine Infrastruktur",
+        "body": "Die MCP-Bridge stellt WOMBATpass-Ergebnisse und Endpunkte als Werkzeuge für KI-Assistenten bereit, damit ein Agent einen Lauf nachschlagen kann, statt zu raten.",
+        "link": "/wombatpass-mcp/",
+        "link_label": "Die MCP-Bridge ansehen"
+      },
+      {
+        "day": 18,
+        "title": "Teile das Ergebnis, nicht nur die Zahl",
+        "body": "Die Scorecard macht aus einem WOMBATpass-Lauf ein 1200×630-Bild, ein README-Badge und Copy-Paste-Snippets. Sie läuft vollständig in deinem Browser.",
+        "link": "/wombatpass/scorecard/",
+        "link_label": "Scorecard erstellen"
+      },
+      {
+        "day": 19,
+        "title": "Nichts ändert sich still",
+        "body": "Jedes Framework-Release, jede Scoring-Änderung und jeder neue Control landet im Changelog mit Link zum RFC oder Pull Request, der sie ausgelöst hat.",
+        "link": "/changelog/",
+        "link_label": "Changelog lesen"
+      },
+      {
+        "day": 20,
+        "title": "Sieh, was kommt",
+        "body": "Die Roadmap zeigt, was geplant ist, was in Arbeit ist und was noch zur Diskussion steht. Sie ist ein Plan, kein Versprechen — und öffentlich.",
+        "link": "/roadmap/",
+        "link_label": "Roadmap ansehen"
+      },
+      {
+        "day": 21,
+        "title": "Feldnotizen statt Marketing",
+        "body": "Der Blog sammelt technische Artikel und Erfahrungsberichte von Leuten, die Wombat in echten Umgebungen einsetzen.",
+        "link": "/blog/",
+        "link_label": "Blog lesen"
+      },
+      {
+        "day": 22,
+        "title": "Du bist damit nicht allein",
+        "body": "Konferenzen, Slack und GitHub Discussions sind der Ort, an dem das Framework diskutiert, verbessert und erklärt wird. Bring eine Frage mit.",
+        "link": "/conferences/",
+        "link_label": "Community finden"
+      },
+      {
+        "day": 23,
+        "title": "Der beste Control ist der, den du geschrieben hast",
+        "body": "Mitmachen umfasst RFCs, Control-Vorschläge, Doku-Fixes und Code. Kleine, fokussierte Pull Requests sind willkommen.",
+        "link": "/contributing/",
+        "link_label": "So kannst du beitragen"
+      },
+      {
+        "day": 24,
+        "title": "Ein letztes Haus",
+        "body": "Vierundzwanzig Ideen, ein offenes Framework. Was immer du über die Feiertage baust: bleib souverän, bleib messbar — und erzähl uns, was du findest.",
+        "link": "/stay-updated/",
+        "link_label": "Dem nächsten Release folgen"
+      }
+    ]
+  },
+  "en": {
+    "year": 2026,
+    "ui": {
+      "badge_demo": "Demo mode — all 24 doors unlocked",
+      "badge_holiday": "Merry December from Wombat",
+      "hero_title_line1": "Open a door.",
+      "hero_accent": "Unwrap",
+      "hero_title_line2": "an idea.",
+      "hero_lead": "Twenty-four little houses from the Wombat community: one idea each — pillars, controls, tooling and ways to get involved. Houses open through December and stay open once their day has passed.",
+      "btn_calendar": "Go to the calendar",
+      "btn_framework": "Explore the framework",
+      "hero_note": "Opened doors are remembered in this browser only. No account, no tracking.",
+      "hero_holiday": "Happy holidays from the Wombat community",
+      "month": "December",
+      "board_sub": "Each house opens at midnight, local time, and stays open once its day has passed. Your clicks are remembered in this browser.",
+      "opened_word": "opened",
+      "demo_chip": "Demo",
+      "open_all": "Open all",
+      "reset": "Reset",
+      "noscript": "The calendar needs JavaScript to open its houses. Every idea behind them links to a page you can also reach from the navigation.",
+      "how_title": "How the calendar works.",
+      "how_1_title": "One house per day",
+      "how_1_desc": "Each house opens on its December day, at midnight in your local time. Missed a day? It stays open — the calendar catches up for you.",
+      "how_2_title": "Every door links back",
+      "how_2_desc": "Nothing behind a door is a dead end. Each idea points at the pillar, control, tool or page where the real detail lives.",
+      "how_3_title": "Nothing leaves your browser",
+      "how_3_desc": "Which houses you opened is stored in <code>localStorage</code> on this device. No account, no server, no analytics event.",
+      "cta_title": "The calendar ends. The framework doesn't.",
+      "cta_lead": "Wombat is Apache-2.0, community-driven and built in the open. Start with one pillar, scan one workload, or join the next RFC.",
+      "cta_primary": "Start with WOMBATpass",
+      "cta_docs": "Documentation",
+      "cta_contribute": "Contribute",
+      "cta_holiday": "See you in January",
+      "modal_close": "Close door",
+      "modal_title_fallback": "Door",
+      "intro_kicker": "Merry December from Wombat",
+      "intro_title": "Christmas time at Wombat.",
+      "intro_body": "The advent calendar is open — twenty-four little houses, one idea a day until Christmas Eve. Past doors stay open, so nothing gets lost over the holidays. From all of us in the Wombat community: have a peaceful and joyful season.",
+      "intro_open": "Open the calendar",
+      "intro_close": "Close",
+      "intro_note": "See you in January",
+      "intro_close_aria": "Close greeting",
+      "js": {
+        "locked": "Locked",
+        "open": "Open",
+        "opened": "Opened",
+        "today": "Today",
+        "modal_day": "December {day}",
+        "aria_door": "Door {day}, {state}. {title}",
+        "aria_opens": "Opens on {date}.",
+        "announce_locked": "Door {day} opens on {date}.",
+        "announce_openall": "Demo mode: all doors are open.",
+        "announce_reset": "Calendar reset."
+      }
+    },
+    "doors": [
+      {
+        "day": 1,
+        "title": "Eight pillars, one framework",
+        "body": "Security, Cost Optimization, Performance Efficiency, Reliability, Operational Excellence, Sustainability, Sovereign and Agentic — eight pillars, each with its own controls and evidence requirements. Every finding belongs to exactly one of them, so it always has a home.",
+        "link": "/saeulen/",
+        "link_label": "See the eight pillars"
+      },
+      {
+        "day": 2,
+        "title": "The bill is an architecture signal",
+        "body": "Cost Optimization looks at waste, idle capacity and rightsizing — not to spend less for its own sake, but to see where the architecture stopped matching demand.",
+        "link": "/pillars/cost-optimization/",
+        "link_label": "Read the Cost Optimization pillar"
+      },
+      {
+        "day": 3,
+        "title": "Right-size for the load you have",
+        "body": "The Performance Efficiency pillar covers scaling, caching and workload placement. The goal is headroom you can measure, not capacity you hope you will need.",
+        "link": "/pillars/performance-efficiency/",
+        "link_label": "Read the Performance Efficiency pillar"
+      },
+      {
+        "day": 4,
+        "title": "Assume the failure will happen",
+        "body": "Reliability is about recovery: backups, multi-zone design, health checks and clear degradation paths. Wombat asks how a workload behaves when a component disappears.",
+        "link": "/pillars/reliability/",
+        "link_label": "Read the Reliability pillar"
+      },
+      {
+        "day": 5,
+        "title": "Runbooks are code, too",
+        "body": "Operational Excellence covers monitoring, alerting, automation and change management. If an alert has no runbook behind it, the pillar counts that as a gap.",
+        "link": "/pillars/operational-excellence/",
+        "link_label": "Read the Operational Excellence pillar"
+      },
+      {
+        "day": 6,
+        "title": "Efficiency is a climate decision",
+        "body": "The Sustainability pillar looks at resource utilisation, region choice and carbon-aware design. Turning off what you do not use is the cheapest optimisation there is.",
+        "link": "/pillars/sustainability/",
+        "link_label": "Read the Sustainability pillar"
+      },
+      {
+        "day": 7,
+        "title": "Know your exit path",
+        "body": "Sovereign covers data residency, provider dependency and portability. It asks the uncomfortable question — if this provider changed its terms tomorrow, what would still work?",
+        "link": "/pillars/sovereign/",
+        "link_label": "Read the Sovereign pillar"
+      },
+      {
+        "day": 8,
+        "title": "AI help, policies attached",
+        "body": "Agentic is Wombat's newest pillar: AI assistance for reviews, remediation and operations, constrained by the same controls and evidence requirements as everything else.",
+        "link": "/pillars/agentic/",
+        "link_label": "Read the Agentic pillar"
+      },
+      {
+        "day": 9,
+        "title": "Every finding has an ID",
+        "body": "The controls library is the unit of evidence. Each control has a code such as WAF-SEC-010, a pillar, a provider mapping and a pass/fail check you can automate.",
+        "link": "/controls/",
+        "link_label": "Browse the controls"
+      },
+      {
+        "day": 10,
+        "title": "See where frameworks overlap",
+        "body": "The comparison page lines Wombat up against the well-known cloud frameworks, so you can see what to reuse and what to add — instead of replacing the process you already have.",
+        "link": "/comparison/",
+        "link_label": "Compare the frameworks"
+      },
+      {
+        "day": 11,
+        "title": "A checklist says what, not why",
+        "body": "Why not just use a provider checklist, a spreadsheet, or the framework you already have? The why-not page answers those objections directly.",
+        "link": "/why-not/",
+        "link_label": "Read the honest objections"
+      },
+      {
+        "day": 12,
+        "title": "Decisions leave a trail",
+        "body": "Framework changes go through public RFCs. You can read every open proposal, comment on it, and follow it through to the changelog entry it produced.",
+        "link": "/rfc/",
+        "link_label": "Open the RFC tracker"
+      },
+      {
+        "day": 13,
+        "title": "Words mean the same thing here",
+        "body": "Sovereignty, control, evidence, gap — the glossary pins down the vocabulary so a finding means the same thing in a design review, an audit and a pipeline run.",
+        "link": "/glossary/",
+        "link_label": "Open the glossary"
+      },
+      {
+        "day": 14,
+        "title": "Score a workload yourself",
+        "body": "WOMBATpass is the open CLI: it scans your infrastructure as code, checks it against the controls and produces a result you can version, diff and share.",
+        "link": "/wombatpass/",
+        "link_label": "Meet WOMBATpass"
+      },
+      {
+        "day": 15,
+        "title": "Zero to first scan",
+        "body": "The install guide covers the CLI, the server, the dashboard and the container images, with copy-paste commands for each platform.",
+        "link": "/wombatpass-install/",
+        "link_label": "Read the install guide"
+      },
+      {
+        "day": 16,
+        "title": "Compliance on every pull request",
+        "body": "The GitHub Action runs WOMBATpass in CI for Terraform, Bicep, CDK or Pulumi, and can fail the build on policy violations.",
+        "link": "/wombatpass-action/",
+        "link_label": "See the GitHub Action"
+      },
+      {
+        "day": 17,
+        "title": "Ask your infrastructure",
+        "body": "The MCP bridge exposes WOMBATpass results and endpoints as tools for AI assistants, so an agent can look up a run instead of guessing.",
+        "link": "/wombatpass-mcp/",
+        "link_label": "See the MCP bridge"
+      },
+      {
+        "day": 18,
+        "title": "Share the result, not just the number",
+        "body": "The scorecard turns a WOMBATpass run into a 1200×630 image, a README badge and copy-paste snippets. It runs entirely in your browser.",
+        "link": "/wombatpass/scorecard/",
+        "link_label": "Make a scorecard"
+      },
+      {
+        "day": 19,
+        "title": "Nothing changes silently",
+        "body": "Every framework release, scoring change and control addition lands in the changelog with a link back to the RFC or pull request that caused it.",
+        "link": "/changelog/",
+        "link_label": "Read the changelog"
+      },
+      {
+        "day": 20,
+        "title": "See what is coming",
+        "body": "The roadmap shows what is planned, what is in progress and what is still open for discussion. It is a plan, not a promise — and it is public.",
+        "link": "/roadmap/",
+        "link_label": "View the roadmap"
+      },
+      {
+        "day": 21,
+        "title": "Field notes, not marketing",
+        "body": "The blog collects technical articles and experience reports from people running Wombat in real environments.",
+        "link": "/blog/",
+        "link_label": "Read the blog"
+      },
+      {
+        "day": 22,
+        "title": "You are not doing this alone",
+        "body": "Conferences, Slack and GitHub Discussions are where the framework gets argued about, improved and explained. Bring a question.",
+        "link": "/conferences/",
+        "link_label": "Find the community"
+      },
+      {
+        "day": 23,
+        "title": "The best control is one you wrote",
+        "body": "Contributing covers RFCs, control proposals, documentation fixes and code. Small, focused pull requests are welcome.",
+        "link": "/contributing/",
+        "link_label": "How to contribute"
+      },
+      {
+        "day": 24,
+        "title": "One last door",
+        "body": "Twenty-four ideas, one open framework. Whatever you build over the holidays, keep it sovereign, keep it measured — and tell us what you find.",
+        "link": "/stay-updated/",
+        "link_label": "Follow the next release"
+      }
+    ]
+  },
+  "es": {
+    "year": 2026,
+    "ui": {
+      "badge_demo": "Modo demo — las 24 puertas desbloqueadas",
+      "badge_holiday": "Feliz diciembre de parte de Wombat",
+      "hero_title_line1": "Abre una puerta.",
+      "hero_accent": "Descubre",
+      "hero_title_line2": "una idea.",
+      "hero_lead": "Veinticuatro casitas de la comunidad Wombat: una idea cada día — pilares, controles, herramientas y formas de participar. Las casas se abren en diciembre y permanecen abiertas cuando su día ha pasado.",
+      "btn_calendar": "Ir al calendario",
+      "btn_framework": "Explorar el framework",
+      "hero_note": "Las casas abiertas se recuerdan solo en este navegador. Sin cuenta, sin seguimiento.",
+      "hero_holiday": "Felices fiestas de la comunidad Wombat",
+      "month": "diciembre",
+      "board_sub": "Cada casa se abre a medianoche, hora local, y permanece abierta cuando su día ha pasado. Tus clics se recuerdan en este navegador.",
+      "opened_word": "abiertos",
+      "demo_chip": "Demo",
+      "open_all": "Abrir todas",
+      "reset": "Restablecer",
+      "noscript": "El calendario necesita JavaScript para abrir sus casas. Cada idea enlaza a una página a la que también se puede llegar desde la navegación.",
+      "how_title": "Cómo funciona el calendario.",
+      "how_1_title": "Una casa por día",
+      "how_1_desc": "Cada casa se abre en su día de diciembre, a medianoche hora local. ¿Te perdiste un día? Sigue abierta: el calendario se pone al día por ti.",
+      "how_2_title": "Cada puerta lleva más lejos",
+      "how_2_desc": "Nada tras una puerta es un callejón sin salida. Cada idea apunta al pilar, control, herramienta o página donde están los detalles reales.",
+      "how_3_title": "Nada sale de tu navegador",
+      "how_3_desc": "Las casas que has abierto se guardan en <code>localStorage</code> en este dispositivo. Sin cuenta, sin servidor, sin eventos de analítica.",
+      "cta_title": "El calendario termina. El framework no.",
+      "cta_lead": "Wombat es Apache-2.0, impulsado por la comunidad y desarrollado en abierto. Empieza por un pilar, analiza una carga de trabajo o únete al próximo RFC.",
+      "cta_primary": "Empezar con WOMBATpass",
+      "cta_docs": "Documentación",
+      "cta_contribute": "Contribuir",
+      "cta_holiday": "Nos vemos en enero",
+      "modal_close": "Cerrar la puerta",
+      "modal_title_fallback": "Puerta",
+      "intro_kicker": "Feliz diciembre de parte de Wombat",
+      "intro_title": "Es Navidad en Wombat.",
+      "intro_body": "El calendario de adviento está abierto: veinticuatro casitas, una idea al día hasta Nochebuena. Las puertas pasadas siguen abiertas para que nada se pierda en las fiestas. De parte de toda la comunidad Wombat: felices y tranquilas fiestas.",
+      "intro_open": "Abrir el calendario",
+      "intro_close": "Cerrar",
+      "intro_note": "Nos vemos en enero",
+      "intro_close_aria": "Cerrar el saludo",
+      "js": {
+        "locked": "Bloqueado",
+        "open": "Abierto",
+        "opened": "Abierto",
+        "today": "Hoy",
+        "modal_day": "{day} de diciembre",
+        "aria_door": "Puerta {day}, {state}. {title}",
+        "aria_opens": "Se abre el {date}.",
+        "announce_locked": "La puerta {day} se abre el {date}.",
+        "announce_openall": "Modo demo: todas las puertas están abiertas.",
+        "announce_reset": "Calendario restablecido."
+      }
+    },
+    "doors": [
+      {
+        "day": 1,
+        "title": "Ocho pilares, un framework",
+        "body": "Seguridad, optimización de costes, eficiencia del rendimiento, fiabilidad, excelencia operativa, sostenibilidad, soberanía y agéntica — ocho pilares, cada uno con sus controles y requisitos de evidencia. Cada hallazgo pertenece exactamente a uno de ellos.",
+        "link": "/saeulen/",
+        "link_label": "Ver los ocho pilares"
+      },
+      {
+        "day": 2,
+        "title": "La factura es una señal de arquitectura",
+        "body": "La optimización de costes analiza el desperdicio, la capacidad inactiva y el rightsizing — no para gastar menos, sino para ver dónde la arquitectura dejó de ajustarse a la demanda.",
+        "link": "/pillars/cost-optimization/",
+        "link_label": "Leer el pilar de Costes"
+      },
+      {
+        "day": 3,
+        "title": "Dimensionar para la carga real",
+        "body": "La eficiencia del rendimiento cubre el escalado, la caché y la ubicación de cargas de trabajo. El objetivo es margen medible, no capacidad esperada.",
+        "link": "/pillars/performance-efficiency/",
+        "link_label": "Leer el pilar de Rendimiento"
+      },
+      {
+        "day": 4,
+        "title": "Supón que el fallo ocurrirá",
+        "body": "La fiabilidad trata de la recuperación: copias de seguridad, diseño multizona, comprobaciones de estado y rutas de degradación claras. Wombat pregunta cómo se comporta una carga cuando desaparece un componente.",
+        "link": "/pillars/reliability/",
+        "link_label": "Leer el pilar de Fiabilidad"
+      },
+      {
+        "day": 5,
+        "title": "Los runbooks también son código",
+        "body": "La excelencia operativa cubre monitorización, alertas, automatización y gestión del cambio. Una alerta sin runbook cuenta como una carencia.",
+        "link": "/pillars/operational-excellence/",
+        "link_label": "Leer el pilar de Excelencia operativa"
+      },
+      {
+        "day": 6,
+        "title": "La eficiencia es una decisión climática",
+        "body": "El pilar de Sostenibilidad analiza el uso de recursos, la elección de región y el diseño consciente del carbono. Apagar lo que no se usa es la optimización más barata.",
+        "link": "/pillars/sustainability/",
+        "link_label": "Leer el pilar de Sostenibilidad"
+      },
+      {
+        "day": 7,
+        "title": "Conoce tu vía de salida",
+        "body": "La soberanía cubre la residencia de datos, la dependencia de proveedores y la portabilidad. La pregunta incómoda: si este proveedor cambiara sus condiciones mañana, ¿qué seguiría funcionando?",
+        "link": "/pillars/sovereign/",
+        "link_label": "Leer el pilar de Soberanía"
+      },
+      {
+        "day": 8,
+        "title": "IA con las políticas adjuntas",
+        "body": "Agéntica es el nuevo pilar de Wombat: asistencia de IA para revisiones, remediación y operaciones, sujeta a los mismos controles y requisitos de evidencia que todo lo demás.",
+        "link": "/pillars/agentic/",
+        "link_label": "Leer el pilar Agéntico"
+      },
+      {
+        "day": 9,
+        "title": "Cada hallazgo tiene un ID",
+        "body": "La biblioteca de controles es la unidad de evidencia. Cada control tiene un código como WAF-SEC-010, un pilar, un mapeo de proveedor y una comprobación automatizable.",
+        "link": "/controls/",
+        "link_label": "Explorar los controles"
+      },
+      {
+        "day": 10,
+        "title": "Ver dónde se solapan los frameworks",
+        "body": "La página de comparación sitúa a Wombat frente a los frameworks cloud conocidos, para ver qué reutilizar y qué añadir — en lugar de reemplazar el proceso que ya tienes.",
+        "link": "/comparison/",
+        "link_label": "Comparar los frameworks"
+      },
+      {
+        "day": 11,
+        "title": "Una checklist dice qué, no por qué",
+        "body": "¿Por qué no usar simplemente una checklist de proveedor, una hoja de cálculo o el framework que ya tienes? La página de por qué no responde directamente a esas objeciones.",
+        "link": "/why-not/",
+        "link_label": "Leer las objeciones honestas"
+      },
+      {
+        "day": 12,
+        "title": "Las decisiones dejan rastro",
+        "body": "Los cambios del framework pasan por RFC públicas. Puedes leer cada propuesta, comentarla y seguirla hasta la entrada del changelog que produjo.",
+        "link": "/rfc/",
+        "link_label": "Abrir el seguimiento de RFC"
+      },
+      {
+        "day": 13,
+        "title": "Las palabras significan lo mismo aquí",
+        "body": "Soberanía, control, evidencia, brecha — el glosario fija el vocabulario para que un hallazgo signifique lo mismo en una revisión de diseño, una auditoría y una ejecución de pipeline.",
+        "link": "/glossary/",
+        "link_label": "Abrir el glosario"
+      },
+      {
+        "day": 14,
+        "title": "Puntúa tú mismo una carga de trabajo",
+        "body": "WOMBATpass es la CLI abierta: escanea tu infraestructura como código, la contrasta con los controles y genera un resultado que puedes versionar, comparar y compartir.",
+        "link": "/wombatpass/",
+        "link_label": "Conocer WOMBATpass"
+      },
+      {
+        "day": 15,
+        "title": "De cero al primer escaneo",
+        "body": "La guía de instalación cubre la CLI, el servidor, el panel y las imágenes de contenedor, con comandos para copiar y pegar en cada plataforma.",
+        "link": "/wombatpass-install/",
+        "link_label": "Leer la guía de instalación"
+      },
+      {
+        "day": 16,
+        "title": "Cumplimiento en cada pull request",
+        "body": "La GitHub Action ejecuta WOMBATpass en CI para Terraform, Bicep, CDK o Pulumi, y puede hacer fallar el build ante violaciones de políticas.",
+        "link": "/wombatpass-action/",
+        "link_label": "Ver la GitHub Action"
+      },
+      {
+        "day": 17,
+        "title": "Pregúntale a tu infraestructura",
+        "body": "El puente MCP expone los resultados y endpoints de WOMBATpass como herramientas para asistentes de IA, para que un agente consulte una ejecución en lugar de adivinar.",
+        "link": "/wombatpass-mcp/",
+        "link_label": "Ver el puente MCP"
+      },
+      {
+        "day": 18,
+        "title": "Comparte el resultado, no solo el número",
+        "body": "La scorecard convierte una ejecución de WOMBATpass en una imagen de 1200×630, una insignia para el README y fragmentos para copiar. Todo se ejecuta en tu navegador.",
+        "link": "/wombatpass/scorecard/",
+        "link_label": "Crear una scorecard"
+      },
+      {
+        "day": 19,
+        "title": "Nada cambia en silencio",
+        "body": "Cada release del framework, cambio de scoring y nuevo control llega al changelog con un enlace a la RFC o pull request que lo originó.",
+        "link": "/changelog/",
+        "link_label": "Leer el changelog"
+      },
+      {
+        "day": 20,
+        "title": "Ver lo que viene",
+        "body": "La hoja de ruta muestra lo planificado, lo que está en marcha y lo que sigue abierto a debate. Es un plan, no una promesa — y es público.",
+        "link": "/roadmap/",
+        "link_label": "Ver la hoja de ruta"
+      },
+      {
+        "day": 21,
+        "title": "Notas de campo, no marketing",
+        "body": "El blog reúne artículos técnicos y experiencias de personas que usan Wombat en entornos reales.",
+        "link": "/blog/",
+        "link_label": "Leer el blog"
+      },
+      {
+        "day": 22,
+        "title": "No estás solo en esto",
+        "body": "Las conferencias, Slack y GitHub Discussions son donde el framework se debate, se mejora y se explica. Trae una pregunta.",
+        "link": "/conferences/",
+        "link_label": "Encontrar la comunidad"
+      },
+      {
+        "day": 23,
+        "title": "El mejor control es el que escribiste tú",
+        "body": "Contribuir cubre RFC, propuestas de controles, correcciones de documentación y código. Las pull requests pequeñas y centradas son bienvenidas.",
+        "link": "/contributing/",
+        "link_label": "Cómo contribuir"
+      },
+      {
+        "day": 24,
+        "title": "Una última casa",
+        "body": "Veinticuatro ideas, un framework abierto. Construyas lo que construyas estas fiestas, mantén la soberanía y la medición — y cuéntanos qué encuentras.",
+        "link": "/stay-updated/",
+        "link_label": "Seguir la próxima release"
+      }
+    ]
+  },
+  "fr": {
+    "year": 2026,
+    "ui": {
+      "badge_demo": "Mode démo — les 24 portes sont ouvertes",
+      "badge_holiday": "Bel advent de la part de Wombat",
+      "hero_title_line1": "Ouvrez une porte.",
+      "hero_accent": "Découvrez",
+      "hero_title_line2": "une idée.",
+      "hero_lead": "Vingt-quatre petites maisons de la communauté Wombat : une idée par jour — piliers, contrôles, outils et façons de participer. Les maisons s'ouvrent en décembre et restent ouvertes une fois leur jour passé.",
+      "btn_calendar": "Voir le calendrier",
+      "btn_framework": "Découvrir le framework",
+      "hero_note": "Les maisons ouvertes sont mémorisées uniquement dans ce navigateur. Sans compte, sans suivi.",
+      "hero_holiday": "Joyeuses fêtes de la part de la communauté Wombat",
+      "month": "décembre",
+      "board_sub": "Chaque maison s'ouvre à minuit, heure locale, et reste ouverte une fois son jour passé. Vos clics sont mémorisés dans ce navigateur.",
+      "opened_word": "ouverts",
+      "demo_chip": "Démo",
+      "open_all": "Tout ouvrir",
+      "reset": "Réinitialiser",
+      "noscript": "Le calendrier a besoin de JavaScript pour ouvrir ses maisons. Chaque idée renvoie à une page également accessible depuis la navigation.",
+      "how_title": "Comment fonctionne le calendrier.",
+      "how_1_title": "Une maison par jour",
+      "how_1_desc": "Chaque maison s'ouvre le jour de décembre qui lui correspond, à minuit heure locale. Un jour manqué ? Elle reste ouverte — le calendrier rattrape pour vous.",
+      "how_2_title": "Chaque porte mène plus loin",
+      "how_2_desc": "Rien derrière une porte n'est une impasse. Chaque idée renvoie au pilier, au contrôle, à l'outil ou à la page où se trouvent les vrais détails.",
+      "how_3_title": "Rien ne quitte votre navigateur",
+      "how_3_desc": "Les maisons que vous avez ouvertes sont stockées dans <code>localStorage</code> sur cet appareil. Sans compte, sans serveur, sans événement analytics.",
+      "cta_title": "Le calendrier se termine. Pas le framework.",
+      "cta_lead": "Wombat est sous Apache-2.0, porté par la communauté et développé ouvertement. Commencez par un pilier, scannez une charge de travail ou rejoignez le prochain RFC.",
+      "cta_primary": "Commencer avec WOMBATpass",
+      "cta_docs": "Documentation",
+      "cta_contribute": "Contribuer",
+      "cta_holiday": "Rendez-vous en janvier",
+      "modal_close": "Fermer la porte",
+      "modal_title_fallback": "Porte",
+      "intro_kicker": "Bel advent de la part de Wombat",
+      "intro_title": "C'est Noël chez Wombat.",
+      "intro_body": "Le calendrier de l'avent est ouvert — vingt-quatre petites maisons, une idée par jour jusqu'à la veille de Noël. Les portes passées restent ouvertes, pour que rien ne se perde pendant les fêtes. De toute la communauté Wombat : de très joyeuses fêtes.",
+      "intro_open": "Ouvrir le calendrier",
+      "intro_close": "Fermer",
+      "intro_note": "Rendez-vous en janvier",
+      "intro_close_aria": "Fermer le message",
+      "js": {
+        "locked": "Fermé",
+        "open": "Ouvert",
+        "opened": "Ouvert",
+        "today": "Aujourd'hui",
+        "modal_day": "{day} décembre",
+        "aria_door": "Porte {day}, {state}. {title}",
+        "aria_opens": "Ouvre le {date}.",
+        "announce_locked": "La porte {day} s'ouvre le {date}.",
+        "announce_openall": "Mode démo : toutes les portes sont ouvertes.",
+        "announce_reset": "Calendrier réinitialisé."
+      }
+    },
+    "doors": [
+      {
+        "day": 1,
+        "title": "Huit piliers, un framework",
+        "body": "Sécurité, optimisation des coûts, efficacité des performances, fiabilité, excellence opérationnelle, durabilité, souveraineté et agentique — huit piliers, chacun avec ses contrôles et ses exigences de preuve. Chaque constat appartient à un seul d'entre eux.",
+        "link": "/saeulen/",
+        "link_label": "Voir les huit piliers"
+      },
+      {
+        "day": 2,
+        "title": "La facture est un signal d'architecture",
+        "body": "L'optimisation des coûts examine le gaspillage, la capacité inactive et le rightsizing — non pour dépenser moins, mais pour voir où l'architecture ne correspond plus à la demande.",
+        "link": "/pillars/cost-optimization/",
+        "link_label": "Lire le pilier Coûts"
+      },
+      {
+        "day": 3,
+        "title": "Dimensionner pour la charge réelle",
+        "body": "L'efficacité des performances couvre la mise à l'échelle, le cache et le placement des charges de travail. L'objectif est une marge mesurable, pas une capacité espérée.",
+        "link": "/pillars/performance-efficiency/",
+        "link_label": "Lire le pilier Performances"
+      },
+      {
+        "day": 4,
+        "title": "Partir du principe que la panne arrivera",
+        "body": "La fiabilité concerne la reprise : sauvegardes, conception multi-zone, contrôles de santé et chemins de dégradation clairs. Wombat demande comment une charge de travail se comporte quand un composant disparaît.",
+        "link": "/pillars/reliability/",
+        "link_label": "Lire le pilier Fiabilité"
+      },
+      {
+        "day": 5,
+        "title": "Les runbooks sont aussi du code",
+        "body": "L'excellence opérationnelle couvre la supervision, l'alerte, l'automatisation et la gestion du changement. Une alerte sans runbook compte comme une lacune.",
+        "link": "/pillars/operational-excellence/",
+        "link_label": "Lire le pilier Excellence opérationnelle"
+      },
+      {
+        "day": 6,
+        "title": "L'efficacité est un choix climatique",
+        "body": "Le pilier Durabilité examine l'utilisation des ressources, le choix de région et une conception attentive au carbone. Éteindre ce dont on n'a pas besoin est l'optimisation la moins chère.",
+        "link": "/pillars/sustainability/",
+        "link_label": "Lire le pilier Durabilité"
+      },
+      {
+        "day": 7,
+        "title": "Connaître son chemin de sortie",
+        "body": "La souveraineté couvre la résidence des données, la dépendance fournisseur et la portabilité. La question inconfortable : si ce fournisseur changeait ses conditions demain, que fonctionnerait encore ?",
+        "link": "/pillars/sovereign/",
+        "link_label": "Lire le pilier Souveraineté"
+      },
+      {
+        "day": 8,
+        "title": "L'IA, avec les politiques attachées",
+        "body": "Agentique est le nouveau pilier de Wombat : une assistance IA pour les revues, la remédiation et les opérations, encadrée par les mêmes contrôles et exigences de preuve que le reste.",
+        "link": "/pillars/agentic/",
+        "link_label": "Lire le pilier Agentique"
+      },
+      {
+        "day": 9,
+        "title": "Chaque constat a un identifiant",
+        "body": "La bibliothèque de contrôles est l'unité de preuve. Chaque contrôle possède un code comme WAF-SEC-010, un pilier, un mapping fournisseur et une vérification automatisable.",
+        "link": "/controls/",
+        "link_label": "Parcourir les contrôles"
+      },
+      {
+        "day": 10,
+        "title": "Voir où les frameworks se recoupent",
+        "body": "La page de comparaison situe Wombat face aux frameworks cloud connus, pour voir ce qu'il faut réutiliser et ce qu'il faut ajouter — au lieu de remplacer le processus existant.",
+        "link": "/comparison/",
+        "link_label": "Comparer les frameworks"
+      },
+      {
+        "day": 11,
+        "title": "Une checklist dit quoi, pas pourquoi",
+        "body": "Pourquoi ne pas simplement utiliser une checklist fournisseur, un tableur ou le framework que vous avez déjà ? La page « pourquoi pas » répond directement à ces objections.",
+        "link": "/why-not/",
+        "link_label": "Lire les objections honnêtes"
+      },
+      {
+        "day": 12,
+        "title": "Les décisions laissent une trace",
+        "body": "Les évolutions du framework passent par des RFC publiques. Vous pouvez lire chaque proposition, la commenter et suivre son entrée dans le changelog.",
+        "link": "/rfc/",
+        "link_label": "Ouvrir le suivi des RFC"
+      },
+      {
+        "day": 13,
+        "title": "Les mots ont le même sens ici",
+        "body": "Souveraineté, contrôle, preuve, écart — le glossaire fixe le vocabulaire pour qu'un constat signifie la même chose en revue de conception, en audit et dans un pipeline.",
+        "link": "/glossary/",
+        "link_label": "Ouvrir le glossaire"
+      },
+      {
+        "day": 14,
+        "title": "Évaluer soi-même une charge de travail",
+        "body": "WOMBATpass est la CLI ouverte : elle analyse votre infrastructure as code, la confronte aux contrôles et produit un résultat que vous pouvez versionner, comparer et partager.",
+        "link": "/wombatpass/",
+        "link_label": "Découvrir WOMBATpass"
+      },
+      {
+        "day": 15,
+        "title": "De zéro au premier scan",
+        "body": "Le guide d'installation couvre la CLI, le serveur, le tableau de bord et les images de conteneur, avec des commandes à copier-coller pour chaque plateforme.",
+        "link": "/wombatpass-install/",
+        "link_label": "Lire le guide d'installation"
+      },
+      {
+        "day": 16,
+        "title": "La conformité à chaque pull request",
+        "body": "La GitHub Action exécute WOMBATpass dans la CI pour Terraform, Bicep, CDK ou Pulumi, et peut faire échouer le build en cas de violation de politique.",
+        "link": "/wombatpass-action/",
+        "link_label": "Voir la GitHub Action"
+      },
+      {
+        "day": 17,
+        "title": "Interroger son infrastructure",
+        "body": "Le pont MCP expose les résultats et points de terminaison WOMBATpass comme outils pour les assistants IA, afin qu'un agent consulte un run au lieu de deviner.",
+        "link": "/wombatpass-mcp/",
+        "link_label": "Voir le pont MCP"
+      },
+      {
+        "day": 18,
+        "title": "Partager le résultat, pas seulement le chiffre",
+        "body": "La scorecard transforme un run WOMBATpass en image 1200×630, badge README et extraits à copier-coller. Tout se passe dans votre navigateur.",
+        "link": "/wombatpass/scorecard/",
+        "link_label": "Créer une scorecard"
+      },
+      {
+        "day": 19,
+        "title": "Rien ne change en silence",
+        "body": "Chaque release du framework, changement de scoring et ajout de contrôle arrive dans le changelog avec un lien vers la RFC ou la pull request d'origine.",
+        "link": "/changelog/",
+        "link_label": "Lire le changelog"
+      },
+      {
+        "day": 20,
+        "title": "Voir ce qui arrive",
+        "body": "La feuille de route montre ce qui est prévu, en cours et encore ouvert à la discussion. C'est un plan, pas une promesse — et il est public.",
+        "link": "/roadmap/",
+        "link_label": "Voir la feuille de route"
+      },
+      {
+        "day": 21,
+        "title": "Des notes de terrain, pas du marketing",
+        "body": "Le blog rassemble des articles techniques et des retours d'expérience de personnes qui utilisent Wombat dans de vrais environnements.",
+        "link": "/blog/",
+        "link_label": "Lire le blog"
+      },
+      {
+        "day": 22,
+        "title": "Vous n'êtes pas seul",
+        "body": "Les conférences, Slack et GitHub Discussions sont les lieux où le framework se discute, s'améliore et s'explique. Venez avec une question.",
+        "link": "/conferences/",
+        "link_label": "Trouver la communauté"
+      },
+      {
+        "day": 23,
+        "title": "Le meilleur contrôle est celui que vous avez écrit",
+        "body": "Contribuer couvre les RFC, les propositions de contrôles, les corrections de documentation et le code. Les petites pull requests ciblées sont bienvenues.",
+        "link": "/contributing/",
+        "link_label": "Comment contribuer"
+      },
+      {
+        "day": 24,
+        "title": "Une dernière maison",
+        "body": "Vingt-quatre idées, un framework ouvert. Quoi que vous construisiez pendant les fêtes, restez souverain, restez mesurable — et racontez-nous ce que vous trouvez.",
+        "link": "/stay-updated/",
+        "link_label": "Suivre la prochaine release"
+      }
+    ]
+  },
+  "it": {
+    "year": 2026,
+    "ui": {
+      "badge_demo": "Modalità demo — tutte le 24 porte sbloccate",
+      "badge_holiday": "Buon dicembre da Wombat",
+      "hero_title_line1": "Apri una porta.",
+      "hero_accent": "Scopri",
+      "hero_title_line2": "un'idea.",
+      "hero_lead": "Ventiquattro piccole case dalla community di Wombat: un'idea al giorno — pilastri, controlli, strumenti e modi per partecipare. Le case si aprono a dicembre e restano aperte una volta passato il loro giorno.",
+      "btn_calendar": "Vai al calendario",
+      "btn_framework": "Esplora il framework",
+      "hero_note": "Le case aperte vengono ricordate solo in questo browser. Nessun account, nessun tracciamento.",
+      "hero_holiday": "Buone feste dalla community di Wombat",
+      "month": "dicembre",
+      "board_sub": "Ogni casa si apre a mezzanotte, ora locale, e resta aperta una volta passato il suo giorno. I tuoi clic vengono ricordati in questo browser.",
+      "opened_word": "aperti",
+      "demo_chip": "Demo",
+      "open_all": "Apri tutte",
+      "reset": "Reimposta",
+      "noscript": "Il calendario ha bisogno di JavaScript per aprire le case. Ogni idea rimanda a una pagina raggiungibile anche dalla navigazione.",
+      "how_title": "Come funziona il calendario.",
+      "how_1_title": "Una casa al giorno",
+      "how_1_desc": "Ogni casa si apre nel suo giorno di dicembre, a mezzanotte ora locale. Hai perso un giorno? Resta aperta: il calendario recupera per te.",
+      "how_2_title": "Ogni porta porta più lontano",
+      "how_2_desc": "Nulla dietro una porta è un vicolo cieco. Ogni idea rimanda al pilastro, al controllo, allo strumento o alla pagina con i dettagli veri.",
+      "how_3_title": "Niente esce dal tuo browser",
+      "how_3_desc": "Le case che hai aperto vengono salvate in <code>localStorage</code> su questo dispositivo. Nessun account, nessun server, nessun evento analytics.",
+      "cta_title": "Il calendario finisce. Il framework no.",
+      "cta_lead": "Wombat è Apache-2.0, guidato dalla community e sviluppato in pubblico. Inizia da un pilastro, analizza un workload o partecipa al prossimo RFC.",
+      "cta_primary": "Inizia con WOMBATpass",
+      "cta_docs": "Documentazione",
+      "cta_contribute": "Contribuisci",
+      "cta_holiday": "Ci vediamo a gennaio",
+      "modal_close": "Chiudi la porta",
+      "modal_title_fallback": "Porta",
+      "intro_kicker": "Buon dicembre da Wombat",
+      "intro_title": "È Natale da Wombat.",
+      "intro_body": "Il calendario dell'avvento è aperto — ventiquattro piccole case, un'idea al giorno fino alla vigilia di Natale. Le porte passate restano aperte, così nulla si perde durante le feste. Da tutta la community di Wombat: buone e serene feste.",
+      "intro_open": "Apri il calendario",
+      "intro_close": "Chiudi",
+      "intro_note": "Ci vediamo a gennaio",
+      "intro_close_aria": "Chiudi il messaggio",
+      "js": {
+        "locked": "Bloccato",
+        "open": "Aperto",
+        "opened": "Aperto",
+        "today": "Oggi",
+        "modal_day": "{day} dicembre",
+        "aria_door": "Porta {day}, {state}. {title}",
+        "aria_opens": "Si apre il {date}.",
+        "announce_locked": "La porta {day} si apre il {date}.",
+        "announce_openall": "Modalità demo: tutte le porte sono aperte.",
+        "announce_reset": "Calendario reimpostato."
+      }
+    },
+    "doors": [
+      {
+        "day": 1,
+        "title": "Otto pilastri, un framework",
+        "body": "Sicurezza, ottimizzazione dei costi, efficienza delle prestazioni, affidabilità, eccellenza operativa, sostenibilità, sovranità e agentic — otto pilastri, ognuno con controlli e requisiti di evidenza. Ogni risultato appartiene esattamente a uno di essi.",
+        "link": "/saeulen/",
+        "link_label": "Vedi gli otto pilastri"
+      },
+      {
+        "day": 2,
+        "title": "La bolletta è un segnale di architettura",
+        "body": "L'ottimizzazione dei costi guarda a sprechi, capacità inattiva e rightsizing — non per spendere meno, ma per vedere dove l'architettura non corrisponde più alla domanda.",
+        "link": "/pillars/cost-optimization/",
+        "link_label": "Leggi il pilastro Costi"
+      },
+      {
+        "day": 3,
+        "title": "Dimensionare per il carico reale",
+        "body": "L'efficienza delle prestazioni copre scalabilità, caching e posizionamento dei workload. L'obiettivo è un margine misurabile, non capacità sperata.",
+        "link": "/pillars/performance-efficiency/",
+        "link_label": "Leggi il pilastro Prestazioni"
+      },
+      {
+        "day": 4,
+        "title": "Dai per scontato il guasto",
+        "body": "L'affidabilità riguarda il recupero: backup, design multi-zona, health check e percorsi di degrado chiari. Wombat chiede come si comporta un workload quando un componente scompare.",
+        "link": "/pillars/reliability/",
+        "link_label": "Leggi il pilastro Affidabilità"
+      },
+      {
+        "day": 5,
+        "title": "Anche i runbook sono codice",
+        "body": "L'eccellenza operativa copre monitoraggio, alerting, automazione e change management. Un alert senza runbook conta come una lacuna.",
+        "link": "/pillars/operational-excellence/",
+        "link_label": "Leggi il pilastro Eccellenza operativa"
+      },
+      {
+        "day": 6,
+        "title": "L'efficienza è una scelta climatica",
+        "body": "La sostenibilità guarda all'uso delle risorse, alla scelta della regione e al design attento al carbonio. Spegnere ciò che non serve è l'ottimizzazione più economica.",
+        "link": "/pillars/sustainability/",
+        "link_label": "Leggi il pilastro Sostenibilità"
+      },
+      {
+        "day": 7,
+        "title": "Conosci la tua via d'uscita",
+        "body": "La sovranità copre residenza dei dati, dipendenza dal fornitore e portabilità. La domanda scomoda: se questo fornitore cambiasse le condizioni domani, cosa funzionerebbe ancora?",
+        "link": "/pillars/sovereign/",
+        "link_label": "Leggi il pilastro Sovranità"
+      },
+      {
+        "day": 8,
+        "title": "IA con le policy allegate",
+        "body": "Agentic è il nuovo pilastro di Wombat: assistenza IA per revisioni, remediation e operazioni, vincolata agli stessi controlli e requisiti di evidenza di tutto il resto.",
+        "link": "/pillars/agentic/",
+        "link_label": "Leggi il pilastro Agentic"
+      },
+      {
+        "day": 9,
+        "title": "Ogni risultato ha un ID",
+        "body": "La libreria dei controlli è l'unità di evidenza. Ogni controllo ha un codice come WAF-SEC-010, un pilastro, una mappatura del provider e una verifica automatizzabile.",
+        "link": "/controls/",
+        "link_label": "Sfoglia i controlli"
+      },
+      {
+        "day": 10,
+        "title": "Vedere dove i framework si sovrappongono",
+        "body": "La pagina di confronto mette Wombat accanto ai framework cloud più noti, per vedere cosa riusare e cosa aggiungere — invece di sostituire il processo che hai già.",
+        "link": "/comparison/",
+        "link_label": "Confronta i framework"
+      },
+      {
+        "day": 11,
+        "title": "Una checklist dice cosa, non perché",
+        "body": "Perché non usare semplicemente una checklist del provider, un foglio di calcolo o il framework che hai già? La pagina del perché no risponde direttamente a queste obiezioni.",
+        "link": "/why-not/",
+        "link_label": "Leggi le obiezioni oneste"
+      },
+      {
+        "day": 12,
+        "title": "Le decisioni lasciano una traccia",
+        "body": "Le modifiche al framework passano da RFC pubbliche. Puoi leggere ogni proposta, commentarla e seguirla fino alla voce del changelog che ha prodotto.",
+        "link": "/rfc/",
+        "link_label": "Apri il tracker RFC"
+      },
+      {
+        "day": 13,
+        "title": "Le parole qui significano la stessa cosa",
+        "body": "Sovranità, controllo, evidenza, gap — il glossario fissa il vocabolario, così un risultato significa la stessa cosa in una revisione di design, in un audit e in una pipeline.",
+        "link": "/glossary/",
+        "link_label": "Apri il glossario"
+      },
+      {
+        "day": 14,
+        "title": "Valuta tu stesso un workload",
+        "body": "WOMBATpass è la CLI aperta: analizza la tua infrastructure as code, la confronta con i controlli e produce un risultato che puoi versionare, confrontare e condividere.",
+        "link": "/wombatpass/",
+        "link_label": "Scopri WOMBATpass"
+      },
+      {
+        "day": 15,
+        "title": "Da zero al primo scan",
+        "body": "La guida all'installazione copre CLI, server, dashboard e immagini container, con comandi da copiare e incollare per ogni piattaforma.",
+        "link": "/wombatpass-install/",
+        "link_label": "Leggi la guida all'installazione"
+      },
+      {
+        "day": 16,
+        "title": "Compliance a ogni pull request",
+        "body": "La GitHub Action esegue WOMBATpass in CI per Terraform, Bicep, CDK o Pulumi e può far fallire la build in caso di violazioni delle policy.",
+        "link": "/wombatpass-action/",
+        "link_label": "Vedi la GitHub Action"
+      },
+      {
+        "day": 17,
+        "title": "Chiedi alla tua infrastruttura",
+        "body": "Il bridge MCP espone risultati ed endpoint di WOMBATpass come strumenti per assistenti IA, così un agente può consultare un'esecuzione invece di indovinare.",
+        "link": "/wombatpass-mcp/",
+        "link_label": "Vedi il bridge MCP"
+      },
+      {
+        "day": 18,
+        "title": "Condividi il risultato, non solo il numero",
+        "body": "La scorecard trasforma un'esecuzione di WOMBATpass in un'immagine 1200×630, un badge per il README e snippet da copiare. Funziona interamente nel browser.",
+        "link": "/wombatpass/scorecard/",
+        "link_label": "Crea una scorecard"
+      },
+      {
+        "day": 19,
+        "title": "Niente cambia in silenzio",
+        "body": "Ogni release del framework, modifica allo scoring e nuovo controllo finisce nel changelog con un link alla RFC o alla pull request che l'ha generato.",
+        "link": "/changelog/",
+        "link_label": "Leggi il changelog"
+      },
+      {
+        "day": 20,
+        "title": "Vedi cosa arriva",
+        "body": "La roadmap mostra cosa è pianificato, cosa è in corso e cosa è ancora aperto alla discussione. È un piano, non una promessa — ed è pubblica.",
+        "link": "/roadmap/",
+        "link_label": "Vedi la roadmap"
+      },
+      {
+        "day": 21,
+        "title": "Note dal campo, non marketing",
+        "body": "Il blog raccoglie articoli tecnici e resoconti di esperienze di chi usa Wombat in ambienti reali.",
+        "link": "/blog/",
+        "link_label": "Leggi il blog"
+      },
+      {
+        "day": 22,
+        "title": "Non sei solo",
+        "body": "Conferenze, Slack e GitHub Discussions sono i luoghi dove il framework viene discusso, migliorato e spiegato. Porta una domanda.",
+        "link": "/conferences/",
+        "link_label": "Trova la community"
+      },
+      {
+        "day": 23,
+        "title": "Il controllo migliore è quello che hai scritto tu",
+        "body": "Contribuire copre RFC, proposte di controlli, correzioni alla documentazione e codice. Le pull request piccole e mirate sono benvenute.",
+        "link": "/contributing/",
+        "link_label": "Come contribuire"
+      },
+      {
+        "day": 24,
+        "title": "Un'ultima casa",
+        "body": "Ventiquattro idee, un framework aperto. Qualunque cosa costruirai durante le feste, resta sovrano, resta misurabile — e raccontaci cosa trovi.",
+        "link": "/stay-updated/",
+        "link_label": "Segui la prossima release"
+      }
+    ]
+  },
+  "nl": {
+    "year": 2026,
+    "ui": {
+      "badge_demo": "Demomodus — alle 24 deuren ontgrendeld",
+      "badge_holiday": "Fijne decembermaand van Wombat",
+      "hero_title_line1": "Open een deur.",
+      "hero_accent": "Ontdek",
+      "hero_title_line2": "een idee.",
+      "hero_lead": "Vierentwintig kleine huisjes van de Wombat-community: elke dag één idee — pijlers, controls, tools en manieren om mee te doen. De huisjes openen in december en blijven open zodra hun dag voorbij is.",
+      "btn_calendar": "Naar de kalender",
+      "btn_framework": "Ontdek het framework",
+      "hero_note": "Geopende huisjes worden alleen in deze browser onthouden. Geen account, geen tracking.",
+      "hero_holiday": "Fijne feestdagen van de Wombat-community",
+      "month": "december",
+      "board_sub": "Elk huisje opent om middernacht lokale tijd en blijft open zodra zijn dag voorbij is. Je klikken worden in deze browser onthouden.",
+      "opened_word": "geopend",
+      "demo_chip": "Demo",
+      "open_all": "Alles openen",
+      "reset": "Resetten",
+      "noscript": "De kalender heeft JavaScript nodig om de huisjes te openen. Elk idee erachter linkt naar een pagina die ook via de navigatie bereikbaar is.",
+      "how_title": "Zo werkt de kalender.",
+      "how_1_title": "Eén huisje per dag",
+      "how_1_desc": "Elk huisje opent op zijn decemberdag, om middernacht lokale tijd. Een dag gemist? Het blijft open — de kalender haalt het voor je in.",
+      "how_2_title": "Elke deur leidt verder",
+      "how_2_desc": "Niets achter een deur is een doodlopende weg. Elk idee verwijst naar de pijler, control, tool of pagina met de echte details.",
+      "how_3_title": "Niets verlaat je browser",
+      "how_3_desc": "Welke huisjes je hebt geopend, wordt opgeslagen in <code>localStorage</code> op dit apparaat. Geen account, geen server, geen analytics-event.",
+      "cta_title": "De kalender eindigt. Het framework niet.",
+      "cta_lead": "Wombat is Apache-2.0, communitygedreven en open ontwikkeld. Begin met één pijler, scan één workload of sluit je aan bij de volgende RFC.",
+      "cta_primary": "Start met WOMBATpass",
+      "cta_docs": "Documentatie",
+      "cta_contribute": "Bijdragen",
+      "cta_holiday": "Tot in januari",
+      "modal_close": "Deur sluiten",
+      "modal_title_fallback": "Deur",
+      "intro_kicker": "Fijne decembermaand van Wombat",
+      "intro_title": "Kersttijd bij Wombat.",
+      "intro_body": "De adventskalender is open — vierentwintig kleine huisjes, elke dag één idee tot kerstavond. Eerdere deurtjes blijven open, zodat er tijdens de feestdagen niets verloren gaat. Namens de hele Wombat-community: fijne en vredevolle feestdagen.",
+      "intro_open": "Kalender openen",
+      "intro_close": "Sluiten",
+      "intro_note": "Tot in januari",
+      "intro_close_aria": "Groet sluiten",
+      "js": {
+        "locked": "Vergrendeld",
+        "open": "Open",
+        "opened": "Geopend",
+        "today": "Vandaag",
+        "modal_day": "{day} december",
+        "aria_door": "Deur {day}, {state}. {title}",
+        "aria_opens": "Opent op {date}.",
+        "announce_locked": "Deur {day} opent op {date}.",
+        "announce_openall": "Demomodus: alle deuren zijn open.",
+        "announce_reset": "Kalender gereset."
+      }
+    },
+    "doors": [
+      {
+        "day": 1,
+        "title": "Acht pijlers, één framework",
+        "body": "Beveiliging, kostenoptimalisatie, performance-efficiëntie, betrouwbaarheid, operationele excellentie, duurzaamheid, soevereiniteit en agentic — acht pijlers, elk met eigen controls en bewijseisen. Elke bevinding hoort bij precies één ervan.",
+        "link": "/saeulen/",
+        "link_label": "Bekijk de acht pijlers"
+      },
+      {
+        "day": 2,
+        "title": "De rekening is een architectuursignaal",
+        "body": "Kostenoptimalisatie kijkt naar verspilling, onbenutte capaciteit en rightsizing — niet om minder uit te geven, maar om te zien waar de architectuur niet meer bij de vraag past.",
+        "link": "/pillars/cost-optimization/",
+        "link_label": "Lees de pijler Kosten"
+      },
+      {
+        "day": 3,
+        "title": "Recht op de werkelijke belasting",
+        "body": "Performance-efficiëntie gaat over schalen, caching en workloadplaatsing. Het doel is meetbare ruimte, geen capaciteit op de gok.",
+        "link": "/pillars/performance-efficiency/",
+        "link_label": "Lees de pijler Performance"
+      },
+      {
+        "day": 4,
+        "title": "Ga uit van de storing",
+        "body": "Betrouwbaarheid gaat over herstel: back-ups, multi-zone-ontwerp, health checks en duidelijke degradatiepaden. Wombat vraagt hoe een workload zich gedraagt wanneer een component wegvalt.",
+        "link": "/pillars/reliability/",
+        "link_label": "Lees de pijler Betrouwbaarheid"
+      },
+      {
+        "day": 5,
+        "title": "Runbooks zijn ook code",
+        "body": "Operationele excellentie omvat monitoring, alarmering, automatisering en change management. Een alert zonder runbook telt als een gat.",
+        "link": "/pillars/operational-excellence/",
+        "link_label": "Lees de pijler Operationele excellentie"
+      },
+      {
+        "day": 6,
+        "title": "Efficiëntie is een klimaatkeuze",
+        "body": "Duurzaamheid kijkt naar resourcegebruik, regiokeuze en CO2-bewust ontwerp. Uitzetten wat je niet gebruikt is de goedkoopste optimalisatie.",
+        "link": "/pillars/sustainability/",
+        "link_label": "Lees de pijler Duurzaamheid"
+      },
+      {
+        "day": 7,
+        "title": "Ken je uitweg",
+        "body": "Soevereiniteit gaat over dataresidentie, leveranciersafhankelijkheid en portabiliteit. De ongemakkelijke vraag: als deze leverancier morgen zijn voorwaarden wijzigt, wat werkt dan nog?",
+        "link": "/pillars/sovereign/",
+        "link_label": "Lees de pijler Soevereiniteit"
+      },
+      {
+        "day": 8,
+        "title": "AI-hulp met beleid eraan vast",
+        "body": "Agentic is de nieuwe pijler van Wombat: AI-ondersteuning voor reviews, remediatie en operations, gebonden aan dezelfde controls en bewijseisen als al het andere.",
+        "link": "/pillars/agentic/",
+        "link_label": "Lees de pijler Agentic"
+      },
+      {
+        "day": 9,
+        "title": "Elke bevinding heeft een ID",
+        "body": "De controllbibliotheek is de eenheid van bewijs. Elke control heeft een code zoals WAF-SEC-010, een pijler, een leveranciersmapping en een automatiseerbare check.",
+        "link": "/controls/",
+        "link_label": "Bekijk de controls"
+      },
+      {
+        "day": 10,
+        "title": "Zie waar frameworks overlappen",
+        "body": "De vergelijkingspagina zet Wombat naast de bekende cloudframeworks, zodat je ziet wat je hergebruikt en wat je toevoegt — in plaats van je bestaande proces te vervangen.",
+        "link": "/comparison/",
+        "link_label": "Vergelijk de frameworks"
+      },
+      {
+        "day": 11,
+        "title": "Een checklist zegt wat, niet waarom",
+        "body": "Waarom niet gewoon een leverancierschecklist, een spreadsheet of het framework dat je al hebt? De why-not-pagina beantwoordt die bezwaren direct.",
+        "link": "/why-not/",
+        "link_label": "Lees de eerlijke bezwaren"
+      },
+      {
+        "day": 12,
+        "title": "Beslissingen laten een spoor achter",
+        "body": "Wijzigingen aan het framework lopen via publieke RFC's. Je kunt elk voorstel lezen, erop reageren en het volgen tot het changelog-item dat het opleverde.",
+        "link": "/rfc/",
+        "link_label": "Open de RFC-tracker"
+      },
+      {
+        "day": 13,
+        "title": "Woorden betekenen hier hetzelfde",
+        "body": "Soevereiniteit, control, bewijs, gat — de glossary legt de begrippen vast, zodat een bevinding in een designreview, audit en pipeline hetzelfde betekent.",
+        "link": "/glossary/",
+        "link_label": "Open de glossary"
+      },
+      {
+        "day": 14,
+        "title": "Beoordeel zelf een workload",
+        "body": "WOMBATpass is de open CLI: hij scant je infrastructure as code, toetst die aan de controls en levert een resultaat dat je kunt versioneren, vergelijken en delen.",
+        "link": "/wombatpass/",
+        "link_label": "Maak kennis met WOMBATpass"
+      },
+      {
+        "day": 15,
+        "title": "Van nul naar een eerste scan",
+        "body": "De installatiegids behandelt de CLI, server, dashboard en container-images, met kopieer-en-plakcommando's per platform.",
+        "link": "/wombatpass-install/",
+        "link_label": "Lees de installatiegids"
+      },
+      {
+        "day": 16,
+        "title": "Compliance bij elke pull request",
+        "body": "De GitHub Action draait WOMBATpass in CI voor Terraform, Bicep, CDK of Pulumi en kan de build laten stoppen bij beleidsschendingen.",
+        "link": "/wombatpass-action/",
+        "link_label": "Bekijk de GitHub Action"
+      },
+      {
+        "day": 17,
+        "title": "Vraag het je infrastructuur",
+        "body": "De MCP-bridge stelt WOMBATpass-resultaten en endpoints beschikbaar als tools voor AI-assistenten, zodat een agent een run kan opzoeken in plaats van te gokken.",
+        "link": "/wombatpass-mcp/",
+        "link_label": "Bekijk de MCP-bridge"
+      },
+      {
+        "day": 18,
+        "title": "Deel het resultaat, niet alleen het cijfer",
+        "body": "De scorecard maakt van een WOMBATpass-run een afbeelding van 1200×630, een README-badge en kopieerbare snippets. Alles gebeurt in je browser.",
+        "link": "/wombatpass/scorecard/",
+        "link_label": "Maak een scorecard"
+      },
+      {
+        "day": 19,
+        "title": "Niets verandert stilletjes",
+        "body": "Elke frameworkrelease, scoringwijziging en nieuwe control komt in de changelog terecht, met een link naar de RFC of pull request die eraan ten grondslag lag.",
+        "link": "/changelog/",
+        "link_label": "Lees de changelog"
+      },
+      {
+        "day": 20,
+        "title": "Zie wat er komt",
+        "body": "De roadmap laat zien wat gepland is, wat loopt en wat nog open staat voor discussie. Het is een plan, geen belofte — en hij is openbaar.",
+        "link": "/roadmap/",
+        "link_label": "Bekijk de roadmap"
+      },
+      {
+        "day": 21,
+        "title": "Veldnotities, geen marketing",
+        "body": "De blog verzamelt technische artikelen en ervaringsverhalen van mensen die Wombat in echte omgevingen gebruiken.",
+        "link": "/blog/",
+        "link_label": "Lees de blog"
+      },
+      {
+        "day": 22,
+        "title": "Je staat er niet alleen voor",
+        "body": "Conferenties, Slack en GitHub Discussions zijn de plekken waar het framework wordt bediscussieerd, verbeterd en uitgelegd. Neem een vraag mee.",
+        "link": "/conferences/",
+        "link_label": "Vind de community"
+      },
+      {
+        "day": 23,
+        "title": "De beste control is degene die je zelf schreef",
+        "body": "Bijdragen omvat RFC's, controlvoorstellen, documentatiefixes en code. Kleine, gerichte pull requests zijn welkom.",
+        "link": "/contributing/",
+        "link_label": "Zo kun je bijdragen"
+      },
+      {
+        "day": 24,
+        "title": "Een laatste huisje",
+        "body": "Vierentwintig ideeën, één open framework. Wat je ook bouwt tijdens de feestdagen: blijf soeverein, blijf meetbaar — en vertel ons wat je vindt.",
+        "link": "/stay-updated/",
+        "link_label": "Volg de volgende release"
+      }
+    ]
+  },
+  "pl": {
+    "year": 2026,
+    "ui": {
+      "badge_demo": "Tryb demo — wszystkie 24 drzwi odblokowane",
+      "badge_holiday": "Radosnego grudnia od Wombat",
+      "hero_title_line1": "Otwórz drzwi.",
+      "hero_accent": "Odkryj",
+      "hero_title_line2": "pomysł.",
+      "hero_lead": "Dwadzieścia cztery małe domy społeczności Wombat: jedna idea każdego dnia — filary, kontrole, narzędzia i sposoby na udział. Domy otwierają się w grudniu i pozostają otwarte po swoim dniu.",
+      "btn_calendar": "Przejdź do kalendarza",
+      "btn_framework": "Poznaj framework",
+      "hero_note": "Otwarte domy są zapamiętywane tylko w tej przeglądarce. Bez konta, bez śledzenia.",
+      "hero_holiday": "Wesołych świąt od społeczności Wombat",
+      "month": "grudzień",
+      "board_sub": "Każdy dom otwiera się o północy czasu lokalnego i pozostaje otwarty po swoim dniu. Twoje kliknięcia są zapamiętywane w tej przeglądarce.",
+      "opened_word": "otwarte",
+      "demo_chip": "Demo",
+      "open_all": "Otwórz wszystkie",
+      "reset": "Resetuj",
+      "noscript": "Kalendarz potrzebuje JavaScriptu, aby otworzyć domy. Każdy pomysł prowadzi do strony dostępnej również z nawigacji.",
+      "how_title": "Jak działa kalendarz.",
+      "how_1_title": "Jeden dom dziennie",
+      "how_1_desc": "Każdy dom otwiera się w swoim grudniowym dniu, o północy czasu lokalnego. Przegapiłeś dzień? Pozostaje otwarty — kalendarz nadrabia za Ciebie.",
+      "how_2_title": "Każde drzwi prowadzą dalej",
+      "how_2_desc": "Nic za drzwiami nie jest ślepą uliczką. Każdy pomysł prowadzi do filaru, kontroli, narzędzia lub strony ze szczegółami.",
+      "how_3_title": "Nic nie opuszcza Twojej przeglądarki",
+      "how_3_desc": "Informacja o otwartych domach jest zapisywana w <code>localStorage</code> na tym urządzeniu. Bez konta, bez serwera, bez zdarzeń analitycznych.",
+      "cta_title": "Kalendarz się kończy. Framework nie.",
+      "cta_lead": "Wombat jest na licencji Apache-2.0, tworzony przez społeczność i rozwijany otwarcie. Zacznij od jednego filaru, przeskanuj workload lub dołącz do kolejnego RFC.",
+      "cta_primary": "Zacznij z WOMBATpass",
+      "cta_docs": "Dokumentacja",
+      "cta_contribute": "Współtwórz",
+      "cta_holiday": "Do stycznia",
+      "modal_close": "Zamknij drzwi",
+      "modal_title_fallback": "Drzwi",
+      "intro_kicker": "Radosnego grudnia od Wombat",
+      "intro_title": "Czas świąt w Wombat.",
+      "intro_body": "Kalendarz adwentowy jest otwarty — dwadzieścia cztery małe domy, jedna idea każdego dnia aż do Wigilii. Minione drzwi pozostają otwarte, aby nic nie zginęło w święta. Od całej społeczności Wombat: spokojnych i radosnych świąt.",
+      "intro_open": "Otwórz kalendarz",
+      "intro_close": "Zamknij",
+      "intro_note": "Do stycznia",
+      "intro_close_aria": "Zamknij powitanie",
+      "js": {
+        "locked": "Zamknięte",
+        "open": "Otwarte",
+        "opened": "Otwarte",
+        "today": "Dzisiaj",
+        "modal_day": "{day} grudnia",
+        "aria_door": "Drzwi {day}, {state}. {title}",
+        "aria_opens": "Otwiera się {date}.",
+        "announce_locked": "Drzwi {day} otwierają się {date}.",
+        "announce_openall": "Tryb demo: wszystkie drzwi są otwarte.",
+        "announce_reset": "Kalendarz zresetowany."
+      }
+    },
+    "doors": [
+      {
+        "day": 1,
+        "title": "Osiem filarów, jeden framework",
+        "body": "Bezpieczeństwo, optymalizacja kosztów, wydajność, niezawodność, doskonałość operacyjna, zrównoważony rozwój, suwerenność i agentic — osiem filarów, każdy z własnymi kontrolami i wymaganiami dowodowymi. Każde ustalenie należy dokładnie do jednego z nich.",
+        "link": "/saeulen/",
+        "link_label": "Zobacz osiem filarów"
+      },
+      {
+        "day": 2,
+        "title": "Rachunek jest sygnałem architektury",
+        "body": "Optymalizacja kosztów analizuje marnotrawstwo, bezczynną pojemność i rightsizing — nie po to, by wydawać mniej, ale by zobaczyć, gdzie architektura przestała pasować do popytu.",
+        "link": "/pillars/cost-optimization/",
+        "link_label": "Przeczytaj filar Koszty"
+      },
+      {
+        "day": 3,
+        "title": "Dopasuj do rzeczywistego obciążenia",
+        "body": "Wydajność obejmuje skalowanie, cache i rozmieszczenie workloadów. Celem jest mierzalny zapas, a nie pojemność brana na wszelki wypadek.",
+        "link": "/pillars/performance-efficiency/",
+        "link_label": "Przeczytaj filar Wydajność"
+      },
+      {
+        "day": 4,
+        "title": "Zakładaj, że awaria nastąpi",
+        "body": "Niezawodność dotyczy odzyskiwania: kopii zapasowych, projektu wielostrefowego, health checków i jasnych ścieżek degradacji. Wombat pyta, jak workload zachowa się, gdy zniknie komponent.",
+        "link": "/pillars/reliability/",
+        "link_label": "Przeczytaj filar Niezawodność"
+      },
+      {
+        "day": 5,
+        "title": "Runbooki też są kodem",
+        "body": "Doskonałość operacyjna obejmuje monitoring, alerty, automatyzację i zarządzanie zmianą. Alert bez runbooka liczy się jako luka.",
+        "link": "/pillars/operational-excellence/",
+        "link_label": "Przeczytaj filar Doskonałość operacyjna"
+      },
+      {
+        "day": 6,
+        "title": "Efektywność to decyzja klimatyczna",
+        "body": "Zrównoważony rozwój analizuje wykorzystanie zasobów, wybór regionu i projektowanie świadome emisji. Wyłączenie tego, czego nie używasz, to najtańsza optymalizacja.",
+        "link": "/pillars/sustainability/",
+        "link_label": "Przeczytaj filar Zrównoważony rozwój"
+      },
+      {
+        "day": 7,
+        "title": "Znaj swoją ścieżkę wyjścia",
+        "body": "Suwerenność obejmuje rezydencję danych, zależność od dostawcy i przenośność. Niewygodne pytanie: gdyby ten dostawca zmienił jutro warunki, co nadal by działało?",
+        "link": "/pillars/sovereign/",
+        "link_label": "Przeczytaj filar Suwerenność"
+      },
+      {
+        "day": 8,
+        "title": "AI z przypiętymi politykami",
+        "body": "Agentic to nowy filar Wombata: wsparcie AI w przeglądach, remediacji i operacjach, ograniczone tymi samymi kontrolami i wymaganiami dowodowymi co reszta.",
+        "link": "/pillars/agentic/",
+        "link_label": "Przeczytaj filar Agentic"
+      },
+      {
+        "day": 9,
+        "title": "Każde ustalenie ma ID",
+        "body": "Biblioteka kontroli jest jednostką dowodu. Każda kontrola ma kod taki jak WAF-SEC-010, filar, mapowanie dostawcy i automatyczny test.",
+        "link": "/controls/",
+        "link_label": "Przeglądaj kontrole"
+      },
+      {
+        "day": 10,
+        "title": "Zobacz, gdzie frameworki się pokrywają",
+        "body": "Strona porównania zestawia Wombata ze znanymi frameworkami chmurowymi, by zobaczyć, co wykorzystać, a co dodać — zamiast zastępować dotychczasowy proces.",
+        "link": "/comparison/",
+        "link_label": "Porównaj frameworki"
+      },
+      {
+        "day": 11,
+        "title": "Checklista mówi co, a nie dlaczego",
+        "body": "Dlaczego nie użyć po prostu checklisty dostawcy, arkusza kalkulacyjnego albo frameworka, który już masz? Strona „dlaczego nie” odpowiada wprost na te obiekcje.",
+        "link": "/why-not/",
+        "link_label": "Przeczytaj szczere obiekcje"
+      },
+      {
+        "day": 12,
+        "title": "Decyzje zostawiają ślad",
+        "body": "Zmiany frameworka przechodzą przez publiczne RFC. Możesz przeczytać każdą propozycję, skomentować ją i śledzić jej wpis w changelogu.",
+        "link": "/rfc/",
+        "link_label": "Otwórz tracker RFC"
+      },
+      {
+        "day": 13,
+        "title": "Słowa znaczą tu to samo",
+        "body": "Suwerenność, kontrola, dowód, luka — słownik ustala pojęcia, by ustalenie znaczyło to samo w przeglądzie projektu, audycie i uruchomieniu pipeline'u.",
+        "link": "/glossary/",
+        "link_label": "Otwórz słownik"
+      },
+      {
+        "day": 14,
+        "title": "Oceń workload samodzielnie",
+        "body": "WOMBATpass to otwarte CLI: skanuje infrastrukturę jako kod, porównuje ją z kontrolami i tworzy wynik, który możesz wersjonować, porównywać i udostępniać.",
+        "link": "/wombatpass/",
+        "link_label": "Poznaj WOMBATpass"
+      },
+      {
+        "day": 15,
+        "title": "Od zera do pierwszego skanu",
+        "body": "Przewodnik instalacji obejmuje CLI, serwer, dashboard i obrazy kontenerów, z poleceniami do skopiowania dla każdej platformy.",
+        "link": "/wombatpass-install/",
+        "link_label": "Przeczytaj przewodnik instalacji"
+      },
+      {
+        "day": 16,
+        "title": "Zgodność przy każdym pull requeście",
+        "body": "GitHub Action uruchamia WOMBATpass w CI dla Terraform, Bicep, CDK lub Pulumi i może zatrzymać build przy naruszeniu polityk.",
+        "link": "/wombatpass-action/",
+        "link_label": "Zobacz GitHub Action"
+      },
+      {
+        "day": 17,
+        "title": "Zapytaj swoją infrastrukturę",
+        "body": "Most MCP udostępnia wyniki i endpointy WOMBATpass jako narzędzia dla asystentów AI, aby agent mógł sprawdzić uruchomienie zamiast zgadywać.",
+        "link": "/wombatpass-mcp/",
+        "link_label": "Zobacz most MCP"
+      },
+      {
+        "day": 18,
+        "title": "Udostępnij wynik, nie tylko liczbę",
+        "body": "Scorecard zamienia uruchomienie WOMBATpass w obraz 1200×630, odznakę README i fragmenty do skopiowania. Wszystko działa w przeglądarce.",
+        "link": "/wombatpass/scorecard/",
+        "link_label": "Utwórz scorecard"
+      },
+      {
+        "day": 19,
+        "title": "Nic nie zmienia się po cichu",
+        "body": "Każde wydanie frameworka, zmiana scoringu i nowa kontrola trafiają do changelogu z linkiem do RFC lub pull requesta, który je spowodował.",
+        "link": "/changelog/",
+        "link_label": "Przeczytaj changelog"
+      },
+      {
+        "day": 20,
+        "title": "Zobacz, co nadchodzi",
+        "body": "Roadmapa pokazuje, co zaplanowano, co jest w toku i co pozostaje otwarte na dyskusję. To plan, nie obietnica — i jest publiczny.",
+        "link": "/roadmap/",
+        "link_label": "Zobacz roadmapę"
+      },
+      {
+        "day": 21,
+        "title": "Notatki z terenu, nie marketing",
+        "body": "Blog gromadzi artykuły techniczne i relacje osób używających Wombata w realnych środowiskach.",
+        "link": "/blog/",
+        "link_label": "Przeczytaj blog"
+      },
+      {
+        "day": 22,
+        "title": "Nie jesteś w tym sam",
+        "body": "Konferencje, Slack i GitHub Discussions to miejsca, gdzie framework jest dyskutowany, ulepszany i wyjaśniany. Przyjdź z pytaniem.",
+        "link": "/conferences/",
+        "link_label": "Znajdź społeczność"
+      },
+      {
+        "day": 23,
+        "title": "Najlepsza kontrola to ta, którą napisałeś",
+        "body": "Współtworzenie obejmuje RFC, propozycje kontroli, poprawki dokumentacji i kod. Małe, skupione pull requesty są mile widziane.",
+        "link": "/contributing/",
+        "link_label": "Jak współtworzyć"
+      },
+      {
+        "day": 24,
+        "title": "Ostatni dom",
+        "body": "Dwadzieścia cztery idee, jeden otwarty framework. Cokolwiek zbudujesz w święta, zachowaj suwerenność i mierzalność — i opowiedz nam, co znalazłeś.",
+        "link": "/stay-updated/",
+        "link_label": "Śledź następne wydanie"
+      }
+    ]
+  },
+  "pt": {
+    "year": 2026,
+    "ui": {
+      "badge_demo": "Modo demo — as 24 portas desbloqueadas",
+      "badge_holiday": "Feliz dezembro da equipa Wombat",
+      "hero_title_line1": "Abre uma porta.",
+      "hero_accent": "Descobre",
+      "hero_title_line2": "uma ideia.",
+      "hero_lead": "Vinte e quatro pequenas casas da comunidade Wombat: uma ideia por dia — pilares, controlos, ferramentas e formas de participar. As casas abrem em dezembro e ficam abertas depois de passar o seu dia.",
+      "btn_calendar": "Ver o calendário",
+      "btn_framework": "Explorar o framework",
+      "hero_note": "As casas abertas ficam guardadas apenas neste navegador. Sem conta, sem rastreio.",
+      "hero_holiday": "Boas festas da comunidade Wombat",
+      "month": "dezembro",
+      "board_sub": "Cada casa abre à meia-noite, hora local, e fica aberta depois de passar o seu dia. Os teus cliques ficam guardados neste navegador.",
+      "opened_word": "abertos",
+      "demo_chip": "Demo",
+      "open_all": "Abrir todas",
+      "reset": "Repor",
+      "noscript": "O calendário precisa de JavaScript para abrir as casas. Cada ideia liga a uma página também acessível pela navegação.",
+      "how_title": "Como funciona o calendário.",
+      "how_1_title": "Uma casa por dia",
+      "how_1_desc": "Cada casa abre no seu dia de dezembro, à meia-noite hora local. Perdeste um dia? Fica aberta — o calendário recupera por ti.",
+      "how_2_title": "Cada porta leva mais longe",
+      "how_2_desc": "Nada atrás de uma porta é um beco sem saída. Cada ideia aponta para o pilar, controlo, ferramenta ou página onde estão os detalhes reais.",
+      "how_3_title": "Nada sai do teu navegador",
+      "how_3_desc": "As casas que abriste ficam guardadas em <code>localStorage</code> neste dispositivo. Sem conta, sem servidor, sem eventos de análise.",
+      "cta_title": "O calendário termina. O framework não.",
+      "cta_lead": "O Wombat é Apache-2.0, conduzido pela comunidade e desenvolvido em aberto. Começa por um pilar, analisa uma workload ou junta-te ao próximo RFC.",
+      "cta_primary": "Começar com o WOMBATpass",
+      "cta_docs": "Documentação",
+      "cta_contribute": "Contribuir",
+      "cta_holiday": "Até janeiro",
+      "modal_close": "Fechar a porta",
+      "modal_title_fallback": "Porta",
+      "intro_kicker": "Feliz dezembro da equipa Wombat",
+      "intro_title": "É Natal na Wombat.",
+      "intro_body": "O calendário do advento está aberto — vinte e quatro pequenas casas, uma ideia por dia até à véspera de Natal. As portas anteriores ficam abertas, para que nada se perca nas festas. De toda a comunidade Wombat: boas e tranquilas festas.",
+      "intro_open": "Abrir o calendário",
+      "intro_close": "Fechar",
+      "intro_note": "Até janeiro",
+      "intro_close_aria": "Fechar a saudação",
+      "js": {
+        "locked": "Bloqueado",
+        "open": "Aberto",
+        "opened": "Aberto",
+        "today": "Hoje",
+        "modal_day": "{day} de dezembro",
+        "aria_door": "Porta {day}, {state}. {title}",
+        "aria_opens": "Abre a {date}.",
+        "announce_locked": "A porta {day} abre a {date}.",
+        "announce_openall": "Modo demo: todas as portas estão abertas.",
+        "announce_reset": "Calendário reposto."
+      }
+    },
+    "doors": [
+      {
+        "day": 1,
+        "title": "Oito pilares, um framework",
+        "body": "Segurança, otimização de custos, eficiência de desempenho, fiabilidade, excelência operacional, sustentabilidade, soberania e agentic — oito pilares, cada um com controlos e requisitos de evidência. Cada constatação pertence exatamente a um deles.",
+        "link": "/saeulen/",
+        "link_label": "Ver os oito pilares"
+      },
+      {
+        "day": 2,
+        "title": "A fatura é um sinal de arquitetura",
+        "body": "A otimização de custos analisa desperdício, capacidade inativa e rightsizing — não para gastar menos, mas para ver onde a arquitetura deixou de corresponder à procura.",
+        "link": "/pillars/cost-optimization/",
+        "link_label": "Ler o pilar Custos"
+      },
+      {
+        "day": 3,
+        "title": "Dimensionar para a carga real",
+        "body": "A eficiência de desempenho cobre escalabilidade, caching e colocação de workloads. O objetivo é margem mensurável, não capacidade esperada.",
+        "link": "/pillars/performance-efficiency/",
+        "link_label": "Ler o pilar Desempenho"
+      },
+      {
+        "day": 4,
+        "title": "Assume que a falha vai acontecer",
+        "body": "A fiabilidade trata da recuperação: backups, design multizona, health checks e caminhos de degradação claros. O Wombat pergunta como um workload se comporta quando um componente desaparece.",
+        "link": "/pillars/reliability/",
+        "link_label": "Ler o pilar Fiabilidade"
+      },
+      {
+        "day": 5,
+        "title": "Os runbooks também são código",
+        "body": "A excelência operacional cobre monitorização, alertas, automação e gestão de mudança. Um alerta sem runbook conta como lacuna.",
+        "link": "/pillars/operational-excellence/",
+        "link_label": "Ler o pilar Excelência operacional"
+      },
+      {
+        "day": 6,
+        "title": "A eficiência é uma decisão climática",
+        "body": "A sustentabilidade analisa a utilização de recursos, a escolha de região e o design consciente do carbono. Desligar o que não é usado é a otimização mais barata.",
+        "link": "/pillars/sustainability/",
+        "link_label": "Ler o pilar Sustentabilidade"
+      },
+      {
+        "day": 7,
+        "title": "Conhece o teu caminho de saída",
+        "body": "A soberania cobre a residência de dados, a dependência de fornecedores e a portabilidade. A pergunta incómoda: se este fornecedor mudasse as condições amanhã, o que continuaria a funcionar?",
+        "link": "/pillars/sovereign/",
+        "link_label": "Ler o pilar Soberania"
+      },
+      {
+        "day": 8,
+        "title": "IA com as políticas anexadas",
+        "body": "Agentic é o novo pilar do Wombat: assistência de IA para revisões, remediação e operações, limitada pelos mesmos controlos e requisitos de evidência que tudo o resto.",
+        "link": "/pillars/agentic/",
+        "link_label": "Ler o pilar Agentic"
+      },
+      {
+        "day": 9,
+        "title": "Cada constatação tem um ID",
+        "body": "A biblioteca de controlos é a unidade de evidência. Cada controlo tem um código como WAF-SEC-010, um pilar, um mapeamento de fornecedor e uma verificação automatizável.",
+        "link": "/controls/",
+        "link_label": "Explorar os controlos"
+      },
+      {
+        "day": 10,
+        "title": "Ver onde os frameworks se sobrepõem",
+        "body": "A página de comparação coloca o Wombat ao lado dos frameworks cloud conhecidos, para ver o que reutilizar e o que acrescentar — em vez de substituir o processo que já tens.",
+        "link": "/comparison/",
+        "link_label": "Comparar os frameworks"
+      },
+      {
+        "day": 11,
+        "title": "Uma checklist diz o quê, não porquê",
+        "body": "Porque não usar apenas uma checklist do fornecedor, uma folha de cálculo ou o framework que já tens? A página do porquê não responde diretamente a essas objeções.",
+        "link": "/why-not/",
+        "link_label": "Ler as objeções honestas"
+      },
+      {
+        "day": 12,
+        "title": "As decisões deixam rasto",
+        "body": "As alterações ao framework passam por RFC públicas. Podes ler cada proposta, comentá-la e segui-la até à entrada no changelog que produziu.",
+        "link": "/rfc/",
+        "link_label": "Abrir o tracker de RFC"
+      },
+      {
+        "day": 13,
+        "title": "As palavras significam o mesmo aqui",
+        "body": "Soberania, controlo, evidência, lacuna — o glossário fixa o vocabulário para que uma constatação signifique o mesmo numa revisão de design, numa auditoria e num pipeline.",
+        "link": "/glossary/",
+        "link_label": "Abrir o glossário"
+      },
+      {
+        "day": 14,
+        "title": "Avalia tu mesmo um workload",
+        "body": "O WOMBATpass é a CLI aberta: analisa a tua infraestrutura como código, compara-a com os controlos e produz um resultado que podes versionar, comparar e partilhar.",
+        "link": "/wombatpass/",
+        "link_label": "Conhecer o WOMBATpass"
+      },
+      {
+        "day": 15,
+        "title": "De zero ao primeiro scan",
+        "body": "O guia de instalação cobre a CLI, o servidor, o dashboard e as imagens de contentor, com comandos para copiar e colar em cada plataforma.",
+        "link": "/wombatpass-install/",
+        "link_label": "Ler o guia de instalação"
+      },
+      {
+        "day": 16,
+        "title": "Compliance em cada pull request",
+        "body": "A GitHub Action executa o WOMBATpass em CI para Terraform, Bicep, CDK ou Pulumi e pode falhar o build em caso de violação de políticas.",
+        "link": "/wombatpass-action/",
+        "link_label": "Ver a GitHub Action"
+      },
+      {
+        "day": 17,
+        "title": "Pergunta à tua infraestrutura",
+        "body": "A bridge MCP expõe resultados e endpoints do WOMBATpass como ferramentas para assistentes de IA, para que um agente consulte uma execução em vez de adivinhar.",
+        "link": "/wombatpass-mcp/",
+        "link_label": "Ver a bridge MCP"
+      },
+      {
+        "day": 18,
+        "title": "Partilha o resultado, não só o número",
+        "body": "O scorecard transforma uma execução do WOMBATpass numa imagem 1200×630, num badge para o README e em snippets para copiar. Corre inteiramente no teu navegador.",
+        "link": "/wombatpass/scorecard/",
+        "link_label": "Criar um scorecard"
+      },
+      {
+        "day": 19,
+        "title": "Nada muda em silêncio",
+        "body": "Cada release do framework, alteração de scoring e novo controlo entra no changelog com uma ligação à RFC ou pull request que o originou.",
+        "link": "/changelog/",
+        "link_label": "Ler o changelog"
+      },
+      {
+        "day": 20,
+        "title": "Vê o que aí vem",
+        "body": "O roadmap mostra o que está planeado, em curso e ainda aberto a discussão. É um plano, não uma promessa — e é público.",
+        "link": "/roadmap/",
+        "link_label": "Ver o roadmap"
+      },
+      {
+        "day": 21,
+        "title": "Notas de campo, não marketing",
+        "body": "O blog reúne artigos técnicos e relatos de experiência de quem usa o Wombat em ambientes reais.",
+        "link": "/blog/",
+        "link_label": "Ler o blog"
+      },
+      {
+        "day": 22,
+        "title": "Não estás sozinho nisto",
+        "body": "Conferências, Slack e GitHub Discussions são os lugares onde o framework é debatido, melhorado e explicado. Traz uma pergunta.",
+        "link": "/conferences/",
+        "link_label": "Encontrar a comunidade"
+      },
+      {
+        "day": 23,
+        "title": "O melhor controlo é aquele que escreveste",
+        "body": "Contribuir abrange RFC, propostas de controlos, correções de documentação e código. Pull requests pequenos e focados são bem-vindos.",
+        "link": "/contributing/",
+        "link_label": "Como contribuir"
+      },
+      {
+        "day": 24,
+        "title": "Uma última casa",
+        "body": "Vinte e quatro ideias, um framework aberto. Construas o que construíres nestas festas, mantém a soberania e a medição — e conta-nos o que encontras.",
+        "link": "/stay-updated/",
+        "link_label": "Seguir a próxima release"
+      }
+    ]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "wombat-marketing-astro",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Astro marketing site for wombat-gov.dev (Jekyll replacement)",
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build && node scripts/copy-public.mjs",
+    "check": "astro check",
+    "smoke": "node scripts/smoke.mjs",
+    "verify:golden": "node scripts/verify-golden.mjs",
+    "verify:seo": "node scripts/verify-seo.mjs",
+    "golden:sync-meta": "node scripts/sync-golden-meta.mjs"
+  },
+  "dependencies": {
+    "astro": "^7.5.4"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.4",
+    "@types/node": "^26.6.12",
+    "js-yaml": "^4.1.0",
+    "sass": "^1.83.0",
+    "typescript": "^5.7.2"
+  }
+}

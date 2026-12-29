@@ -1,0 +1,100 @@
+---
+import type { Locale } from '../../i18n/routes';
+import HubReveal from '../hub/HubReveal.astro';
+import { ASSET_VERSION } from '../../i18n/ui';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const de = lang === 'de';
+
+const copy = de
+  ? {
+      title: 'Beitrags-Badge.',
+      lead: 'Suche einen veröffentlichten GitHub-Login, sieh das statische SVG und kopiere einen Markdown-Snippet. Alles wird aus den committeten Rang-Daten aufgelöst — kein Konto, kein Tracking.',
+      ranks: 'So funktionieren Ränge',
+      all: 'Alle Mitwirkenden',
+      panelTitle: 'Finde dein Badge.',
+      panelLead: 'Gib deinen GitHub-Login ein. Nur Logins mit veröffentlichtem Rang werden aufgelöst; unbekannte Logins werden nicht geraten.',
+      label: 'GitHub-Login',
+      placeholder: 'github-login (z. B. lewandos)',
+      lookup: 'Suchen',
+      empty: 'Dein Badge erscheint hier.',
+      copyMarkdown: 'Markdown kopieren',
+      note: 'Badge-URLs sind stabil: <code>https://www.wombat-gov.dev/badges/&lt;login&gt;.svg</code>. Das Bild ist ein eigenständiges SVG mit Maskottchen, den acht Säulen-Akzenten und der Rangfarbe.',
+      ranksHref: '/de/contributors/ranks/',
+      allHref: '/de/contributors/',
+    }
+  : {
+      title: 'Contributor badge.',
+      lead: 'Look up a published GitHub login, preview the static SVG and copy a Markdown snippet. Everything is resolved from the committed rank data — no account, no tracking.',
+      ranks: 'How ranks work',
+      all: 'All contributors',
+      panelTitle: 'Find your badge.',
+      panelLead: 'Enter your GitHub login. Only logins with a published rank resolve; unknown logins are not guessed.',
+      label: 'GitHub login',
+      placeholder: 'github-login (e.g. lewandos)',
+      lookup: 'Look up',
+      empty: 'Your badge will appear here.',
+      copyMarkdown: 'Copy Markdown',
+      note: 'Badge URLs are stable: <code>https://www.wombat-gov.dev/badges/&lt;login&gt;.svg</code>. The image is a self-contained SVG with the mascot, the eight pillar accents and the rank colour.',
+      ranksHref: '/contributors/ranks/',
+      allHref: '/contributors/',
+    };
+---
+
+<div class="cr-page">
+  <section class="cr-hero">
+    <div class="dl-wrap">
+      <h1 class="cr-hero__title dl-rise">{copy.title}</h1>
+      <p class="cr-hero__lead dl-rise dl-d1">{copy.lead}</p>
+      <div class="cr-hero__actions dl-rise dl-d2">
+        <a class="dl-btn dl-btn--line" href={copy.ranksHref}>{copy.ranks}</a>
+        <a class="dl-btn dl-btn--line" href={copy.allHref}>{copy.all}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cr-section cr-section--alt">
+    <div class="dl-wrap">
+      <div class="cb-panel dl-rise">
+        <h2 class="cr-section__title">{copy.panelTitle}</h2>
+        <p class="cr-section__lead">{copy.panelLead}</p>
+
+        <div class="cb-form">
+          <label class="visually-hidden" for="cb-login">{copy.label}</label>
+          <input
+            class="cb-input"
+            id="cb-login"
+            type="text"
+            inputmode="text"
+            autocomplete="off"
+            spellcheck="false"
+            placeholder={copy.placeholder}
+            list="cb-logins"
+            data-cb-input
+          />
+          <datalist id="cb-logins"></datalist>
+          <button class="dl-btn dl-btn--primary" type="button" data-cb-lookup>{copy.lookup}</button>
+        </div>
+
+        <p class="cb-status" role="status" data-cb-status></p>
+
+        <div class="cb-preview" data-cb-preview>
+          <p class="cb-preview__empty">{copy.empty}</p>
+        </div>
+
+        <div class="cb-snippet" data-cb-snippet hidden>
+          <pre><code data-cb-code></code></pre>
+        </div>
+        <button class="dl-btn dl-btn--line cb-copy" type="button" data-cb-copy hidden>{copy.copyMarkdown}</button>
+
+        <p class="cr-note" set:html={copy.note} />
+      </div>
+    </div>
+  </section>
+</div>
+<HubReveal />
+<script is:inline src={`/assets/js/contributor-badge.js?v=${ASSET_VERSION}`} defer></script>

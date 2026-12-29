@@ -1,0 +1,89 @@
+---
+import type { Locale } from '../../i18n/routes';
+import { cloudData } from '../../data/clouds';
+
+interface Props {
+  lang: Locale;
+  provider?: string;
+  regionCount?: number;
+}
+
+const { lang, provider = '', regionCount } = Astro.props;
+const contact = cloudData.provider_data_contact;
+const updated = cloudData.region_data_updated;
+
+function urlEncode(value: string): string {
+  return encodeURIComponent(value).replace(/%20/g, '+');
+}
+
+function formatDate(value: string): string {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  if (lang === 'de') {
+    return `${String(date.getUTCDate()).padStart(2, '0')}.${String(date.getUTCMonth() + 1).padStart(2, '0')}.${date.getUTCFullYear()}`;
+  }
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return `${String(date.getUTCDate()).padStart(2, '0')} ${months[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+}
+
+const issueTitle = `Provider data correction${provider ? `: ${provider}` : ''}`;
+const subject = `Correction: ${provider ? `${provider} provider` : 'provider'} data`;
+const methodology = lang === 'de' ? '/de/cloud/methodology/' : '/cloud/methodology/';
+const issueUrl = `https://github.com/WAF2p/waf2p.github.io/issues/new?template=provider-data-correction.yml&title=${urlEncode(issueTitle)}`;
+const mailHref = `mailto:${contact}?subject=${urlEncode(subject)}`;
+const dateText = updated ? formatDate(updated) : '';
+---
+
+<div class="hub-data-disclaimer">
+  {lang === 'de' ? (
+    <>
+      <h3 class="hub-data-disclaimer__title">Daten und Prüfung</h3>
+      <p>
+        <strong>Datenstatus.</strong>{' '}
+        {provider ? `Die Regionsangaben für ${provider} stammen` : 'Die Regionsangaben auf den Provider-Seiten stammen'} aus
+        der Region-Map des WOMBATpass-Dashboards.{dateText ? ` Der aktuelle Extrakt ist vom ${dateText}.` : ''}
+        {regionCount ? ` Die Seite nennt derzeit ${regionCount} Regionscodes aus dieser Map.` : ''}
+      </p>
+      <p><strong>Prüfung.</strong> Die Daten wurden nicht mit dem Provider abgeglichen. Sie können unvollständig, ungenau oder veraltet sein.</p>
+      <p><strong>Verwendungszweck.</strong> Die Angaben dienen ausschließlich der allgemeinen Orientierung. Sie sind keine Garantie für die Verfügbarkeit von Diensten, keine Darstellung exakter Datacenter-Standorte und keine Aussage über eine Zertifizierung des Providers.</p>
+      <p>
+        <strong>Korrekturen.</strong> Provider und andere Stellen können Korrekturen einreichen — mit Providername, betroffenem
+        Regionscode oder Control und einer öffentlichen Quelle — an <a href={mailHref}>{contact}</a> oder{' '}
+        <a href={issueUrl} target="_blank" rel="noopener">ein Korrektur-Issue öffnen ↗</a>.
+      </p>
+      <p><strong>Marken.</strong> Providernamen und Marken sind Eigentum ihrer jeweiligen Inhaber. Wombat ist nicht mit diesen Providern verbunden, von ihnen unterstützt oder gesponsert; die Namen dienen ausschließlich der Identifikation.</p>
+      <p>
+        <strong>Lizenz.</strong> Die Provider-Daten auf dieser Seite stehen unter{' '}
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Es handelt sich um
+        eine abgeleitete Zusammenstellung aus WOMBATpass-Dashboard und Wombat-Framework-Control-Pack. Attribution: Wombat
+        Community. Die Daten werden ohne Gewähr bereitgestellt. <a href="/assets/data/LICENSE.txt">Datenlizenz</a>.
+      </p>
+      <p><strong>Methodik.</strong> <a href={methodology}>Zur Datenmethodik →</a></p>
+    </>
+  ) : (
+    <>
+      <h3 class="hub-data-disclaimer__title">Data and verification</h3>
+      <p>
+        <strong>Data status.</strong>{' '}
+        {provider ? `The region labels for ${provider} are compiled` : 'The region labels on the provider pages are compiled'} from
+        the WOMBATpass dashboard region map.{dateText ? ` The current extract is dated ${dateText}.` : ''}
+        {regionCount ? ` The page currently lists ${regionCount} region codes from that map.` : ''}
+      </p>
+      <p><strong>Verification.</strong> The data has not been cross-validated with the provider. It may be incomplete, approximate or outdated.</p>
+      <p><strong>Intended use.</strong> The information is provided for general orientation only. It is not a guarantee of service availability, a representation of exact datacenter locations, or a statement of provider certification.</p>
+      <p>
+        <strong>Corrections.</strong> Providers and other parties may submit corrections — including the provider name, the affected
+        region code or control count, and a public source — to <a href={mailHref}>{contact}</a> or{' '}
+        <a href={issueUrl} target="_blank" rel="noopener">open a correction issue ↗</a>.
+      </p>
+      <p><strong>Trademarks.</strong> Provider names and trademarks are the property of their respective owners. Wombat is not affiliated with, endorsed by or sponsored by these providers; the names are used solely for identification.</p>
+      <p>
+        <strong>License.</strong> The provider data on this page is published under{' '}
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. It is a derived
+        compilation from the WOMBATpass dashboard and the Wombat framework control pack. Attribution: Wombat Community. The data
+        is provided without warranty. <a href="/assets/data/LICENSE.txt">Data license</a>.
+      </p>
+      <p><strong>Methodology.</strong> <a href={methodology}>Read the data methodology →</a></p>
+    </>
+  )}
+</div>

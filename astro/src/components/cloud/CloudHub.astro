@@ -1,0 +1,163 @@
+---
+import type { Locale } from '../../i18n/routes';
+import { cloudData, type Cloud } from '../../data/clouds';
+import HubBreadcrumb from '../hub/HubBreadcrumb.astro';
+import ProviderDataDisclaimer from '../hub/ProviderDataDisclaimer.astro';
+import HubReveal from '../hub/HubReveal.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const de = lang === 'de';
+const clouds = Object.entries(cloudData.clouds);
+
+const copy = de
+  ? {
+      title: 'Wombat nach Cloud-Provider.',
+      lead: 'Provider-Frameworks sind stark, wenn es um die Tiefe eines Providers geht. Wombat ergänzt die neutrale Baseline: dieselben Controls, derselbe Score und dieselbe Evidenz, wenn ein Workload mehr als eine Cloud berührt.',
+      scorecard: 'Scorecard starten',
+      compare: 'Frameworks vergleichen',
+      coverage: 'Abdeckungstabelle',
+      sovereignty: 'Souveränitäts-Hub',
+      facts: ['25 Provider erkannt', '6 mit Framework-Control-Abdeckung', 'Dashboard- + europäische Region-Map-Provider'],
+      choose: 'Provider auswählen.',
+      chooseLead: 'Die Liste ist nach Tiefe der Wombat-Unterstützung gruppiert, damit der Score nie mehr verspricht, als er ist.',
+      groups: {
+        framework: {
+          title: 'Framework-Control-Abdeckung',
+          lead: 'Der aktuelle Framework-Control-Pack enthält Checks für diese Provider.',
+          pill: 'Framework-Controls',
+          count: (count: number) => `${count} Controls`,
+          card: () => 'Providerneutrale Baseline mit Framework-Control-Abdeckung.',
+        },
+        dashboard: {
+          title: 'Dashboard-getrackte Provider',
+          lead: 'Diese Provider sind im Provider-Selector des Dashboards verfügbar. Die Framework-Control-Abdeckung wird ausgebaut; behandle den Score als teilweise, bis der relevante Control-Pack die Ressourcentypen abdeckt.',
+          pill: 'Dashboard-getrackt',
+          count: () => '',
+          card: () => 'Im Dashboard getrackt; Control-Abdeckung wird ausgebaut.',
+        },
+        region: {
+          title: 'Europäische Region-Map-Provider',
+          lead: 'Die Region-Map des Dashboards erkennt diese Provider für die Regionserkennung. Ein dedizierter Framework-Control-Pack fehlt derzeit; die Seiten sind Discovery-Baselines für Jurisdiktion, Residenz und Provider-Konzentration.',
+          pill: 'Region-Map erkannt',
+          count: () => '',
+          card: () => 'In der Region-Map erkannt; Discovery-Baseline ohne dedizierten Control-Pack.',
+        },
+      },
+      open: 'Provider-Seite öffnen →',
+      map: 'Alle Provider auf einer Karte →',
+      note: 'Alle Provider aus dem Provider-Selector und der Region-Map des Dashboards sind oben gelistet. Der Framework-Control-Pack deckt aktuell AWS, Azure, GCP, STACKIT, OVHcloud und Hetzner Cloud ab. Alibaba Cloud, Yandex Cloud und OCI sind dashboard-getrackt. Die europäische Region-Map-Gruppe ist für die Regionserkennung erkannt; die Seiten sind Discovery-Baselines, bis ein dedizierter Control-Pack existiert. Multi-Cloud und „Other“ sind Metadaten-Modi, keine Provider.',
+      home: 'Start',
+      crumb: 'Cloud-Provider',
+      base: '/de/cloud/',
+    }
+  : {
+      title: 'Wombat by cloud provider.',
+      lead: 'Provider frameworks are excellent at provider depth. Wombat adds the neutral baseline: the same controls, score and evidence when a workload touches more than one cloud.',
+      scorecard: 'Run the scorecard',
+      compare: 'Compare frameworks',
+      coverage: 'Coverage table',
+      sovereignty: 'Sovereignty hub',
+      facts: ['25 providers recognised', '6 with framework control coverage', 'Dashboard + European region-map providers'],
+      choose: 'Choose a provider.',
+      chooseLead: 'The list is grouped by the depth of Wombat support, so the score is never presented as more than it is.',
+      groups: {
+        framework: {
+          title: 'Framework control coverage',
+          lead: 'The current framework control pack includes checks for these providers.',
+          pill: 'Framework controls',
+          count: (count: number) => `${count} controls`,
+          card: (cloud: Cloud) => cloud.summary,
+        },
+        dashboard: {
+          title: 'Dashboard-tracked providers',
+          lead: "These providers are available in the dashboard's provider selector. Framework control coverage is expanding; treat the score as partial until the relevant control pack covers the resource types.",
+          pill: 'Dashboard-tracked',
+          count: () => '',
+          card: (cloud: Cloud) => cloud.summary,
+        },
+        region: {
+          title: 'European region-map providers',
+          lead: "The dashboard's region map recognises these providers for region detection. They do not have a dedicated framework control pack yet; the pages are discovery baselines for jurisdiction, residency and provider concentration.",
+          pill: 'Region-map tracked',
+          count: () => '',
+          card: (cloud: Cloud) => cloud.summary,
+        },
+      },
+      open: (name: string) => `Open the ${name} page →`,
+      map: 'See all providers on one map →',
+      note: 'All providers from the dashboard\'s provider selector and region map are listed above. The framework control pack currently covers AWS, Azure, GCP, STACKIT, OVHcloud and Hetzner Cloud. Alibaba Cloud, Yandex Cloud and OCI are dashboard-tracked. The European region-map group is recognised for region detection; those pages are discovery baselines until a dedicated control pack exists. Multi-cloud and “other” are metadata modes, not providers.',
+      home: 'Home',
+      crumb: 'Cloud providers',
+      base: '/cloud/',
+    };
+
+const groups: Array<'framework' | 'dashboard' | 'region'> = ['framework', 'dashboard', 'region'];
+---
+
+<div class="hub-page">
+  <section class="hub-hero">
+    <div class="dl-wrap">
+      <HubBreadcrumb lang={lang} crumbs={[]} current={copy.crumb} />
+      <h1 class="hub-hero__title dl-rise">{copy.title}</h1>
+      <p class="hub-hero__lead dl-rise dl-d1">{copy.lead}</p>
+      <div class="hub-hero__actions dl-rise dl-d2">
+        <a class="dl-btn dl-btn--primary" href={de ? '/de/wombatpass/scorecard/' : '/wombatpass/scorecard/'}>{copy.scorecard} →</a>
+        <a class="dl-btn dl-btn--line" href={de ? '/de/comparison/' : '/comparison/'}>{copy.compare}</a>
+        <a class="dl-btn dl-btn--line" href={de ? '/de/cloud/coverage/' : '/cloud/coverage/'}>{copy.coverage}</a>
+        <a class="dl-btn dl-btn--line" href={de ? '/de/sovereignty/' : '/sovereignty/'}>{copy.sovereignty}</a>
+      </div>
+      <ul class="hub-hero__facts dl-rise dl-d3">
+        {copy.facts.map((fact) => <li class="hub-hero__fact">{fact}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="hub-section hub-section--alt">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.choose}</h2>
+        <p class="hub-section__lead">{copy.chooseLead}</p>
+      </div>
+
+      {groups.map((coverage, index) => {
+        const group = copy.groups[coverage];
+        const members = clouds.filter(([, cloud]) => cloud.coverage === coverage);
+        return (
+          <>
+            <h3 class="hub-section__title dl-rise" style={`font-size: 1.4rem; margin-top: ${index === 0 ? 34 : 44}px;`}>
+              {group.title}
+            </h3>
+            <p class="hub-section__lead dl-rise">{group.lead}</p>
+            <div class="hub-grid hub-grid--3 dl-rise">
+              {members.map(([slug, cloud]) => (
+                <article class="hub-card">
+                  {!de && <div class="hub-card__kicker">{cloud.kicker}</div>}
+                  <h4 class="hub-card__title">{cloud.name}</h4>
+                  <p class="hub-card__text">{group.card(cloud)}</p>
+                  <div class="hub-pill-row" style="margin-top: 12px;">
+                    <span class="hub-pill">{group.pill}</span>
+                    {cloud.control_count > 0 && <span class="hub-pill">{group.count(cloud.control_count)}</span>}
+                  </div>
+                  <a class="hub-card__link" href={`${copy.base}${slug}/`}>
+                    {typeof copy.open === 'function' ? copy.open(cloud.name) : copy.open}
+                  </a>
+                </article>
+              ))}
+            </div>
+          </>
+        );
+      })}
+
+      <p class="hub-note dl-rise">
+        <a class="dl-link" href={de ? '/de/cloud/map/' : '/cloud/map/'}>{copy.map}</a>
+      </p>
+      <p class="hub-note dl-rise">{copy.note}</p>
+      <div class="dl-rise"><ProviderDataDisclaimer lang={lang} /></div>
+    </div>
+  </section>
+</div>
+<HubReveal />

@@ -1,0 +1,302 @@
+---
+import type { Locale } from '../../i18n/routes';
+import { ranksData, contributorRanks, type ContributorRank } from '../../data/ranks';
+import HubReveal from '../hub/HubReveal.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const de = lang === 'de';
+const rules = ranksData;
+const contributors = contributorRanks.contributors;
+const sample = contributors[0] as ContributorRank | undefined;
+
+const tierDe: Record<string, { blurb: string }> = {
+  digger: { blurb: 'Die ersten Spuren im Bau. Reviews, Issues, Übersetzungen und kleine Fixes zählen.' },
+  foreman: { blurb: 'Eine ruhige Hand am Framework: gemergte Arbeit, Reviews und Dokumentation, auf der andere aufbauen.' },
+  'burrow-engineer': { blurb: 'Dauerhafter, übergreifender Beitrag — Controls, RFCs, Übersetzungen, Reviews und Community-Arbeit.' },
+};
+
+const signalDe: Record<string, { label: string; description: string; source: string }> = {
+  merged_pr: {
+    label: 'Gemergter Pull Request',
+    description: 'Ein gemergter Pull Request im Framework-Repository. Der Offline-Cache dient als konservativer Proxy; GraphQL ersetzt ihn bei vorhandenem Token durch die exakte Anzahl gemergter PRs.',
+    source: 'gecachte GitHub-Beiträge oder GraphQL-gemergte PRs',
+  },
+  review: {
+    label: 'Pull-Request-Review',
+    description: 'Ein substanzielles Review auf dem Pull Request einer anderen Person. Selbst-Reviews zählen nicht.',
+    source: 'GitHub GraphQL (reviewed-by)',
+  },
+  issue_triage: {
+    label: 'Issue-Triage',
+    description: 'Ein Issue, das der Person zugewiesen und von ihr bearbeitet wurde.',
+    source: 'GitHub GraphQL (zugewiesene Issues)',
+  },
+  docs: {
+    label: 'Dokumentation',
+    description: 'Gemergte Dokumentationsarbeit, einschließlich Framework-Docs und dieser Website.',
+    source: 'GitHub GraphQL (gemergte PRs mit Label area:docs)',
+  },
+  translation: {
+    label: 'Übersetzung',
+    description: 'Gemergte Übersetzungen von Docs, Seiten oder Release Notes.',
+    source: 'GitHub GraphQL (gemergte PRs mit Label area:translation)',
+  },
+  controls_rfc: {
+    label: 'Controls- oder RFC-Arbeit',
+    description: 'Eine gemergte Control-Änderung oder ein akzeptierter RFC aus der Feder der Person.',
+    source: 'GitHub GraphQL (gemergte PRs mit Label area:controls / area:rfc)',
+  },
+  talk_session: {
+    label: 'Talk oder Session',
+    description: 'Ein Konferenz-Talk, Workshop oder eine Community-Session. Von einem Maintainer mit Begründung erfasst; nie abgeleitet.',
+    source: 'nur manueller Override',
+  },
+};
+
+const copy = de
+  ? {
+      title: 'Beitrags-Ränge.',
+      lead: 'Eine transparente Zusammenfassung nachhaltigen Beitrags. Jeder Punkt stammt aus einem veröffentlichten Signal, einer begrenzten Kategorie oder einem dokumentierten manuellen Override — nie aus einer Vermutung.',
+      badge: 'Badge holen',
+      all: 'Alle Mitwirkenden',
+      privacyLink: 'Datenschutz',
+      tiersTitle: 'Drei Stufen.',
+      tiersLead: 'Die Schwellen sind kumulativ. Eine Person sammelt innerhalb einer Stufe weiter Punkte, bis die nächste Schwelle erreicht ist; der Balken auf jeder Karte zeigt den Abstand zur nächsten Stufe.',
+      tierMissing: 'Stufendaten sind in diesem Build nicht verfügbar. Prüfe <code>_data/ranks.yml</code>.',
+      points: 'Pkt.',
+      signalsTitle: 'Wie Punkte entstehen.',
+      signalsLead: 'Jedes Signal hat ein festes Gewicht und eine Kategorie-Obergrenze. Die Obergrenze verhindert, dass der Rang ein reiner Mengenwettbewerb wird: eine lange Review-Historie und eine fokussierte Control-Änderung zählen beide.',
+      each: 'Pkt. je',
+      cap: 'Obergrenze',
+      max: 'max',
+      panelTitle: 'Offline-first, angereichert wenn möglich.',
+      panelText1: 'Die wöchentliche GitHub Action liest zuerst den committeten Contributor-Cache. Wenn ein <code>GITHUB_TOKEN</code> verfügbar ist, ergänzt sie exakte Zahlen zu gemergten PRs, Reviews und Labels aus der GitHub-GraphQL-API. Ist die API nicht verfügbar, bleiben die gecachten Zahlen erhalten und der Lauf ist trotzdem erfolgreich.',
+      panelText2: 'Signale, die GitHub nicht sieht — Konferenz-Talks, Workshops und Community-Sessions — werden nur über einen dokumentierten Override in <code>_data/ranks.yml</code> ergänzt. Keine Beitragszahl wird erfunden.',
+      standingsTitle: 'Aktueller Stand.',
+      standingsLead: 'Sortiert nach Punkten, dann nach Login. Dieselben Daten speisen die Karten auf der Startseite und die Badge-Dateien.',
+      empty: 'Keine Rang-Daten in diesem Build. Führe <code>node scripts/ranks.mjs</code> aus und baue neu.',
+      pointsShort: 'Pkt.',
+      progressTo: (percent: number, next: string) => `${percent} % bis ${next}`,
+      topRank: 'Höchste Stufe',
+      pointsToNext: (points: number, next: string) => `${points} Pkt. bis ${next}`,
+      badgeSectionTitle: 'Setz das Badge in dein README.',
+      badgeSectionLead: 'Jede veröffentlichte Person erhält ein statisches SVG. Es ist eigenständig und rendert ohne JavaScript, Fonts oder Drittanbieter-Requests.',
+      snippetTitle: (label: string, login: string) => `${label} — @${login}`,
+      snippetText: 'Kopiere diesen Markdown-Snippet. Die Badge-URL ist stabil und das Ziel ist dieser Contributor-Hub.',
+      badgeFilesTitle: 'Badge-Dateien',
+      badgeFilesText: 'Badges werden unter <code>/badges/&lt;login&gt;.svg</code> ausgeliefert, sobald die Rang-Engine gelaufen ist.',
+      lookup: 'Badge nachschlagen',
+      privacyTitle: 'Datenschutz.',
+      privacyLead: 'Das Rang-System veröffentlicht die kleinste nützliche Oberfläche: einen öffentlichen GitHub-Login und einen Rang. Nichts weiter.',
+      privacySummary: 'Nur ein öffentlicher GitHub-Login und der berechnete Rang werden veröffentlicht. Keine E-Mail-Adressen, private Aktivitäten oder nicht freigegebene Beitragsdetails. Bots sind ausgeschlossen.',
+      badgeHref: '/de/contributors/badge/',
+      allHref: '/de/contributors/',
+    }
+  : {
+      title: 'Contributor ranks.',
+      lead: 'A transparent summary of sustained contribution. Every point comes from a published signal, a capped category or a documented manual override — never from a guess.',
+      badge: 'Get your badge',
+      all: 'All contributors',
+      privacyLink: 'Privacy',
+      tiersTitle: 'Three tiers.',
+      tiersLead: 'Thresholds are cumulative. A contributor keeps earning points inside a tier until the next threshold is reached; the bar on each card shows how far the next tier is.',
+      tierMissing: 'Tier data is not available in this build. Check <code>_data/ranks.yml</code>.',
+      points: 'pts',
+      signalsTitle: 'How points are earned.',
+      signalsLead: 'Each signal has a fixed weight and a per-category cap. The cap keeps the rank from being a pure volume contest: a long review history and a focused control change both matter.',
+      each: 'pts each',
+      cap: 'cap',
+      max: 'max',
+      panelTitle: 'Offline-first, enriched when possible.',
+      panelText1: 'The weekly GitHub Action reads the committed contributor cache first. When a <code>GITHUB_TOKEN</code> is available it adds exact merged-PR, review and label counts from the GitHub GraphQL API. If the API is unavailable, the cached numbers are kept and the run still succeeds.',
+      panelText2: 'Signals that GitHub cannot see — conference talks, workshops and community sessions — are only ever added through a documented override in <code>_data/ranks.yml</code>. No contribution number is invented.',
+      standingsTitle: 'Current standings.',
+      standingsLead: 'Sorted by points, then by login. The same data drives the homepage cards and the badge files.',
+      empty: 'No rank data is available in this build. Run <code>node scripts/ranks.mjs</code> and rebuild.',
+      pointsShort: 'pts',
+      progressTo: (percent: number, next: string) => `${percent}% of the way to ${next}`,
+      topRank: 'Top rank',
+      pointsToNext: (points: number, next: string) => `${points} pts to ${next}`,
+      badgeSectionTitle: 'Put the badge on your README.',
+      badgeSectionLead: 'Every published contributor gets a static SVG. It is self-contained, so it renders without JavaScript, fonts or third-party requests.',
+      snippetTitle: (label: string, login: string) => `${label} — @${login}`,
+      snippetText: 'Copy this Markdown snippet. The badge URL is stable and the target is this contributor hub.',
+      badgeFilesTitle: 'Badge files',
+      badgeFilesText: 'Badges are served from <code>/badges/&lt;login&gt;.svg</code> once the rank engine has run.',
+      lookup: 'Look up your badge',
+      privacyTitle: 'Privacy.',
+      privacyLead: 'The rank system publishes the smallest useful surface: a public GitHub login and a rank. Nothing else.',
+      privacySummary: 'Only a public GitHub login and the computed rank are published. No email addresses, private activity or unapproved contribution details are included. Bots are excluded.',
+      badgeHref: '/contributors/badge/',
+      allHref: '/contributors/',
+    };
+---
+
+<div class="cr-page">
+  <section class="cr-hero">
+    <div class="dl-wrap">
+      <h1 class="cr-hero__title dl-rise">{copy.title}</h1>
+      <p class="cr-hero__lead dl-rise dl-d1">{copy.lead}</p>
+      <div class="cr-hero__actions dl-rise dl-d2">
+        <a class="dl-btn dl-btn--primary" href={copy.badgeHref}>{copy.badge} →</a>
+        <a class="dl-btn dl-btn--line" href={copy.allHref}>{copy.all}</a>
+        <a class="dl-btn dl-btn--line" href="#privacy">{copy.privacyLink}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cr-section cr-section--alt">
+    <div class="dl-wrap">
+      <div class="cr-section__head dl-rise">
+        <h2 class="cr-section__title">{copy.tiersTitle}</h2>
+        <p class="cr-section__lead">{copy.tiersLead}</p>
+      </div>
+
+      {rules.tiers.length > 0 ? (
+        <div class="cr-tiers dl-rise">
+          {rules.tiers.map((tier) => (
+            <article class="cr-tier" style={`--rank-color: ${tier.color};`}>
+              <div class="cr-tier__top">
+                <h3 class="cr-tier__label">{tier.label}</h3>
+                <span class="cr-tier__points">{tier.min_points} {copy.points}</span>
+              </div>
+              <p class="cr-tier__blurb">{de ? tierDe[tier.id]?.blurb ?? tier.blurb : tier.blurb}</p>
+              <div class="cr-tier__badge">
+                <span class="cr-tier__swatch" aria-hidden="true"></span>
+                <span>{tier.badge_label}</span>
+              </div>
+            </article>
+          ))}
+        </div>
+      ) : (
+        <p class="cr-note" set:html={copy.tierMissing} />
+      )}
+    </div>
+  </section>
+
+  <section class="cr-section">
+    <div class="dl-wrap">
+      <div class="cr-section__head dl-rise">
+        <h2 class="cr-section__title">{copy.signalsTitle}</h2>
+        <p class="cr-section__lead">{copy.signalsLead}</p>
+      </div>
+
+      <div class="cr-signals dl-rise">
+        {Object.entries(rules.signals).map(([key, signal]) => {
+          const localized = de ? signalDe[key] : undefined;
+          return (
+            <article class="cr-signal">
+              <div class="cr-signal__head">
+                <h3 class="cr-signal__label">{localized?.label ?? signal.label}</h3>
+                <span class="cr-signal__points">{signal.weight} {copy.each} · {copy.cap} {signal.cap}</span>
+              </div>
+              <p class="cr-signal__desc">{localized?.description ?? signal.description}</p>
+              <p class="cr-signal__source">{localized?.source ?? signal.source} · {copy.max} {signal.weight * signal.cap} {copy.points}</p>
+            </article>
+          );
+        })}
+      </div>
+
+      <div class="cr-panel cr-panel--alt dl-rise">
+        <h3 class="cr-panel__title">{copy.panelTitle}</h3>
+        <p class="cr-panel__text" set:html={copy.panelText1} />
+        <p class="cr-panel__text" set:html={copy.panelText2} />
+      </div>
+    </div>
+  </section>
+
+  <section class="cr-section cr-section--alt">
+    <div class="dl-wrap">
+      <div class="cr-section__head dl-rise">
+        <h2 class="cr-section__title">{copy.standingsTitle}</h2>
+        <p class="cr-section__lead">{copy.standingsLead}</p>
+      </div>
+
+      {contributors.length > 0 ? (
+        <div class="cr-leaderboard dl-rise">
+          {contributors.map((c) => {
+            const percent = Math.round(c.progress * 100);
+            const next = c.next_rank_label ?? copy.topRank;
+            return (
+              <article class="cr-card" style={`--rank-color: ${c.rank_color};`}>
+                <img
+                  class="cr-card__avatar"
+                  src={`https://github.com/${c.login}.png?size=96`}
+                  alt={c.login}
+                  width="44"
+                  height="44"
+                  loading="lazy"
+                />
+                <div class="cr-card__body">
+                  <div class="cr-card__name"><a href={`https://github.com/${c.login}`} target="_blank" rel="noopener">@{c.login}</a></div>
+                  <div class="cr-card__meta">{c.points} {copy.pointsShort} · {c.rank_label}</div>
+                  <div class="cr-progress" role="img" aria-label={copy.progressTo(percent, next)}>
+                    <span class="cr-progress__fill" style={`--rank-progress: ${c.progress * 100}%;`}></span>
+                  </div>
+                  <div class="rank-next">
+                    {c.points_to_next ? copy.pointsToNext(c.points_to_next, c.next_rank_label ?? next) : copy.topRank}
+                  </div>
+                  {c.badge && (
+                    <div class="cr-card__badge">
+                      <img src={c.badge} alt={`${c.badge_label} badge for ${c.login}`} loading="lazy" />
+                      <a href={`https://github.com/${c.login}`} target="_blank" rel="noopener">@{c.login} →</a>
+                    </div>
+                  )}
+                </div>
+              </article>
+            );
+          })}
+        </div>
+      ) : (
+        <p class="cr-note" set:html={copy.empty} />
+      )}
+    </div>
+  </section>
+
+  <section class="cr-section">
+    <div class="dl-wrap">
+      <div class="cr-section__head dl-rise">
+        <h2 class="cr-section__title">{copy.badgeSectionTitle}</h2>
+        <p class="cr-section__lead">{copy.badgeSectionLead}</p>
+      </div>
+
+      <div class="cr-panel dl-rise">
+        {sample ? (
+          <>
+            <h3 class="cr-panel__title">{copy.snippetTitle(sample.badge_label, sample.login)}</h3>
+            <p class="cr-panel__text">{copy.snippetText}</p>
+            <img class="cr-badge-preview" src={sample.badge} alt={`${sample.badge_label} badge for ${sample.login}`} loading="lazy" />
+            <div class="cr-snippet">
+              <pre><code>{`[![${sample.badge_label}](https://www.wombat-gov.dev/badges/${sample.login}.svg)](https://www.wombat-gov.dev/contributors/)`}</code></pre>
+            </div>
+          </>
+        ) : (
+          <>
+            <h3 class="cr-panel__title">{copy.badgeFilesTitle}</h3>
+            <p class="cr-panel__text" set:html={copy.badgeFilesText} />
+          </>
+        )}
+        <div class="cr-actions">
+          <a class="dl-btn dl-btn--line" href={copy.badgeHref}>{copy.lookup}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cr-section cr-section--alt" id="privacy">
+    <div class="dl-wrap">
+      <div class="cr-section__head dl-rise">
+        <h2 class="cr-section__title">{copy.privacyTitle}</h2>
+        <p class="cr-section__lead">{copy.privacyLead}</p>
+      </div>
+      <div class="cr-panel dl-rise">
+        <p class="cr-panel__text">{de ? copy.privacySummary : rules.privacy.summary || copy.privacySummary}</p>
+      </div>
+    </div>
+  </section>
+</div>
+<HubReveal />

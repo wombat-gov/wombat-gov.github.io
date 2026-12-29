@@ -1,0 +1,156 @@
+---
+import type { Locale } from '../../i18n/routes';
+import { cloudData, cloudRegions } from '../../data/clouds';
+import HubBreadcrumb from '../hub/HubBreadcrumb.astro';
+import ProviderDataDisclaimer from '../hub/ProviderDataDisclaimer.astro';
+import HubReveal from '../hub/HubReveal.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const de = lang === 'de';
+const contact = cloudData.provider_data_contact;
+
+function urlEncode(value: string): string {
+  return encodeURIComponent(value).replace(/%20/g, '+');
+}
+
+const copy = de
+  ? {
+      title: 'Provider-Abdeckung.',
+      lead: 'Eine Tabelle für alle vom WOMBATpass-Dashboard erkannten Provider: Framework-Control-Tiefe, ungefähre Regionsanzahl und Korrektur-Kontakt.',
+      all: 'Alle Provider',
+      methodology: 'Datenmethodik',
+      scorecard: 'Scorecard starten',
+      heading: 'Abdeckung auf einen Blick.',
+      headingLead: 'Controls zählt eindeutige Framework-Controls mit providerspezifischen Checks. Regionen zählt Regionscodes in der Dashboard-Map. Beides sind Momentaufnahmen, keine Zertifizierungen.',
+      provider: 'Provider',
+      coverage: 'Abdeckung',
+      controls: 'Controls',
+      regions: 'Regionen',
+      correction: 'Korrektur',
+      groups: {
+        framework: 'Framework-Control-Abdeckung',
+        dashboard: 'Dashboard-getrackte Provider',
+        region: 'Europäische Region-Map-Provider',
+      },
+      rowLabels: {
+        framework: 'Framework-Controls',
+        dashboard: 'Dashboard-getrackt',
+        region: 'Region-Map erkannt',
+      },
+      report: 'Melden',
+      json: 'JSON herunterladen',
+      csv: 'CSV herunterladen',
+      license: 'Datenlizenz',
+      crumb: 'Cloud-Provider',
+      current: 'Provider-Abdeckung',
+      base: '/de/cloud/',
+    }
+  : {
+      title: 'Provider coverage.',
+      lead: 'One table for every provider recognised by the WOMBATpass dashboard: framework control depth, approximate region count and the correction contact.',
+      all: 'All providers',
+      methodology: 'Data methodology',
+      scorecard: 'Run the scorecard',
+      heading: 'Coverage at a glance.',
+      headingLead: 'Controls count unique framework controls with provider-specific checks. Regions count region codes in the dashboard map. Both are snapshots, not certifications.',
+      provider: 'Provider',
+      coverage: 'Coverage',
+      controls: 'Controls',
+      regions: 'Regions',
+      correction: 'Correction',
+      groups: {
+        framework: 'Framework control coverage',
+        dashboard: 'Dashboard-tracked providers',
+        region: 'European region-map providers',
+      },
+      rowLabels: {
+        framework: 'Framework controls',
+        dashboard: 'Dashboard-tracked',
+        region: 'Region-map tracked',
+      },
+      report: 'Report',
+      json: 'Download JSON',
+      csv: 'Download CSV',
+      license: 'Data license',
+      crumb: 'Cloud providers',
+      current: 'Provider coverage',
+      base: '/cloud/',
+    };
+
+const groups: Array<'framework' | 'dashboard' | 'region'> = ['framework', 'dashboard', 'region'];
+const rows = Object.entries(cloudData.clouds);
+---
+
+<div class="hub-page">
+  <section class="hub-hero">
+    <div class="dl-wrap">
+      <HubBreadcrumb
+        lang={lang}
+        crumbs={[{ name: copy.crumb, url: copy.base }]}
+        current={copy.current}
+      />
+      <h1 class="hub-hero__title dl-rise">{copy.title}</h1>
+      <p class="hub-hero__lead dl-rise dl-d1">{copy.lead}</p>
+      <div class="hub-hero__actions dl-rise dl-d2">
+        <a class="dl-btn dl-btn--primary" href={copy.base}>{copy.all} →</a>
+        <a class="dl-btn dl-btn--line" href={de ? '/de/cloud/methodology/' : '/cloud/methodology/'}>{copy.methodology}</a>
+        <a class="dl-btn dl-btn--line" href={de ? '/de/wombatpass/scorecard/' : '/wombatpass/scorecard/'}>{copy.scorecard}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-section hub-section--alt">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.heading}</h2>
+        <p class="hub-section__lead">{copy.headingLead}</p>
+      </div>
+
+      <div class="hub-table-wrap dl-rise">
+        <table class="hub-table">
+          <thead>
+            <tr>
+              <th scope="col">{copy.provider}</th>
+              <th scope="col">{copy.coverage}</th>
+              <th scope="col">{copy.controls}</th>
+              <th scope="col">{copy.regions}</th>
+              <th scope="col">{copy.correction}</th>
+            </tr>
+          </thead>
+          <tbody>
+            {groups.map((coverage) => (
+              <>
+                <tr class="hub-table__group"><td colspan="5">{copy.groups[coverage]}</td></tr>
+                {rows.filter(([, cloud]) => cloud.coverage === coverage).map(([slug, cloud]) => {
+                  const region = cloudRegions[slug];
+                  const subject = `Correction: ${cloud.name} provider data`;
+                  return (
+                    <tr>
+                      <td><a href={`${copy.base}${slug}/`}>{cloud.name}</a></td>
+                      <td>{copy.rowLabels[coverage]}</td>
+                      <td>{coverage === 'framework' ? cloud.control_count : '—'}</td>
+                      <td>{region ? region.region_count : '—'}</td>
+                      <td><a href={`mailto:${contact}?subject=${urlEncode(subject)}`}>{copy.report}</a></td>
+                    </tr>
+                  );
+                })}
+              </>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="hub-cta__actions dl-rise" style="margin-top: 18px;">
+        <a class="dl-btn dl-btn--line" href="/assets/data/providers.json" download>{copy.json}</a>
+        <a class="dl-btn dl-btn--line" href="/assets/data/providers.csv" download>{copy.csv}</a>
+        <a class="dl-btn dl-btn--line" href="/assets/data/LICENSE.txt">{copy.license}</a>
+      </div>
+      <div class="dl-rise"><ProviderDataDisclaimer lang={lang} /></div>
+    </div>
+  </section>
+</div>
+<HubReveal />

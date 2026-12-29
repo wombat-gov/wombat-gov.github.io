@@ -22,7 +22,7 @@ import path from 'node:path';
 import { chromium } from 'playwright';
 
 const ROOT = process.cwd();
-const OUT = path.join(ROOT, 'images/og');
+const OUT = path.join(ROOT, 'astro/public/images/og');
 const PILLAR_DIR = path.join(OUT, 'pillars');
 
 const FONTS = {
@@ -164,7 +164,7 @@ function cardHtml({ kicker, title, subtitle, code, prompt, footer, footerRight, 
 
 const FONT_DISPLAY = readFont(FONTS.display);
 const FONT_BODY = readFont(FONTS.body);
-const MASCOT = readSvg('images/brand/mascot/wombat-idle.svg');
+const MASCOT = readSvg('astro/public/images/brand/mascot/wombat-idle.svg');
 
 async function main() {
   fs.mkdirSync(PILLAR_DIR, { recursive: true });
@@ -185,7 +185,7 @@ async function main() {
     const footerRight = t.footerRight;
 
     for (const pillar of PILLARS) {
-      const iconSvg = readSvg(`images/brand/pillars/${pillar.slug}.svg`);
+      const iconSvg = readSvg(`astro/public/images/brand/pillars/${pillar.slug}.svg`);
       const title = pillar[lang];
       const html = cardHtml({
         kicker: t.kicker,

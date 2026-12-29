@@ -1,0 +1,182 @@
+---
+import type { Locale } from '../../i18n/routes';
+import { cloudData } from '../../data/clouds';
+import HubBreadcrumb from '../hub/HubBreadcrumb.astro';
+import HubReveal from '../hub/HubReveal.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const de = lang === 'de';
+const contact = cloudData.provider_data_contact;
+
+function formatDate(value: string): string {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  if (de) {
+    return `${String(date.getUTCDate()).padStart(2, '0')}.${String(date.getUTCMonth() + 1).padStart(2, '0')}.${date.getUTCFullYear()}`;
+  }
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return `${String(date.getUTCDate()).padStart(2, '0')} ${months[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+}
+
+const dateText = formatDate(cloudData.region_data_updated);
+
+const copy = de
+  ? {
+      title: 'Provider-Datenmethodik.',
+      lead: 'Woher die Providerliste, die Control-Zahlen und die ungefähren Regionsdaten kommen — und was sie bewusst nicht behaupten.',
+      coverage: 'Abdeckungstabelle',
+      all: 'Alle Provider',
+      trust: 'Trust Center',
+      facts: ['25 Provider erkannt', 'Ungefähre Regionen, keine Datacenter-Adressen'],
+      dateFact: `Regionsdaten extrahiert am ${dateText}`,
+      sourcesTitle: 'Woher die einzelnen Datenpunkte kommen.',
+      sourcesLead: 'Jede Provider-Seite ist eine Zusammenstellung öffentlicher Projektdaten, keine vom Provider ausgestellte Zertifizierung.',
+      cards: [
+        ['Provider-Liste', 'Dashboard-Selector + Region-Map', 'Die neun konkreten Provider im Provider-Selector des WOMBATpass-Dashboards plus die europäischen Provider, die die Region-Map des Dashboards erkennt. „Multi-Cloud“ und „Other“ sind Metadaten-Modi, keine Provider.'],
+        ['Control-Zahlen', 'Aktueller Framework-Control-Pack', 'Gezählt werden eindeutige Control-Seiten mit providerspezifischen Checks im aktuellen Framework-Control-Pack. Ein Control kann mehrere Checks haben; die Zahl ist keine Zertifizierung und keine Garantie für vollständige Ressourcenabdeckung.'],
+        ['Regionsangaben', 'Dashboard-Region-Map', 'Ungefähre Regionsbezeichnungen und Koordinaten aus der Region-Map des WOMBATpass-Dashboards. Sie liegen auf Stadt-/Regionsebene, sind keine Datacenter-Adressen und nicht mit den Providern abgeglichen.'],
+        ['Aktualisierung', 'Statische Momentaufnahmen', `Die Daten werden im Repository gepflegt und von Maintainern aktualisiert. Der aktuelle Regions-Extrakt ist vom ${dateText}. Das Datum dokumentiert die Extraktion, nicht die Aktualität jeder Region.`],
+      ],
+      limitsTitle: 'Was diese Daten nicht sind.',
+      limitsLead: 'Die Seiten sind eine Orientierungshilfe. Behandle sie als Ausgangspunkt für die Verifikation, nicht als Verfügbarkeits- oder Compliance-Garantie.',
+      limits: [
+        ['Keine Datacenter-Karte.', 'Regionsangaben sind ungefähre Stadt-/Regionmarker. Sie offenbaren keine exakten Standorte, Adressen oder Availability-Zone-Topologien.'],
+        ['Nicht abgeglichen.', 'Wir behaupten nicht, dass jede Region aktuell, vollständig oder vom Provider bestätigt ist.'],
+        ['Keine Zertifizierung.', 'Control-Zahlen beschreiben den aktuellen Control-Pack; sie sind kein Auditurteil, keine Zertifizierung und keine Aussage über vollständige Abdeckung.'],
+        ['Keine Rechtsberatung.', 'Jurisdiktion, Residenz und Beschaffungsfragen müssen mit dem Provider und deinem Legal-Team geklärt werden.'],
+        ['Keine Provider-Logos.', 'Providernamen dienen nur der Identifikation. Marken gehören ihren jeweiligen Inhabern; Wombat ist nicht mit den Providern verbunden und wird von ihnen nicht unterstützt.'],
+      ],
+      correctionTitle: 'So reichst du eine Korrektur ein.',
+      correctionLead: 'Provider, Kunden und Maintainer können die Daten korrigieren. Bitte nenne Provider, Regionscode oder Control-Zahl, die Korrektur und eine öffentliche Quelle.',
+      ctaTitle: 'Provider-Datenkorrektur melden',
+      ctaText: 'Sende Providername, betroffene Region oder Control, den korrekten Wert und eine öffentliche Quelle. Wir prüfen die Angabe und aktualisieren die Momentaufnahme.',
+      email: `E-Mail an ${contact} →`,
+      openCoverage: 'Abdeckungstabelle öffnen',
+      note: 'Du kannst auch den vorausgefüllten „Melden“-Link in jeder Provider-Zeile der Abdeckungstabelle nutzen. Die E-Mail-Adresse ist dieselbe wie auf den Provider-Seiten:',
+      crumb: 'Cloud-Provider',
+      current: 'Datenmethodik',
+      base: '/de/cloud/',
+      coverageHref: '/de/cloud/coverage/',
+      trustHref: '/de/trust/',
+    }
+  : {
+      title: 'Provider data methodology.',
+      lead: 'Where the provider list, control counts and approximate region data come from — and what they deliberately do not claim.',
+      coverage: 'Coverage table',
+      all: 'All providers',
+      trust: 'Trust center',
+      facts: ['25 providers recognised', 'Approximate regions, not datacenter addresses'],
+      dateFact: `Region data extracted ${dateText}`,
+      sourcesTitle: 'What each data point comes from.',
+      sourcesLead: 'Every provider page is a compilation of public project data, not a provider-issued certification.',
+      cards: [
+        ['Provider list', 'Dashboard selector + region map', 'The nine concrete providers in the WOMBATpass dashboard provider selector, plus the European providers recognised by the dashboard region map. “Multi-cloud” and “other” are metadata modes, not providers.'],
+        ['Control counts', 'Current framework control pack', 'Counts are unique control pages with provider-specific checks in the current framework control pack. A control may have multiple checks; the count is not a certification or a guarantee of full resource coverage.'],
+        ['Region labels', 'Dashboard region map', 'Approximate region labels and coordinates from the WOMBATpass dashboard region map. They are city/region level, not datacenter addresses, and are not cross-validated with the providers.'],
+        ['Refresh', 'Static snapshots', `The data is committed to the site and refreshed by maintainers. The current region extract is dated ${dateText}. A date records the extraction, not a guarantee that every region is current.`],
+      ],
+      limitsTitle: 'What this data is not.',
+      limitsLead: 'The pages are an orientation aid. Treat them as a starting point for verification, not as an availability or compliance guarantee.',
+      limits: [
+        ['Not a datacenter map.', 'Region labels are approximate city/region markers. They do not disclose exact facilities, addresses or availability-zone topology.'],
+        ['Not cross-validated.', 'We do not claim that every region is current, complete or confirmed by the provider.'],
+        ['Not a certification.', 'Control counts describe the current control pack; they are not an audit opinion, certification or statement of full coverage.'],
+        ['Not legal advice.', 'Jurisdiction, residency and procurement questions must be validated with the provider and your legal team.'],
+        ['No provider logos.', 'Provider names are used for identification only. Trademarks belong to their respective owners; Wombat is not affiliated with or endorsed by the providers.'],
+      ],
+      correctionTitle: 'How to submit a correction.',
+      correctionLead: 'Providers, customers and maintainers can correct the data. Please include the provider, the region code or control count, the correction and a public source.',
+      ctaTitle: 'Report a provider data correction',
+      ctaText: 'Send the provider name, the affected region or control, the correct value and a public source. We will review it and update the snapshot.',
+      email: `Email ${contact} →`,
+      openCoverage: 'Open the coverage table',
+      note: 'You can also use the prefilled “Report” link on any provider row in the coverage table. The email is the same address shown on the provider pages:',
+      crumb: 'Cloud providers',
+      current: 'Data methodology',
+      base: '/cloud/',
+      coverageHref: '/cloud/coverage/',
+      trustHref: '/trust/',
+    };
+---
+
+<div class="hub-page">
+  <section class="hub-hero">
+    <div class="dl-wrap">
+      <HubBreadcrumb lang={lang} crumbs={[{ name: copy.crumb, url: copy.base }]} current={copy.current} />
+      <h1 class="hub-hero__title dl-rise">{copy.title}</h1>
+      <p class="hub-hero__lead dl-rise dl-d1">{copy.lead}</p>
+      <div class="hub-hero__actions dl-rise dl-d2">
+        <a class="dl-btn dl-btn--primary" href={copy.coverageHref}>{copy.coverage} →</a>
+        <a class="dl-btn dl-btn--line" href={copy.base}>{copy.all}</a>
+        <a class="dl-btn dl-btn--line" href={copy.trustHref}>{copy.trust}</a>
+      </div>
+      <ul class="hub-hero__facts dl-rise dl-d3">
+        {copy.facts.map((fact) => <li class="hub-hero__fact">{fact}</li>)}
+        <li class="hub-hero__fact">{copy.dateFact}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="hub-section hub-section--alt">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.sourcesTitle}</h2>
+        <p class="hub-section__lead">{copy.sourcesLead}</p>
+      </div>
+      <div class="hub-grid hub-grid--2 dl-rise">
+        {copy.cards.map(([kicker, title, text]) => (
+          <article class="hub-card">
+            <div class="hub-card__kicker">{kicker}</div>
+            <h3 class="hub-card__title">{title}</h3>
+            <p class="hub-card__text">{text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-section">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.limitsTitle}</h2>
+        <p class="hub-section__lead">{copy.limitsLead}</p>
+      </div>
+      <ul class="hub-list dl-rise">
+        {copy.limits.map(([strong, text]) => (
+          <li><strong>{strong}</strong> {text}</li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="hub-section hub-section--alt">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.correctionTitle}</h2>
+        <p class="hub-section__lead">{copy.correctionLead}</p>
+      </div>
+
+      <div class="hub-cta dl-rise">
+        <div class="hub-cta__inner">
+          <div>
+            <h2 class="hub-cta__title">{copy.ctaTitle}</h2>
+            <p class="hub-cta__text">{copy.ctaText}</p>
+          </div>
+          <div class="hub-cta__actions">
+            <a class="dl-btn dl-btn--primary" href={`mailto:${contact}?subject=Correction%3A%20provider%20data`}>{copy.email}</a>
+            <a class="dl-btn dl-btn--line" href={copy.coverageHref}>{copy.openCoverage}</a>
+          </div>
+        </div>
+      </div>
+
+      <p class="hub-note dl-rise">
+        {copy.note} <a href={`mailto:${contact}`}>{contact}</a>.
+      </p>
+    </div>
+  </section>
+</div>
+<HubReveal />

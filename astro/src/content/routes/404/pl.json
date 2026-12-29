@@ -1,0 +1,23 @@
+{
+  "values": {
+    "div.err2-hero__code:text#1": "Błąd 404",
+    "h1.err2-hero__title:text#1": "O nie! 404 – Zgubiony pod ziemią",
+    "p.err2-hero__lead:text#1": "Wombat kopał głęboko, ale nie znaleźliśmy tej strony. Możliwe, że została",
+    "span.err2-hero__accent:text#1": "przeniesiona podczas ostatniego przebiegu walidacji",
+    "img:attr-src#1": "/images/wombat-404.jpg",
+    "img:attr-alt#1": "Wombat w kasku budowlanym szuka z lupą wśród kafelków chmury i infrastruktury",
+    "a.wf6-btn:text#1": "Wróć na stronę główną",
+    "a.wf6-btn:attr-href#1": "/docs/",
+    "a.wf6-btn:text#2": "Przeglądaj dokumentację"
+  },
+  "scripts": [
+    "<script>\n(function () {\n  var items = document.querySelectorAll('.dl-rise');\n  if (!items.length) return;\n  var io = new IntersectionObserver(function (entries) {\n    entries.forEach(function (entry) {\n      if (entry.isIntersecting) {\n        entry.target.classList.add('is-visible');\n        io.unobserve(entry.target);\n      }\n    });\n  }, { threshold: 0.12 });\n  items.forEach(function (el) { io.observe(el); });\n})();\n</script>"
+  ],
+  "raw": true,
+  "title": "404 – Nie znaleziono strony",
+  "description": "Strona, której szukasz, nie istnieje.",
+  "image": "/images/wombat-og.png",
+  "noindex": true,
+  "redirectTo": "",
+  "layout": "default"
+}

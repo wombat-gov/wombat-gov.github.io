@@ -1,0 +1,44 @@
+{
+  "aws": {
+    "title": "AWS quickstart",
+    "intro": "Start with a pinned AWS provider, then run the same control pack you use on the other providers.",
+    "provider_block": "terraform {\n  required_version = \">= 1.6.0\"\n  required_providers {\n    aws = {\n      source  = \"hashicorp/aws\"\n      version = \"~> 5.40\"\n    }\n  }\n}\n\nprovider \"aws\" {\n  region = \"eu-central-1\"\n}\n",
+    "check_command": "wombat check . --output json",
+    "note": "Set AWS credentials through the standard AWS environment variables or profile. Pin the provider version to the one approved in your platform."
+  },
+  "azure": {
+    "title": "Azure quickstart",
+    "intro": "Keep the Azure provider and CAF guidance, then add the Wombat baseline for the same workload.",
+    "provider_block": "terraform {\n  required_version = \">= 1.6.0\"\n  required_providers {\n    azurerm = {\n      source  = \"hashicorp/azurerm\"\n      version = \"~> 3.100\"\n    }\n  }\n}\n\nprovider \"azurerm\" {\n  features {}\n}\n",
+    "check_command": "wombat check . --output json",
+    "note": "Authenticate with the standard Azure CLI or service-principal environment variables. Pin the provider version to your approved version."
+  },
+  "gcp": {
+    "title": "Google Cloud quickstart",
+    "intro": "Start with the Google provider and a European region, then run the control pack against the Terraform.",
+    "provider_block": "terraform {\n  required_version = \">= 1.6.0\"\n  required_providers {\n    google = {\n      source  = \"hashicorp/google\"\n      version = \"~> 5.0\"\n    }\n  }\n}\n\nprovider \"google\" {\n  project = var.project_id\n  region  = \"europe-north1\"\n}\n",
+    "check_command": "wombat check . --output json",
+    "note": "Use Application Default Credentials or the standard GOOGLE_* environment variables. Pin the provider version to your approved version."
+  },
+  "stackit": {
+    "title": "STACKIT quickstart",
+    "intro": "Use the STACKIT provider and pass the region explicitly so residency is part of the code review.",
+    "provider_block": "terraform {\n  required_version = \">= 1.6.0\"\n  required_providers {\n    stackit = {\n      source  = \"SchwarzIT/stackit\"\n      version = \"~> 2.0\"\n    }\n  }\n}\n\nprovider \"stackit\" {\n  region = var.stackit_region\n}\n",
+    "check_command": "wombat check . --output json",
+    "note": "Set the STACKIT credentials and region through your standard secret and variable workflow."
+  },
+  "ovh": {
+    "title": "OVHcloud quickstart",
+    "intro": "Use the OVH provider with the EU endpoint, then score the workload against the same baseline.",
+    "provider_block": "terraform {\n  required_version = \">= 1.6.0\"\n  required_providers {\n    ovh = {\n      source  = \"ovh/ovh\"\n      version = \"~> 1.0\"\n    }\n  }\n}\n\nprovider \"ovh\" {\n  endpoint = \"ovh-eu\"\n}\n",
+    "check_command": "wombat check . --output json",
+    "note": "Use the standard OVH_* environment variables. The EU endpoint is the default for European workloads."
+  },
+  "hetzner": {
+    "title": "Hetzner Cloud quickstart",
+    "intro": "Start with the Hetzner Cloud provider and keep cost, reliability and residency in the same review.",
+    "provider_block": "terraform {\n  required_version = \">= 1.6.0\"\n  required_providers {\n    hcloud = {\n      source  = \"hetznercloud/hcloud\"\n      version = \"~> 1.0\"\n    }\n  }\n}\n\nprovider \"hcloud\" {}\n",
+    "check_command": "wombat check . --output json",
+    "note": "Use the standard HCLOUD_TOKEN environment variable. Keep the token out of Terraform state and source control."
+  }
+}

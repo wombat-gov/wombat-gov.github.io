@@ -1,0 +1,76 @@
+---
+import type { Locale } from '../../i18n/routes';
+import { personaData } from '../../data/personas';
+import HubBreadcrumb from '../hub/HubBreadcrumb.astro';
+import HubReveal from '../hub/HubReveal.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const de = lang === 'de';
+const personas = personaData[de ? 'de' : 'en'];
+
+const copy = de
+  ? {
+      title: 'Wombat für deine Rolle.',
+      lead: 'Dasselbe Control-Modell, gelesen durch die Entscheidungen, die du tatsächlich verantwortest. Wähle die Rolle, die deinem nächsten Review, Audit oder deiner nächsten Architekturentscheidung am nächsten liegt.',
+      scorecard: 'Scorecard starten',
+      controls: 'Control-Katalog',
+      compliance: 'Compliance-Hubs',
+      choose: 'Wähle deine Perspektive.',
+      chooseLead: 'Jede Seite verlinkt die Säulen, Werkzeuge und Use Cases, die für diese Rolle am relevantesten sind — ohne ein separates Framework zu schaffen.',
+      open: 'Rollen-Seite öffnen →',
+      current: 'Für deine Rolle',
+      base: '/de/for/',
+    }
+  : {
+      title: 'Wombat for your role.',
+      lead: 'The same control model, read through the decisions you actually own. Pick the role closest to your next review, audit or architecture decision.',
+      scorecard: 'Run the scorecard',
+      controls: 'Controls catalogue',
+      compliance: 'Compliance hubs',
+      choose: 'Choose a lens.',
+      chooseLead: 'Each page links to the pillar pages, tools and use cases most relevant to that role — without creating a separate framework.',
+      open: 'Open the role page →',
+      current: 'For your role',
+      base: '/for/',
+    };
+---
+
+<div class="hub-page">
+  <section class="hub-hero">
+    <div class="dl-wrap">
+      <HubBreadcrumb lang={lang} crumbs={[]} current={copy.current} />
+      <h1 class="hub-hero__title dl-rise">{copy.title}</h1>
+      <p class="hub-hero__lead dl-rise dl-d1">{copy.lead}</p>
+      <div class="hub-hero__actions dl-rise dl-d2">
+        <a class="dl-btn dl-btn--primary" href={de ? '/de/wombatpass/scorecard/' : '/wombatpass/scorecard/'}>{copy.scorecard} →</a>
+        <a class="dl-btn dl-btn--line" href={de ? '/de/controls/' : '/controls/'}>{copy.controls}</a>
+        <a class="dl-btn dl-btn--line" href={de ? '/de/compliance/' : '/compliance/'}>{copy.compliance}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-section hub-section--alt">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.choose}</h2>
+        <p class="hub-section__lead">{copy.chooseLead}</p>
+      </div>
+
+      <div class="hub-grid hub-grid--2 dl-rise">
+        {Object.entries(personas).map(([slug, persona]) => (
+          <article class="hub-card">
+            <div class="hub-card__kicker">{persona.kicker}</div>
+            <h3 class="hub-card__title">{persona.title}</h3>
+            <p class="hub-card__text">{persona.summary}</p>
+            <a class="hub-card__link" href={`${copy.base}${slug}/`}>{copy.open}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</div>
+<HubReveal />

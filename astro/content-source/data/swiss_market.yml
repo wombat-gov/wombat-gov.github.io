@@ -1,0 +1,70 @@
+# Swiss market — /swiss-market/
+# Marketing summary of Swiss regulatory coverage and the Swiss capabilities
+# planned for the next release. This is not legal advice.
+
+last_reviewed: "2026-12-09"
+next_release_version: "v1.2"
+
+swiss_regulations:
+  - nfadp
+  - finma
+  - isg
+
+intro: "Switzerland is now a first-class market for Wombat. The nFADP, FINMA's outsourcing and resilience rules, and the ISG/NCSC reporting duty all map onto the same eight-pillar baseline — so a Swiss team can assess architecture, collect evidence and prepare for supervisory conversations without a separate framework."
+
+disclaimer: "This page summarises Wombat's public Swiss coverage and plans. It is not legal advice or a certification. The official legal texts and the control-level metadata remain authoritative; validate the mapping against the official text and with your auditor."
+
+current_title: "Available today."
+current_lead: "The Swiss work starts from controls that already exist. No waiting for a new release to establish a baseline."
+current_items:
+  - title: "Eight-pillar baseline, including Sovereign"
+    text: "Security, reliability, operations and sovereignty are scored together, so a Swiss review starts from the decisions that matter rather than a location checkbox."
+  - title: "Residency and jurisdiction controls"
+    text: "WAF-SOV-010 (data residency and geolocation) and WAF-SOV-020 (encryption key management) cover the core evidence for data location, access and key custody."
+  - title: "Swiss regions already in the inventory"
+    text: "AWS Zurich, Azure Switzerland North and West, Google Cloud Zurich, Exoscale Zurich and Infomaniak Cham, Zurich and Geneva are part of the provider and region inventory."
+  - title: "Credential-free static analysis"
+    text: "WOMBATpass reads Terraform directly. No cloud credentials, no API calls, no agents — the scan can run in CI or on a laptop."
+  - title: "Evidence that survives review"
+    text: "Export a scorecard and a hash-verified evidence package that an auditor, procurement team or supervisor can check independently."
+  - title: "Open source and vendor-neutral"
+    text: "Apache 2.0 code and CC BY 4.0 documentation. The control model does not favour a hypervisor, a provider or a jurisdiction."
+
+next_release_title: "What the next release adds for Switzerland."
+next_release_lead: "The next Wombat Framework and WOMBATpass release (v1.2) turns the current Swiss baseline into dedicated regulation packs, evidence views and provider coverage."
+next_release_items:
+  - title: "nFADP regulation pack"
+    text: "Control-level mapping for privacy by design, security of processing, processor oversight, breach notification and cross-border disclosure, with the evidence expected for each."
+  - title: "FINMA resilience evidence"
+    text: "Prebuilt views for the outsourcing inventory, critical-function tolerances, resilience testing and the 24-hour / 72-hour cyber-reporting path in Circular 2023/1."
+  - title: "ISG/NCSC reporting readiness"
+    text: "A 24-hour initial report and 14-day full report checklist that connects the reporting duty to the logs, owners and timeline a team needs to produce."
+  - title: "Swiss region profiles"
+    text: "Region-aware defaults for Zurich, Geneva and Cham, including residency and cross-border flags for the controls that depend on location."
+  - title: "Exoscale and Infomaniak checks"
+    text: "Terraform coverage for the two Swiss providers already in the region inventory, focused first on residency, encryption and access controls."
+  - title: "German-language evidence templates"
+    text: "Evidence templates and review prompts in German, aligned with the terminology Swiss auditors and procurement teams use."
+next_release_note: "Planned for v1.2 and tracked through the public roadmap and RFC process. Plans become commitments when they ship, not when they are listed here."
+
+regions_title: "Swiss regions already in scope."
+regions_lead: "The region inventory is provider-neutral. These are the Swiss locations Wombat already knows about; v1.2 adds region-aware checks on top."
+regions_providers:
+  - name: "AWS"
+    locations: "Zurich · eu-central-2"
+  - name: "Microsoft Azure"
+    locations: "Zurich · switzerlandnorth; Geneva · switzerlandwest"
+  - name: "Google Cloud"
+    locations: "Zurich · europe-west6"
+  - name: "Exoscale"
+    locations: "Zurich · ch-dk-2 / ch-dk-3"
+  - name: "Infomaniak"
+    locations: "Cham · chi-1/2/3; Zurich · zrh-1/2/3; Geneva · gva-1/2"
+
+cta:
+  title: "Start with a Swiss baseline."
+  text: "Score the current architecture, open the Swiss regulation hubs and use the gap list to plan the evidence you need before the next audit or provider review."
+  primary_label: "Run the scorecard"
+  primary_url: "/wombatpass/scorecard/"
+  secondary_label: "Open the compliance hubs"
+  secondary_url: "/compliance/"

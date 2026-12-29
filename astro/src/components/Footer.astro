@@ -1,0 +1,85 @@
+---
+import { routes, type Locale, type RouteId } from '../i18n/routes';
+import { useTranslations } from '../i18n';
+import { SITE } from '../i18n/ui';
+import { labelFor, resolveHref } from '../lib/nav';
+import footerEn from '../data/footer-en.json';
+import footerDe from '../data/footer-de.json';
+import SocialIcon from './SocialIcon.astro';
+
+interface FooterLink {
+  name?: string;
+  key?: string;
+  link: string;
+  localized?: boolean;
+  new_window?: boolean;
+  social_icon?: string;
+}
+interface FooterColumn {
+  links: FooterLink[];
+}
+
+interface Props {
+  lang: Locale;
+  ref?: RouteId;
+}
+
+const { lang } = Astro.props;
+const dict = useTranslations(lang);
+const columns = ((lang === 'de' ? footerDe : footerEn) as unknown as FooterColumn[]);
+const imprint = routes.impressum?.[lang] ?? (lang === 'en' ? '/impressum/' : `/${lang}/impressum/`);
+const wombatRoom = lang === 'de' ? '/de/wombat/' : '/wombat/';
+const year = new Date().getFullYear();
+const formerly = (dict.common as Record<string, string>).formerly ?? 'formerly WAF++';
+const poweredBy = (dict.footer as Record<string, string>).powered_by ?? 'Powered by GitHub Pages';
+const roomLabel = lang === 'de' ? 'Wombat-Kontrollraum' : 'Wombat Control Room';
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-columns">
+      {columns.map((column) => (
+        <ul class="footer-links">
+          {column.links.map((link) => {
+            const href = resolveHref(link.link, lang, link.localized !== false);
+            return (
+              <li>
+                <a
+                  href={href}
+                  target={link.new_window ? '_blank' : undefined}
+                  rel={link.new_window ? 'noopener' : undefined}
+                  class:list={{ 'social-link': Boolean(link.social_icon) }}
+                >
+                  {link.social_icon && <SocialIcon icon={link.social_icon} />}
+                  {labelFor(dict, link.key, link.name)}
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      ))}
+
+      <div class="footer-partner">
+        <a href="https://www.cloudnativeconference.de/" target="_blank" rel="noopener nofollow">
+          <img
+            src="/assets/images/cloud-native-conference.png"
+            alt="Cloud Native Conference"
+            loading="lazy"
+            width="1142"
+            height="469"
+          />
+        </a>
+      </div>
+    </div>
+
+    <p class="copyright">
+      &copy; {year} {SITE.title} ({formerly}) &bull;
+      <a href={imprint}>{(dict.nav as Record<string, string>).imprint ?? 'Impressum'}</a>
+      &bull; {poweredBy}
+      &bull;
+      <a class="footer-wombat" href={wombatRoom} aria-label={roomLabel} title={roomLabel}>
+        <img src="/images/wombat-face-64.png" width="22" height="22" alt="" loading="lazy" />
+      </a>
+    </p>
+  </div>
+</footer>

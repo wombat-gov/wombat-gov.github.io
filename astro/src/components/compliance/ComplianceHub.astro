@@ -1,0 +1,185 @@
+---
+import type { Locale } from '../../i18n/routes';
+import { complianceData } from '../../data/compliance';
+import HubBreadcrumb from '../hub/HubBreadcrumb.astro';
+import HubReveal from '../hub/HubReveal.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const de = lang === 'de';
+const data = complianceData[de ? 'de' : 'en'];
+
+const copy = de
+  ? {
+      title: 'Compliance & Souveränität.',
+      lead: 'Regulierungen beschreiben Ergebnisse. Wombat übersetzt sie in Architektur-Controls, einen wiederholbaren Score und Evidenz, die zwischen Audits aktuell bleibt.',
+      scorecard: 'Scorecard starten',
+      controls: 'Control-Katalog',
+      trust: 'Trust Center',
+      facts: ['NIS2 · DORA · BSI C5 · BSI C3A · nFADP/revDSG · FINMA · ISG/NCSC', '8 Säulen · 100+ Controls', 'Evidenz, nicht nur ein Score'],
+      choose: 'Wähle die Pflicht, an der du arbeitest.',
+      chooseLead: 'Jeder Hub erklärt, was die Regulierung verlangt, welche Wombat-Säulen relevant sind und wie aus der Lücke ein evidenzbasierter Plan wird.',
+      openHub: (title: string) => `Zum ${title}-Hub →`,
+      sovereigntyKicker: 'Kontrolle, nicht nur Standort',
+      sovereigntyTitle: 'Souveränität',
+      sovereigntyText: 'Residenz, Jurisdiktion, Schlüsselverwahrung, Lieferantenkonzentration und Exit-Pfade — als bewertbare Controls.',
+      sovereigntyLink: 'Zum Souveränitäts-Hub →',
+      swissKicker: 'Länderschwerpunkt',
+      swissTitle: 'Schweizer Markt',
+      swissText: 'nFADP/revDSG, FINMA und ISG/NCSC auf derselben Baseline, mit Schweizer Regionen und den für v1.2 geplanten Funktionen.',
+      swissLink: 'Zum Schweizer Markt →',
+      howTitle: 'So nutzt du diese Hubs.',
+      howLead: 'Die Hubs sind Orientierungshilfen, kein Ersatz für den offiziellen Text oder die Control-Zuordnung. Sie helfen, schnell den richtigen Einstieg zu finden.',
+      step: 'SCHRITT',
+      steps: [
+        'Lies die Pflichtenzusammenfassung und identifiziere die Entscheidungen, die du verantwortest.',
+        'Öffne die relevanten Säulen-Seiten und Control-Themen.',
+        'Starte die Scorecard, um die aktuelle Baseline zu ermitteln.',
+        'Überführe fehlgeschlagene Controls in einen Remediation-Plan und ein Evidenzpaket.',
+      ],
+      ctaTitle: 'Mit der Baseline starten, nicht mit dem Ordner.',
+      ctaText: 'Ein Score über die 8 Säulen gibt dem Compliance-Gespräch einen konkreten Startpunkt und eine Möglichkeit, Fortschritt zu zeigen.',
+      ctaPrimary: 'Scorecard starten',
+      ctaSecondary: 'Trust Center öffnen',
+      current: 'Compliance & Souveränität',
+      base: '/de/compliance/',
+      controlsHref: '/de/controls/',
+      trustHref: '/de/trust/',
+      sovereigntyHref: '/de/sovereignty/',
+      swissHref: '/de/swiss-market/',
+      scorecardHref: '/de/wombatpass/scorecard/',
+    }
+  : {
+      title: 'Compliance & sovereignty.',
+      lead: 'Regulations describe outcomes. Wombat translates them into architecture controls, a repeatable score and evidence that stays current between audits.',
+      scorecard: 'Run the scorecard',
+      controls: 'Controls catalogue',
+      trust: 'Trust center',
+      facts: ['NIS2 · DORA · BSI C5 · BSI C3A · nFADP · FINMA · ISG/NCSC', '8 pillars · 100+ controls', 'Evidence, not just a score'],
+      choose: 'Pick the obligation you are working on.',
+      chooseLead: 'Each hub explains what the regulation asks for, which Wombat pillars are relevant, and how to turn the gap into an evidence-backed plan.',
+      openHub: (title: string) => `Open the ${title} hub →`,
+      sovereigntyKicker: 'Control, not just location',
+      sovereigntyTitle: 'Sovereignty',
+      sovereigntyText: 'Residency, jurisdiction, key ownership, supplier concentration and exit paths — turned into controls a team can assess.',
+      sovereigntyLink: 'Open the sovereignty hub →',
+      swissKicker: 'Country focus',
+      swissTitle: 'Swiss market',
+      swissText: 'nFADP, FINMA and ISG/NCSC mapped to the same baseline, with the Swiss regions and the capabilities planned for v1.2.',
+      swissLink: 'Open the Swiss market page →',
+      howTitle: 'How to use these hubs.',
+      howLead: 'The hubs are navigation aids, not a substitute for the official text or the control-level mapping. They help you find the right starting point quickly.',
+      step: 'STEP',
+      steps: [
+        'Read the obligation summary and identify the decisions you own.',
+        'Open the relevant pillar pages and control themes.',
+        'Run the scorecard to establish the current baseline.',
+        'Turn failed controls into a remediation plan and evidence pack.',
+      ],
+      ctaTitle: 'Start with the baseline, not the binder.',
+      ctaText: 'A score across the 8 pillars gives the compliance conversation a concrete starting point and a way to show movement.',
+      ctaPrimary: 'Run the scorecard',
+      ctaSecondary: 'Open the trust center',
+      current: 'Compliance & sovereignty',
+      base: '/compliance/',
+      controlsHref: '/controls/',
+      trustHref: '/trust/',
+      sovereigntyHref: '/sovereignty/',
+      swissHref: '/swiss-market/',
+      scorecardHref: '/wombatpass/scorecard/',
+    };
+---
+
+<div class="hub-page">
+  <section class="hub-hero">
+    <div class="dl-wrap">
+      <HubBreadcrumb lang={lang} crumbs={[]} current={copy.current} />
+      <h1 class="hub-hero__title dl-rise">{copy.title}</h1>
+      <p class="hub-hero__lead dl-rise dl-d1">{copy.lead}</p>
+      <div class="hub-hero__actions dl-rise dl-d2">
+        <a class="dl-btn dl-btn--primary" href={copy.scorecardHref}>{copy.scorecard} →</a>
+        <a class="dl-btn dl-btn--line" href={copy.controlsHref}>{copy.controls}</a>
+        <a class="dl-btn dl-btn--line" href={copy.trustHref}>{copy.trust}</a>
+      </div>
+      <ul class="hub-hero__facts dl-rise dl-d3">
+        {copy.facts.map((fact) => <li class="hub-hero__fact">{fact}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="hub-section hub-section--alt">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.choose}</h2>
+        <p class="hub-section__lead">{copy.chooseLead}</p>
+      </div>
+
+      <div class="hub-grid hub-grid--2 dl-rise">
+        {Object.entries(data.regulations).map(([slug, reg]) => (
+          <article class="hub-card">
+            <div class="hub-card__kicker">{reg.kicker}</div>
+            <h3 class="hub-card__title">{reg.title}</h3>
+            <p class="hub-card__text">{reg.summary}</p>
+            <div class="hub-card__links">
+              <a class="hub-card__link" href={`${copy.base}${slug}/`}>{copy.openHub(reg.title)}</a>
+              {reg.official_url && (
+                <a class="hub-card__link" href={reg.official_url} target="_blank" rel="noopener">{reg.official_label} ↗</a>
+              )}
+            </div>
+          </article>
+        ))}
+
+        <article class="hub-card">
+          <div class="hub-card__kicker">{copy.sovereigntyKicker}</div>
+          <h3 class="hub-card__title">{copy.sovereigntyTitle}</h3>
+          <p class="hub-card__text">{copy.sovereigntyText}</p>
+          <a class="hub-card__link" href={copy.sovereigntyHref}>{copy.sovereigntyLink}</a>
+        </article>
+
+        <article class="hub-card">
+          <div class="hub-card__kicker">{copy.swissKicker}</div>
+          <h3 class="hub-card__title">{copy.swissTitle}</h3>
+          <p class="hub-card__text">{copy.swissText}</p>
+          <a class="hub-card__link" href={copy.swissHref}>{copy.swissLink}</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-section">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.howTitle}</h2>
+        <p class="hub-section__lead">{copy.howLead}</p>
+      </div>
+
+      <div class="hub-steps dl-rise">
+        {copy.steps.map((step, index) => (
+          <div class="hub-step">
+            <div class="hub-step__num">{copy.step} {index + 1}</div>
+            <p class="hub-step__text">{step}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="hub-cta dl-rise">
+        <div class="hub-cta__inner">
+          <div>
+            <h2 class="hub-cta__title">{copy.ctaTitle}</h2>
+            <p class="hub-cta__text">{copy.ctaText}</p>
+          </div>
+          <div class="hub-cta__actions">
+            <a class="dl-btn dl-btn--primary" href={copy.scorecardHref}>{copy.ctaPrimary} →</a>
+            <a class="dl-btn dl-btn--line" href={copy.trustHref}>{copy.ctaSecondary}</a>
+          </div>
+        </div>
+      </div>
+
+      <p class="hub-disclaimer dl-rise">{data.disclaimer}</p>
+    </div>
+  </section>
+</div>
+<HubReveal />

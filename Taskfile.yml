@@ -1,89 +1,84 @@
 version: '3'
 
 vars:
-  ANTORA_VERSION: 3.1.0
-  JEKYLL_ENV: development
-  # Path to local framework repository
-  # Can be overridden via environment variable: export LOCAL_FRAMEWORK_PATH=/custom/path
   LOCAL_FRAMEWORK_PATH:
     sh: echo "${LOCAL_FRAMEWORK_PATH:-../framework}"
-  # Port for the combined site server and docs server
-  # Can be overridden via environment variable: export WAFPASS_SITE_PORT=8001
   WAFPASS_SITE_PORT:
     sh: echo "${WAFPASS_SITE_PORT:-8000}"
 
 tasks:
-  # Documentation tasks
-  docs:build:
-    desc: Build Antora documentation from remote repository (production-like)
+  # Dependencies
+  deps:install:
+    desc: Install root (Antora/checks) and Astro dependencies
     cmds:
-      - npx antora antora-playbook.yml
+      - npm ci
+      - npm --prefix astro ci
+
+  deps:update:
+    desc: Update dependencies (root and Astro)
+    cmds:
+      - npm update
+      - npm --prefix astro update
+
+  # Astro marketing site
+  astro:build:
+    desc: Build the Astro marketing site to astro/dist
+    cmds:
+      - npm --prefix astro run build
+
+  astro:dev:
+    desc: Run the Astro dev server
+    cmds:
+      - npm --prefix astro run dev
+
+  astro:check:
+    desc: Type-check the Astro project
+    cmds:
+      - npm --prefix astro run check
+
+  # Documentation
+  docs:build:
+    desc: Build Antora documentation from the remote framework branches
+    cmds:
+      - npx antora generate antora-playbook.yml --fetch
 
   docs:build:local:
-    desc: Build Antora documentation from local filesystem
+    desc: Build Antora documentation from the local framework checkouts
     deps:
       - validate:framework-path
     cmds:
       - npx antora antora-playbook-local.yml
 
-  docs:serve:
-    desc: Build and serve documentation locally for development
-    deps:
-      - docs:build:local
-    cmds:
-      - echo "Documentation available at http://localhost:{{.WAFPASS_SITE_PORT}}/docs/wafpp/1.1.0/"
-      - python3 -m http.server {{.WAFPASS_SITE_PORT}} -d _site
-
   docs:clean:
-    desc: Clean Antora build artifacts and cache
+    desc: Remove Antora build artifacts
     cmds:
       - rm -rf _site/docs
       - rm -rf .cache/antora
-      - rm -rf build
 
-  # Jekyll tasks
-  jekyll:build:
-    desc: Build Jekyll marketing site
-    cmds:
-      - bundle exec jekyll build
-
-  jekyll:serve:
-    desc: Serve Jekyll site with live reload
-    cmds:
-      - bundle exec jekyll serve --livereload
-
-  jekyll:clean:
-    desc: Clean Jekyll build artifacts
-    cmds:
-      - bundle exec jekyll clean
-
-  # Combined tasks
+  # Combined site
   site:build:
-    desc: Build complete site (Jekyll + Antora)
+    desc: Build Astro and Antora, then merge docs into astro/dist
     cmds:
-      - task: jekyll:build
+      - task: astro:build
       - task: docs:build:local
+      - mkdir -p astro/dist/docs
+      - cp -R _site/docs/. astro/dist/docs/
 
   site:serve:
-    desc: Build and serve complete site locally
+    desc: Build the complete site and serve it locally
+    deps:
+      - site:build
     cmds:
-      - task: site:build
-      - echo ""
-      - echo "================================================"
-      - echo "Complete site available at http://localhost:{{.WAFPASS_SITE_PORT}}/"
-      - echo "Marketing at http://localhost:{{.WAFPASS_SITE_PORT}}/"
-      - echo "Documentation at http://localhost:{{.WAFPASS_SITE_PORT}}/docs/wafpp/1.1.0/"
-      - echo "================================================"
-      - echo ""
-      - python3 -m http.server {{.WAFPASS_SITE_PORT}} -d _site
+      - echo "Marketing: http://localhost:{{.WAFPASS_SITE_PORT}}/"
+      - echo "Docs:      http://localhost:{{.WAFPASS_SITE_PORT}}/docs/"
+      - python3 -m http.server {{.WAFPASS_SITE_PORT}} -d astro/dist
 
   site:clean:
-    desc: Clean all build artifacts
+    desc: Remove all build artifacts
     cmds:
-      - task: jekyll:clean
-      - task: docs:clean
+      - rm -rf astro/dist _site .cache/antora
 
-  # Validation tasks
+  # Validation
   validate:framework-path:
     desc: Validate LOCAL_FRAMEWORK_PATH exists
     cmds:
@@ -99,24 +94,37 @@ tasks:
         echo "✓ Framework found at: {{.LOCAL_FRAMEWORK_PATH}}"
 
   validate:links:
-    desc: Validate internal links in the built site (run site:build first)
+    desc: Validate internal links in astro/dist
     cmds:
-      - node scripts/check-links.mjs
+      - node scripts/check-links.mjs --all
 
   validate:html:
-    desc: Validate rendered HTML in the built site (run site:build first)
+    desc: Validate rendered HTML in astro/dist
     cmds:
       - node scripts/check-html.mjs
 
+  validate:smoke:
+    desc: Run the Playwright smoke suite against a local server
+    cmds:
+      - |
+        python3 -m http.server {{.WAFPASS_SITE_PORT}} -d astro/dist >/tmp/waf-site.log 2>&1 &
+        server_pid=$!
+        trap 'kill "$server_pid" 2>/dev/null || true' EXIT
+        for _ in $(seq 1 30); do
+          if curl -fsS "http://127.0.0.1:{{.WAFPASS_SITE_PORT}}/" >/dev/null 2>&1; then break; fi
+          sleep 1
+        done
+        BASE_URL="http://127.0.0.1:{{.WAFPASS_SITE_PORT}}" npm --prefix astro run smoke
+
   validate:adoc:
-    desc: Validate AsciiDoc syntax in framework repository
+    desc: List AsciiDoc files in the framework repository
     deps:
       - validate:framework-path
     dir: "{{.LOCAL_FRAMEWORK_PATH}}"
     cmds:
       - find modules -name "*.adoc" -type f -print
-      - echo "AsciiDoc validation - Found files listed above"
 
+  # Brand assets
   brand:build:
     desc: Regenerate mascot SVGs, pillar icons, OG cards and the brand kit ZIP
     cmds:
@@ -125,21 +133,6 @@ tasks:
       - node scripts/generate-og.mjs
       - sh scripts/build-brand-kit.sh
 
-  # Dependency management
-  deps:install:
-    desc: Install all dependencies (Ruby + Node.js) and copy local fonts/icons
-    cmds:
-      - bundle install
-      - npm install
-      - npm run copy-assets
-
-  deps:update:
-    desc: Update all dependencies
-    cmds:
-      - bundle update
-      - npm update
-
-  # Default task
   default:
     desc: Show available tasks
     cmds:

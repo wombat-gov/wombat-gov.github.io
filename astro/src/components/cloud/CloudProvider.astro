@@ -1,0 +1,556 @@
+---
+import type { Locale } from '../../i18n/routes';
+import {
+  cloudData,
+  cloudRegions,
+  providerQuickstarts,
+  providerBreakdowns,
+  pillarList,
+  type Cloud,
+  type CloudRegion,
+  type Quickstart,
+} from '../../data/clouds';
+import HubBreadcrumb from '../hub/HubBreadcrumb.astro';
+import ProviderDataDisclaimer from '../hub/ProviderDataDisclaimer.astro';
+import HubReveal from '../hub/HubReveal.astro';
+
+interface Props {
+  lang: Locale;
+  slug: string;
+}
+
+const { lang, slug } = Astro.props;
+const cloud = cloudData.clouds[slug];
+if (!cloud) throw new Error(`Unknown cloud provider: ${slug}`);
+
+const quickstart = providerQuickstarts[slug];
+const regions = cloudRegions[slug];
+const breakdown = providerBreakdowns[slug];
+const de = lang === 'de';
+
+interface Card {
+  kicker: string;
+  text: string;
+}
+
+interface Copy {
+  allProviders: string;
+  coverage: Record<Cloud['coverage'], string>;
+  controlsWithChecks: (count: number) => string;
+  relevantPillars: (count: number) => string;
+  startingPoints: (count: number) => string;
+  heroLead: (cloud: Cloud) => string;
+  introTitle: string;
+  introLead: (cloud: Cloud) => string;
+  controlsNote: (cloud: Cloud) => string;
+  coverageNote?: (cloud: Cloud) => string;
+  cards: (cloud: Cloud) => Card[];
+  quickstartTitle: (cloud: Cloud, quickstart: Quickstart) => string;
+  quickstartLead: (cloud: Cloud, quickstart: Quickstart) => string;
+  quickstartNote: string;
+  quickstartFull: string;
+  mainTf: string;
+  terminal: string;
+  copy: string;
+  regionsTitle: string;
+  regionsLead: (regions: CloudRegion) => string;
+  regionsAlt: (name: string) => string;
+  regionsCaption: string;
+  pillarsTitle: (name: string) => string;
+  pillarsLead: string;
+  readPillar: (label: string) => string;
+  breakdownTitle: string;
+  breakdownLead: string;
+  breakdownNote: string;
+  coverageTable: string;
+  startTitle: string;
+  startLead: string;
+  open: string;
+  ctaTitle: (cloud: Cloud) => string;
+  ctaText: (cloud: Cloud) => string;
+  ctaPrimary: string;
+  heroSecondaryLabel: (cloud: Cloud) => string;
+  ctaSecondary: (cloud: Cloud) => string;
+  relatedTitle: string;
+  relatedLead: string;
+  relatedText: (related: Cloud) => string;
+  openRelated: (name: string) => string;
+  allProvidersLink: string;
+}
+
+const en: Copy = {
+  allProviders: 'All providers',
+  coverage: {
+    framework: 'Framework control coverage',
+    dashboard: 'Dashboard-tracked · control coverage expanding',
+    region: 'Region-map tracked · no dedicated control pack yet',
+  },
+  controlsWithChecks: (count) => `${count} controls with provider-specific checks`,
+  relevantPillars: (count) => `${count} relevant pillars`,
+  startingPoints: (count) => `${count} starting points`,
+  heroLead: (c) => c.summary,
+  introTitle: 'What Wombat adds to the provider view.',
+  introLead: (c) => c.intro,
+  controlsNote: (c) =>
+    `The current framework control pack includes ${c.control_count} controls with ${c.name}-specific checks.`,
+  coverageNote: (c) => c.coverage_note ?? '',
+  cards: (c) => c.notes.map((text) => ({ kicker: 'Context', text })),
+  quickstartTitle: (_c, q) => q.title,
+  quickstartLead: (_c, q) => q.intro,
+  quickstartNote: '',
+  quickstartFull: 'Full WOMBATpass quickstart →',
+  mainTf: 'main.tf',
+  terminal: 'terminal',
+  copy: 'Copy',
+  regionsTitle: 'Known regions in the dashboard map.',
+  regionsLead: (r) =>
+    `Approximate locations only. The dashboard maps ${r.region_count} region codes for this provider; below are the distinct locations in that map.`,
+  regionsAlt: (name) =>
+    `Approximate region map for ${name}. Dots mark approximate locations, not datacenter addresses.`,
+  regionsCaption: 'Approximate region locations from the dashboard map. Not a datacenter map.',
+  pillarsTitle: (name) => `Pillars that matter on ${name}.`,
+  pillarsLead:
+    'The same control model applies across providers, so the comparison stays consistent when the estate does not.',
+  readPillar: (label) => `Read the ${label} pillar →`,
+  breakdownTitle: 'Control coverage by pillar.',
+  breakdownLead:
+    'Unique controls with provider-specific checks in the current framework control pack. A control may have multiple checks.',
+  breakdownNote:
+    'Snapshot of the current framework control pack; counts are not a certification.',
+  coverageTable: 'See the full coverage table →',
+  startTitle: 'Start here.',
+  startLead:
+    'Use the provider-native guidance for depth, and the Wombat baseline for the cross-provider score, comparison and evidence.',
+  open: 'Open →',
+  ctaTitle: (c) => c.cta.title,
+  ctaText: (c) => c.cta.text,
+  ctaPrimary: 'Run the scorecard',
+  heroSecondaryLabel: (c) => c.cta.secondary_label,
+  ctaSecondary: (c) => c.cta.secondary_label,
+  relatedTitle: 'Other providers.',
+  relatedLead:
+    'The same neutral baseline can be applied across the estate. Open another provider page to compare the coverage note and the relevant pillars.',
+  relatedText: (r) => r.summary,
+  openRelated: (name: string) => `Open the ${name} page →`,
+  allProvidersLink: 'See all providers →',
+};
+
+const deCopy: Copy = {
+  allProviders: 'Alle Provider',
+  coverage: {
+    framework: 'Framework-Control-Abdeckung',
+    dashboard: 'Dashboard-getrackt · Control-Abdeckung wird ausgebaut',
+    region: 'Region-Map erkannt · noch kein dedizierter Control-Pack',
+  },
+  controlsWithChecks: (count) => `${count} Controls mit providerspezifischen Checks`,
+  relevantPillars: (count) => `${count} relevante Säulen`,
+  startingPoints: (count) => `${count} Einstiegspunkte`,
+  heroLead: (c) =>
+    c.coverage === 'framework'
+      ? `Nutze ${c.name} mit dem providernativen Blick und ergänze Wombat als providerneutrale Baseline für Vergleich, Evidenz und Multi-Cloud-Bewertung.`
+      : c.coverage === 'dashboard'
+        ? `${c.name} ist im Provider-Selector des WOMBATpass-Dashboards verfügbar. Nutze das neutrale Control-Modell, soweit der aktuelle Control-Pack die Ressourcentypen abdeckt.`
+        : `${c.name} ist in der Region-Map des WOMBATpass-Dashboards erkannt. Nutze die Souveränitäts- und Residenz-Perspektive für die Bewertung.`,
+  introTitle: 'Was Wombat zum Provider-Bild hinzufügt.',
+  introLead: (c) =>
+    c.coverage === 'framework'
+      ? `${c.name} bietet einen starken providernativen Rahmen. Wombat ersetzt ihn nicht, sondern ergänzt eine providerneutrale Baseline für konsistente Bewertung, Vergleich und Evidenz über Provider hinweg.`
+      : c.coverage === 'dashboard'
+        ? `Das Dashboard kann Projekte auf ${c.name} tracken. Die Framework-Control-Abdeckung wird ausgebaut; prüfe im Control-Katalog, welche Ressourcentypen aktuell abgedeckt sind.`
+        : `${c.name} ist in der Region-Map des Dashboards für die Regionserkennung enthalten. Ein dedizierter Framework-Control-Pack fehlt derzeit; nutze das Dashboard für Sichtbarkeit und prüfe die Ressourcenabdeckung im Control-Katalog.`,
+  controlsNote: (c) =>
+    `Der aktuelle Framework-Control-Pack enthält ${c.control_count} Controls mit ${c.name}-spezifischen Checks.`,
+  coverageNote: (c) =>
+    c.coverage === 'dashboard'
+      ? `${c.name} ist als Provider im Dashboard verfügbar. Behandle den Wombat-Score als teilweise, bis der relevante Control-Pack die von dir genutzten Ressourcentypen abdeckt.`
+      : c.coverage === 'region'
+        ? `${c.name} ist in der Region-Map des Dashboards erkannt. Der Provider ist nicht Teil des aktuellen Framework-Control-Packs; behandle den Score als Discovery-Baseline und prüfe die Ressourcenabdeckung im Control-Katalog.`
+        : '',
+  cards: (c) => {
+    if (c.coverage === 'framework') {
+      return [
+        { kicker: 'Provider-Liste', text: `${c.name} ist im Provider-Selector des WOMBATpass-Dashboards vertreten.` },
+        { kicker: 'Control-Abdeckung', text: `${c.control_count} Controls mit providerspezifischen Checks im aktuellen Framework-Control-Pack.` },
+        { kicker: 'Multi-Provider', text: 'Dasselbe Control-Modell gilt auch für die anderen Provider im Bestand.' },
+      ];
+    }
+    if (c.coverage === 'dashboard') {
+      return [
+        { kicker: 'Provider-Liste', text: `${c.name} ist im Provider-Selector des WOMBATpass-Dashboards vertreten.` },
+        { kicker: 'Control-Abdeckung', text: 'Noch kein dedizierter Provider-Pack; prüfe den Control-Katalog für die aktuellen Ressourcentypen.' },
+        { kicker: 'Tracking', text: 'Das Dashboard hält das Projekt sichtbar, während die Abdeckung ausgebaut wird.' },
+      ];
+    }
+    return [
+      { kicker: 'Region-Map', text: `${c.name} ist in der Region-Map des WOMBATpass-Dashboards erkannt.` },
+      { kicker: 'Control-Abdeckung', text: 'Noch kein dedizierter Provider-Pack; prüfe den Control-Katalog für die aktuellen Ressourcentypen.' },
+      { kicker: 'Souveränität', text: 'Prüfe Jurisdiktion, Residenz und Exit mit dem Souveränitäts-Hub.' },
+    ];
+  },
+  quickstartTitle: (c) => `Provider-Quickstart für ${c.name}`,
+  quickstartLead: () =>
+    'Minimaler Provider-Block und WOMBATpass-Aufruf. Zugangsdaten kommen aus den Standard-Umgebungsvariablen; keine Secrets committen.',
+  quickstartNote:
+    'Passe die Provider-Version an deine freigegebene Version an und halte Zugangsdaten aus dem Repository.',
+  quickstartFull: 'Vollständiger WOMBATpass-Schnellstart →',
+  mainTf: 'main.tf',
+  terminal: 'Terminal',
+  copy: 'Kopieren',
+  regionsTitle: 'Bekannte Regionen in der Dashboard-Map.',
+  regionsLead: (r) =>
+    `Nur Näherungswerte. Das Dashboard führt ${r.region_count} Regionscodes für diesen Provider; unten stehen die unterschiedlichen Orte.`,
+  regionsAlt: (name) =>
+    `Ungefähre Regionskarte für ${name}. Punkte markieren Näherungen, keine Datacenter-Adressen.`,
+  regionsCaption: 'Ungefähre Regionsangaben aus der Dashboard-Map. Keine Datacenter-Karte.',
+  pillarsTitle: (name) => `Säulen, die für ${name} zählen.`,
+  pillarsLead:
+    'Dasselbe Control-Modell gilt über Provider hinweg, damit der Vergleich konsistent bleibt, auch wenn der Bestand es nicht ist.',
+  readPillar: (label) => `Mehr zur Säule ${label} →`,
+  breakdownTitle: 'Control-Abdeckung nach Säule.',
+  breakdownLead:
+    'Eindeutige Controls mit providerspezifischen Checks im aktuellen Framework-Control-Pack. Ein Control kann mehrere Checks haben.',
+  breakdownNote:
+    'Momentaufnahme des aktuellen Framework-Control-Packs; keine Zertifizierung.',
+  coverageTable: 'Zur Abdeckungstabelle (EN) →',
+  startTitle: 'Hier starten.',
+  startLead:
+    'Wähle das Artefakt, das deiner nächsten Entscheidung am nächsten liegt. Jeder Link führt zurück auf dasselbe Control-Modell.',
+  open: 'Öffnen →',
+  ctaTitle: (c) =>
+    c.coverage === 'framework'
+      ? `Den ${c.name}-Bestand gegen eine neutrale Baseline bewerten`
+      : c.coverage === 'dashboard'
+        ? 'Den Provider tracken, ohne Abdeckung zu überzeichnen'
+        : `${c.name} tracken, ohne Abdeckung zu überzeichnen`,
+  ctaText: (c) =>
+    c.coverage === 'framework'
+      ? 'Behalte den providernativen Review und nutze den Wombat-Score für Vergleich und Evidenz über Provider hinweg.'
+      : 'Nutze das Dashboard für Sichtbarkeit und prüfe die aktuelle Control-Pack-Abdeckung, bevor du den Score als vollständig behandelst.',
+  ctaPrimary: 'Scorecard starten',
+  heroSecondaryLabel: (c) =>
+    c.coverage === 'framework'
+      ? 'Vergleich ansehen'
+      : c.coverage === 'dashboard'
+        ? 'Controls durchsuchen'
+        : 'Souveränitäts-Hub (EN)',
+  ctaSecondary: (c) =>
+    c.coverage === 'framework'
+      ? 'Vergleich ansehen'
+      : c.coverage === 'dashboard'
+        ? 'Controls durchsuchen'
+        : 'Souveränitäts-Hub',
+  relatedTitle: 'Weitere Provider.',
+  relatedLead:
+    'Dieselbe neutrale Baseline lässt sich auf den gesamten Bestand anwenden. Öffne eine andere Provider-Seite, um Abdeckung und Säulen zu vergleichen.',
+  relatedText: (r) =>
+    r.coverage === 'framework'
+      ? 'Providerneutrale Baseline mit Framework-Control-Abdeckung.'
+      : r.coverage === 'dashboard'
+        ? 'Im Dashboard getrackt; Control-Abdeckung wird ausgebaut.'
+        : 'In der Region-Map erkannt; Discovery-Baseline ohne dedizierten Control-Pack.',
+  openRelated: () => 'Provider-Seite öffnen →',
+  allProvidersLink: 'Alle Provider →',
+};
+
+const copy = de ? deCopy : en;
+
+function cloudHref(target: string): string {
+  return de ? `/de/cloud/${target}/` : `/cloud/${target}/`;
+}
+
+function pillarHref(url: string): string {
+  return de ? `/de${url}` : url;
+}
+
+const DE_LINK: Record<string, string> = {
+  '/sovereignty/': '/de/sovereignty/',
+  '/trust/': '/de/trust/',
+  '/compliance/': '/de/compliance/',
+  '/controls/': '/de/controls/',
+  '/comparison/': '/de/comparison/',
+  '/wombatpass-install/': '/de/wombatpass-install/',
+  '/wombatpass/scorecard/': '/de/wombatpass/scorecard/',
+  '/wombatpass-action/': '/de/wombatpass-action/',
+  '/use-cases/platform-golden-paths/': '/de/use-cases/platform-golden-paths/',
+  '/use-cases/sustainability-rightsizing/': '/de/use-cases/sustainability-rightsizing/',
+};
+
+const DE_LABEL: Record<string, string> = {
+  'Sovereignty hub': 'Souveränitäts-Hub',
+  'Controls catalogue': 'Control-Katalog',
+  'WOMBATpass quickstart': 'WOMBATpass Schnellstart',
+  'Trust center': 'Trust Center',
+  'Comparison with provider frameworks': 'Vergleich mit Provider-Frameworks',
+  'Cost Optimization pillar': 'Säule Kostenoptimierung',
+  'Wombat vs. AWS Well-Architected': 'Wombat vs. AWS Well-Architected',
+  'Wombat vs. Azure CAF': 'Wombat vs. Azure CAF',
+  'Wombat vs. Google Cloud Framework': 'Wombat vs. Google Cloud Framework',
+  'WOMBATpass Action': 'WOMBATpass Action',
+  'Platform golden paths use case': 'Use Case: Platform Golden Paths',
+  'Run the scorecard': 'Scorecard starten',
+  'See the cost pillar': 'Kosten-Säule ansehen',
+  'Read the sustainability pillar': 'Nachhaltigkeits-Säule lesen',
+  'Open the compliance hubs': 'Compliance-Hubs',
+  'Open the trust center': 'Trust Center',
+};
+
+function linkHref(url: string): string {
+  if (!de) return url;
+  if (DE_LINK[url]) return DE_LINK[url];
+  if (url.startsWith('/pillars/')) return `/de${url}`;
+  return url;
+}
+
+function linkLabel(label: string): string {
+  return de ? DE_LABEL[label] ?? label : label;
+}
+
+const related = Object.entries(cloudData.clouds)
+  .filter(([relatedSlug, relatedCloud]) => relatedSlug !== slug && relatedCloud.coverage === cloud.coverage)
+  .slice(0, 6);
+const secondaryHref = de
+  ? cloud.coverage === 'framework'
+    ? '/de/comparison/'
+    : cloud.coverage === 'dashboard'
+      ? '/de/controls/'
+      : '/de/sovereignty/'
+  : cloud.cta.secondary_url;
+const heroSecondaryLabel = de ? copy.heroSecondaryLabel(cloud) : cloud.cta.secondary_label;
+const ctaSecondaryLabel = de ? copy.ctaSecondary(cloud) : cloud.cta.secondary_label;
+---
+
+<div class="hub-page">
+  <section class="hub-hero">
+    <div class="dl-wrap">
+      <HubBreadcrumb
+        lang={lang}
+        crumbs={[{ name: de ? 'Cloud-Provider' : 'Cloud providers', url: de ? '/de/cloud/' : '/cloud/' }]}
+        current={cloud.name}
+      />
+      <h1 class="hub-hero__title dl-rise">{cloud.name}</h1>
+      <p class="hub-hero__lead dl-rise dl-d1">{copy.heroLead(cloud)}</p>
+      <div class="hub-hero__actions dl-rise dl-d2">
+        {de ? (
+          <>
+            <a class="dl-btn dl-btn--primary" href="/de/wombatpass/scorecard/">Scorecard starten →</a>
+            <a class="dl-btn dl-btn--line" href={secondaryHref}>{heroSecondaryLabel}</a>
+            <a class="dl-btn dl-btn--line" href="/de/cloud/">{copy.allProviders}</a>
+          </>
+        ) : (
+          <>
+            {cloud.cta.primary_url && (
+              <a class="dl-btn dl-btn--primary" href={cloud.cta.primary_url}>{cloud.cta.primary_label} →</a>
+            )}
+            {cloud.cta.secondary_url && (
+              <a class="dl-btn dl-btn--line" href={cloud.cta.secondary_url}>{cloud.cta.secondary_label}</a>
+            )}
+            <a class="dl-btn dl-btn--line" href="/cloud/">{copy.allProviders}</a>
+          </>
+        )}
+      </div>
+      <ul class="hub-hero__facts dl-rise dl-d3">
+        {!de && <li class="hub-hero__fact">{cloud.kicker}</li>}
+        <li class="hub-hero__fact">{copy.coverage[cloud.coverage]}</li>
+        {cloud.control_count > 0 && <li class="hub-hero__fact">{copy.controlsWithChecks(cloud.control_count)}</li>}
+        <li class="hub-hero__fact">{copy.relevantPillars(cloud.pillars.length)}</li>
+        <li class="hub-hero__fact">{copy.startingPoints(cloud.links.length)}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="hub-section">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.introTitle}</h2>
+        <p class="hub-section__lead">{copy.introLead(cloud)}</p>
+      </div>
+
+      {cloud.control_count > 0 && (
+        <p class="hub-note dl-rise" set:html={copy.controlsNote(cloud).replace(String(cloud.control_count), `<strong>${cloud.control_count}</strong>`)} />
+      )}
+
+      {(() => {
+        const note = copy.coverageNote?.(cloud) ?? '';
+        return note ? <p class="hub-note dl-rise">{note}</p> : null;
+      })()}
+
+      <div class="hub-grid hub-grid--2 dl-rise">
+        {copy.cards(cloud).map((card) => (
+          <article class="hub-card">
+            <div class="hub-card__kicker">{card.kicker}</div>
+            <p class="hub-card__text">{card.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {quickstart && (
+    <section class="hub-section hub-section--alt">
+      <div class="dl-wrap">
+        <div class="hub-section__head dl-rise">
+          <h2 class="hub-section__title">{copy.quickstartTitle(cloud, quickstart)}</h2>
+          <p class="hub-section__lead">{copy.quickstartLead(cloud, quickstart)}</p>
+        </div>
+
+        <div class="hub-code dl-rise">
+          <div class="hub-code__head"><span>{copy.mainTf}</span><button class="hub-code__copy" type="button" data-copy-code>{copy.copy}</button></div>
+          <pre><code>{quickstart.provider_block}</code></pre>
+        </div>
+
+        <div class="hub-code dl-rise">
+          <div class="hub-code__head"><span>{copy.terminal}</span><button class="hub-code__copy" type="button" data-copy-code>{copy.copy}</button></div>
+          <pre><code>{quickstart.check_command}</code></pre>
+        </div>
+
+        <p class="hub-note dl-rise">{de ? copy.quickstartNote : quickstart.note}</p>
+        <p class="hub-note dl-rise">
+          <a class="dl-link" href={de ? '/de/wombatpass-install/' : '/wombatpass-install/'}>{copy.quickstartFull}</a>
+        </p>
+      </div>
+    </section>
+  )}
+
+  {regions && (
+    <section class="hub-section">
+      <div class="dl-wrap">
+        <div class="hub-section__head dl-rise">
+          <h2 class="hub-section__title">{copy.regionsTitle}</h2>
+          <p class="hub-section__lead">{copy.regionsLead(regions)}</p>
+        </div>
+
+        <div class="hub-map dl-rise">
+          <img
+            src={`/images/cloud-regions/${slug}.svg`}
+            alt={copy.regionsAlt(cloud.name)}
+            width="800"
+            height="400"
+            loading="lazy"
+          />
+        </div>
+        <p class="hub-map__caption dl-rise">{copy.regionsCaption}</p>
+
+        <div class="hub-pill-row dl-rise">
+          {regions.locations.map((location) => <span class="hub-pill">{location}</span>)}
+        </div>
+
+        <div class="dl-rise">
+          <ProviderDataDisclaimer lang={lang} provider={cloud.name} regionCount={regions.region_count} />
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="hub-section hub-section--alt">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.pillarsTitle(cloud.name)}</h2>
+        <p class="hub-section__lead">{copy.pillarsLead}</p>
+      </div>
+
+      <div class="hub-grid hub-grid--2 dl-rise">
+        {cloud.pillars.map((entry) => {
+          const pillar = pillarList.find((candidate) => candidate.slug === entry.slug);
+          const label = pillar ? (de ? pillar.label_de ?? pillar.label : pillar.label) : entry.slug;
+          return (
+            <article class="hub-card">
+              <div class="hub-card__kicker">{pillar ? pillar.code : entry.slug}</div>
+              <h3 class="hub-card__title">{label}</h3>
+              <p class="hub-card__text">{de ? entry.why_de ?? entry.why : entry.why}</p>
+              {pillar && (
+                <a class="hub-card__link" href={pillarHref(pillar.url)}>{copy.readPillar(label)}</a>
+              )}
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  {breakdown && (
+    <section class="hub-section">
+      <div class="dl-wrap">
+        <div class="hub-section__head dl-rise">
+          <h2 class="hub-section__title">{copy.breakdownTitle}</h2>
+          <p class="hub-section__lead">{copy.breakdownLead}</p>
+        </div>
+
+        <div class="hub-bars dl-rise">
+          {pillarList.map((pillar) => {
+            const count = breakdown.pillars[pillar.slug] ?? 0;
+            if (count <= 0) return null;
+            const width = Math.round((count * 100 / breakdown.max) * 10) / 10;
+            return (
+              <div class="hub-bar">
+                <div class="hub-bar__label">{de ? pillar.label_de ?? pillar.label : pillar.label}</div>
+                <div class="hub-bar__track"><span class="hub-bar__fill" style={`--bar-width: ${width}%;`}></span></div>
+                <div class="hub-bar__value">{count}</div>
+              </div>
+            );
+          })}
+        </div>
+
+        <p class="hub-note dl-rise">
+          {copy.breakdownNote}{' '}
+          <a class="dl-link" href={de ? '/de/cloud/coverage/' : '/cloud/coverage/'}>{copy.coverageTable}</a>
+        </p>
+      </div>
+    </section>
+  )}
+
+  <section class="hub-section">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.startTitle}</h2>
+        <p class="hub-section__lead">{copy.startLead}</p>
+      </div>
+
+      <div class="hub-grid hub-grid--2 dl-rise">
+        {cloud.links.map((link) => (
+          <article class="hub-card">
+            <h3 class="hub-card__title">{linkLabel(link.label)}</h3>
+            <a class="hub-card__link" href={linkHref(link.url)}>{copy.open}</a>
+          </article>
+        ))}
+      </div>
+
+      <div class="hub-cta dl-rise">
+        <div class="hub-cta__inner">
+          <div>
+            <h2 class="hub-cta__title">{copy.ctaTitle(cloud)}</h2>
+            <p class="hub-cta__text">{copy.ctaText(cloud)}</p>
+          </div>
+          <div class="hub-cta__actions">
+            <a class="dl-btn dl-btn--primary" href={de ? '/de/wombatpass/scorecard/' : cloud.cta.primary_url}>{copy.ctaPrimary} →</a>
+            <a class="dl-btn dl-btn--line" href={secondaryHref}>{ctaSecondaryLabel}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-section hub-section--alt cloud-related">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.relatedTitle}</h2>
+        <p class="hub-section__lead">{copy.relatedLead}</p>
+      </div>
+
+      <div class="hub-grid hub-grid--3 dl-rise">
+        {related.map(([relatedSlug, relatedCloud]) => (
+          <article class="hub-card">
+            <div class="hub-card__kicker">{relatedCloud.kicker}</div>
+            <h3 class="hub-card__title">{relatedCloud.name}</h3>
+            <p class="hub-card__text">{copy.relatedText(relatedCloud)}</p>
+            <a class="hub-card__link" href={cloudHref(relatedSlug)}>{copy.openRelated(relatedCloud.name)}</a>
+          </article>
+        ))}
+      </div>
+
+      <p class="hub-note dl-rise">
+        <a class="dl-link" href={de ? '/de/cloud/' : '/cloud/'}>{copy.allProvidersLink}</a>
+      </p>
+    </div>
+  </section>
+</div>
+<HubReveal />

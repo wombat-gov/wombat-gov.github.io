@@ -1,0 +1,251 @@
+---
+import type { Locale } from '../../i18n/routes';
+import { complianceData } from '../../data/compliance';
+import { pillarList } from '../../data/clouds';
+import HubBreadcrumb from '../hub/HubBreadcrumb.astro';
+import HubReveal from '../hub/HubReveal.astro';
+
+interface Props {
+  lang: Locale;
+  slug: string;
+}
+
+const { lang, slug } = Astro.props;
+const de = lang === 'de';
+const data = complianceData[de ? 'de' : 'en'];
+const reg = data.regulations[slug];
+if (!reg) throw new Error(`Unknown regulation: ${slug}`);
+
+function formatDate(value?: string): string {
+  if (!value) return '';
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  if (de) {
+    return `${String(date.getUTCDate()).padStart(2, '0')}.${String(date.getUTCMonth() + 1).padStart(2, '0')}.${date.getUTCFullYear()}`;
+  }
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return `${String(date.getUTCDate()).padStart(2, '0')} ${months[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+}
+
+const copy = de
+  ? {
+      allHubs: 'Alle Compliance-Hubs',
+      relatedFrameworks: (count: number) => `${count} verwandte Frameworks`,
+      pillars: (count: number) => `${count} Wombat-Säulen`,
+      lastReviewed: (date: string) => `Zuletzt geprüft ${date}`,
+      whyTitle: 'Warum das jetzt zählt.',
+      obligationsTitle: 'Was die Regulierung verlangt.',
+      obligationsLead: 'Eine praktische Lesart der Pflichten, die typischerweise in Architektur-, Betriebs- und Evidenzprüfungen landen.',
+      obligation: 'Pflicht',
+      helpsTitle: 'Wo Wombat hilft.',
+      helpsLead: 'Jede Pflicht ist einer oder mehreren Säulen zugeordnet. Die Säulen-Seiten zeigen die Controls, Prinzipien und Evidenzerwartungen hinter dem Score.',
+      readPillar: (label: string) => `Mehr zur Säule ${label} →`,
+      themesTitle: 'Zu prüfende Control-Themen.',
+      themesLead: 'Das sind die Control-Themen, für die Teams üblicherweise Evidenz benötigen. Der Control-Katalog ist die maßgebliche Quelle für die exakte Zuordnung.',
+      step: 'SCHRITT',
+      frameworksTitle: 'Verwandte Frameworks und Evidenz.',
+      frameworksLead: 'Wombat-Controls tragen Tags für die untenstehenden Frameworks. So lässt sich die technische Baseline mit der Evidenz verbinden, die Auditor oder Beschaffung bereits erwarten.',
+      relatedTitle: 'Verwandte Compliance-Hubs.',
+      relatedLead: 'Dieselbe Control-Baseline muss meist mehr als eine Pflicht erfüllen. Wechsle zum angrenzenden Hub und nutze die Evidenz weiter.',
+      openHub: (title: string) => `Zum ${title}-Hub →`,
+      sovereigntyKicker: 'Kontrolle, nicht nur Standort',
+      sovereigntyTitle: 'Souveränität',
+      sovereigntyText: 'Residenz, Jurisdiktion, Schlüsselverwahrung, Lieferantenkonzentration und Exit-Pfade — als bewertbare Controls.',
+      sovereigntyLink: 'Zum Souveränitäts-Hub →',
+      crumb: 'Compliance',
+      base: '/de/compliance/',
+      sovereigntyHref: '/de/sovereignty/',
+    }
+  : {
+      allHubs: 'All compliance hubs',
+      relatedFrameworks: (count: number) => `${count} related frameworks`,
+      pillars: (count: number) => `${count} Wombat pillars`,
+      lastReviewed: (date: string) => `Last reviewed ${date}`,
+      whyTitle: 'Why this matters now.',
+      obligationsTitle: 'What the regulation asks for.',
+      obligationsLead: 'A practical reading of the obligations that usually end up in architecture, operations and evidence reviews.',
+      obligation: 'Obligation',
+      helpsTitle: 'Where Wombat helps.',
+      helpsLead: 'Each obligation maps to one or more pillars. The pillar pages show the controls, principles and evidence expectations behind the score.',
+      readPillar: (label: string) => `Read the ${label} pillar →`,
+      themesTitle: 'Control themes to review.',
+      themesLead: 'These are the control themes teams usually need to evidence. The controls catalogue is the authoritative source for the exact control-level mapping.',
+      step: 'STEP',
+      frameworksTitle: 'Related frameworks and evidence.',
+      frameworksLead: 'Wombat controls carry tags for the frameworks below. Use them to connect the technical baseline to the evidence your auditor or procurement team already expects.',
+      relatedTitle: 'Related compliance hubs.',
+      relatedLead: 'The same control baseline usually has to satisfy more than one obligation. Jump to the adjacent hub and reuse the evidence.',
+      openHub: (title: string) => `Open the ${title} hub →`,
+      sovereigntyKicker: 'Control, not just location',
+      sovereigntyTitle: 'Sovereignty',
+      sovereigntyText: 'Residency, jurisdiction, key ownership, supplier concentration and exit paths — turned into controls a team can assess.',
+      sovereigntyLink: 'Open the sovereignty hub →',
+      crumb: 'Compliance',
+      base: '/compliance/',
+      sovereigntyHref: '/sovereignty/',
+    };
+
+const related = Object.entries(data.regulations).filter(([relatedSlug]) => relatedSlug !== slug);
+---
+
+<div class="hub-page">
+  <section class="hub-hero">
+    <div class="dl-wrap">
+      <HubBreadcrumb
+        lang={lang}
+        crumbs={[{ name: copy.crumb, url: copy.base }]}
+        current={reg.title}
+      />
+      <h1 class="hub-hero__title dl-rise">{reg.title}</h1>
+      <p class="hub-hero__lead dl-rise dl-d1">{reg.summary}</p>
+      <div class="hub-hero__actions dl-rise dl-d2">
+        {reg.cta.primary_url && (
+          <a class="dl-btn dl-btn--primary" href={reg.cta.primary_url}>{reg.cta.primary_label} →</a>
+        )}
+        {reg.cta.secondary_url && (
+          <a class="dl-btn dl-btn--line" href={reg.cta.secondary_url}>{reg.cta.secondary_label}</a>
+        )}
+        {reg.official_url && (
+          <a class="dl-btn dl-btn--line" href={reg.official_url} target="_blank" rel="noopener">{reg.official_label} ↗</a>
+        )}
+        <a class="dl-btn dl-btn--line" href={copy.base}>{copy.allHubs}</a>
+      </div>
+      <ul class="hub-hero__facts dl-rise dl-d3">
+        <li class="hub-hero__fact">{reg.status}</li>
+        <li class="hub-hero__fact">{copy.relatedFrameworks(reg.frameworks.length)}</li>
+        <li class="hub-hero__fact">{copy.pillars(reg.pillars.length)}</li>
+        {reg.last_reviewed && <li class="hub-hero__fact">{copy.lastReviewed(formatDate(reg.last_reviewed))}</li>}
+      </ul>
+    </div>
+  </section>
+
+  <section class="hub-section">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.whyTitle}</h2>
+        <p class="hub-section__lead">{reg.intro}</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-section hub-section--alt">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.obligationsTitle}</h2>
+        <p class="hub-section__lead">{copy.obligationsLead}</p>
+      </div>
+      <div class="hub-grid hub-grid--2 dl-rise">
+        {reg.obligations.map((obligation) => (
+          <article class="hub-card">
+            <div class="hub-card__kicker">{copy.obligation}</div>
+            <h3 class="hub-card__title">{obligation.title}</h3>
+            <p class="hub-card__text">{obligation.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-section">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.helpsTitle}</h2>
+        <p class="hub-section__lead">{copy.helpsLead}</p>
+      </div>
+      <div class="hub-grid hub-grid--2 dl-rise">
+        {reg.pillars.map((entry) => {
+          const pillar = pillarList.find((candidate) => candidate.slug === entry.slug);
+          const label = pillar ? (de ? pillar.label_de ?? pillar.label : pillar.label) : entry.slug;
+          return (
+            <article class="hub-card">
+              <div class="hub-card__kicker">{pillar ? pillar.code : entry.slug}</div>
+              <h3 class="hub-card__title">{label}</h3>
+              <p class="hub-card__text">{entry.why}</p>
+              {pillar && (
+                <a class="hub-card__link" href={de ? `/de${pillar.url}` : pillar.url}>{copy.readPillar(label)}</a>
+              )}
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-section hub-section--alt">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.themesTitle}</h2>
+        <p class="hub-section__lead">{copy.themesLead}</p>
+      </div>
+
+      <div class="hub-pill-row dl-rise">
+        {reg.control_themes.map((theme) => <span class="hub-pill">{theme}</span>)}
+      </div>
+
+      <div class="hub-steps dl-rise">
+        {reg.steps.map((step, index) => (
+          <div class="hub-step">
+            <div class="hub-step__num">{copy.step} {index + 1}</div>
+            <p class="hub-step__text">{step}</p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-section">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.frameworksTitle}</h2>
+        <p class="hub-section__lead">{copy.frameworksLead}</p>
+      </div>
+
+      <div class="hub-pill-row dl-rise">
+        {reg.frameworks.map((framework) => <span class="hub-pill">{framework}</span>)}
+      </div>
+
+      <div class="hub-cta dl-rise">
+        <div class="hub-cta__inner">
+          <div>
+            <h2 class="hub-cta__title">{reg.cta.title}</h2>
+            <p class="hub-cta__text">{reg.cta.text}</p>
+          </div>
+          <div class="hub-cta__actions">
+            <a class="dl-btn dl-btn--primary" href={reg.cta.primary_url}>{reg.cta.primary_label} →</a>
+            <a class="dl-btn dl-btn--line" href={reg.cta.secondary_url}>{reg.cta.secondary_label}</a>
+          </div>
+        </div>
+      </div>
+
+      <p class="hub-disclaimer dl-rise">{data.disclaimer}</p>
+    </div>
+  </section>
+
+  <section class="hub-section hub-section--alt">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.relatedTitle}</h2>
+        <p class="hub-section__lead">{copy.relatedLead}</p>
+      </div>
+
+      <div class="hub-grid hub-grid--2 dl-rise">
+        {related.map(([relatedSlug, relatedReg]) => (
+          <article class="hub-card">
+            <div class="hub-card__kicker">{relatedReg.kicker}</div>
+            <h3 class="hub-card__title">{relatedReg.title}</h3>
+            <p class="hub-card__text">{relatedReg.summary}</p>
+            <a class="hub-card__link" href={`${copy.base}${relatedSlug}/`}>{copy.openHub(relatedReg.title)}</a>
+          </article>
+        ))}
+
+        <article class="hub-card">
+          <div class="hub-card__kicker">{copy.sovereigntyKicker}</div>
+          <h3 class="hub-card__title">{copy.sovereigntyTitle}</h3>
+          <p class="hub-card__text">{copy.sovereigntyText}</p>
+          <a class="hub-card__link" href={copy.sovereigntyHref}>{copy.sovereigntyLink}</a>
+        </article>
+      </div>
+    </div>
+  </section>
+</div>
+<HubReveal />

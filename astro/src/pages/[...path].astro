@@ -1,0 +1,266 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import Layout from '../layouts/Layout.astro';
+import RedirectDocument from '../components/RedirectDocument.astro';
+import CloudHub from '../components/cloud/CloudHub.astro';
+import CloudProvider from '../components/cloud/CloudProvider.astro';
+import CloudCoverage from '../components/cloud/CloudCoverage.astro';
+import CloudMethodology from '../components/cloud/CloudMethodology.astro';
+import CloudMap from '../components/cloud/CloudMap.astro';
+import ComplianceHub from '../components/compliance/ComplianceHub.astro';
+import RegulationPage from '../components/compliance/RegulationPage.astro';
+import ForHub from '../components/personas/ForHub.astro';
+import PersonaHub from '../components/personas/PersonaHub.astro';
+import ContributorsHome from '../components/contributors/ContributorsHome.astro';
+import ContributorBadge from '../components/contributors/ContributorBadge.astro';
+import ContributorRanks from '../components/contributors/ContributorRanks.astro';
+import TrustPage from '../components/bespoke/TrustPage.astro';
+import SovereigntyPage from '../components/bespoke/SovereigntyPage.astro';
+import SwissMarketPage from '../components/bespoke/SwissMarketPage.astro';
+import NewsletterPage from '../components/bespoke/NewsletterPage.astro';
+import BrandPage from '../components/bespoke/BrandPage.astro';
+import PostPage from '../components/blog/PostPage.astro';
+import BlogIndex from '../components/blog/BlogIndex.astro';
+import BlogCategory from '../components/blog/BlogCategory.astro';
+import CategoryArchive from '../components/blog/CategoryArchive.astro';
+import AppPage from '../components/apps/AppPage.astro';
+import {
+  LOCALES,
+  type Locale,
+  type RouteId,
+} from '../i18n/routes';
+import {
+  canonicalLocale,
+  enabledEntries,
+  entryById,
+  type RegistryEntry,
+} from '../routes/registry';
+import { SITE } from '../i18n/ui';
+import { authorFor, postByUrl, staffBySlug } from '../data/posts';
+import type { PageSchemaType } from '../lib/structured-data';
+
+export function getStaticPaths() {
+  const paths: Array<{
+    params: { path?: string };
+    props: { entryId: string; lang: Locale; url: string };
+  }> = [];
+  const seen = new Set<string>();
+
+  for (const entry of enabledEntries) {
+    for (const lang of LOCALES) {
+      const url = entry.locales[lang];
+      if (!url || seen.has(url)) continue;
+      seen.add(url);
+
+      let segments: string[];
+      if (entry.id === '404') {
+        segments = lang === 'en' ? ['404'] : [lang, '404'];
+      } else {
+        const cleaned = url.replace(/^\/+|\/+$/g, '');
+        segments = cleaned ? cleaned.split('/') : [];
+      }
+
+      paths.push({
+        params: { path: segments.length ? segments.join('/') : undefined },
+        props: { entryId: entry.id, lang, url },
+      });
+    }
+  }
+  return paths;
+}
+
+interface Props {
+  entryId: string;
+  lang: Locale;
+  url: string;
+}
+
+const { entryId, lang, url } = Astro.props;
+const entry = entryById.get(entryId) as RegistryEntry;
+if (!entry) throw new Error(`Unknown registry entry: ${entryId}`);
+
+const meta = entry.meta[lang] ?? entry.meta[canonicalLocale(entry)];
+const isRedirect = entry.kind === 'redirect' || meta?.layout === 'redirect';
+const canonical = SITE.url + url;
+
+const humanize = (value: string) =>
+  value.replace(/_/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase());
+
+const post = entry.kind === 'post' ? postByUrl(url) : undefined;
+const author = post ? authorFor(post) : undefined;
+const staffBase = lang === 'en' ? '/staff_members/' : `/${lang}/staff_members/`;
+const article = post
+  ? {
+      publishedTime: post.date,
+      modifiedTime: post.date,
+      authorName: author?.name,
+      authorUrl: author ? `${SITE.url}${staffBase}${author.slug}/` : undefined,
+      section: post.categories[0] ? humanize(post.categories[0]) : undefined,
+      tags: post.categories.map(humanize),
+      imageAlt: post.title,
+    }
+  : undefined;
+
+const staffMember = entry.kind === 'staff' ? staffBySlug.get(entry.id.slice('staff:'.length)) : undefined;
+const staffRole = staffMember
+  ? lang === 'de'
+    ? staffMember.position
+    : staffMember.positionEn || staffMember.position
+  : '';
+const profile = staffMember
+  ? {
+      firstName: staffMember.name.split(' ')[0] ?? staffMember.name,
+      lastName: staffMember.name.split(' ').slice(1).join(' '),
+      username: staffMember.github,
+      jobTitle: staffRole,
+      imageAlt: `${staffMember.name}${staffRole ? ` — ${staffRole}` : ''}`,
+      sameAs: staffMember.social.map((link) => link.link),
+    }
+  : undefined;
+
+const pageType: PageSchemaType =
+  entry.kind === 'post'
+    ? 'article'
+    : entry.kind === 'staff'
+      ? 'profile'
+      : entry.kind === 'app' || entry.id === 'contributors_badge'
+        ? 'app'
+        : entry.kind === 'blog-index' || entry.kind === 'blog-category' || entry.kind === 'archive'
+          ? 'collection'
+          : ['about', 'trust', 'sovereignty', 'swiss-market'].includes(entry.id)
+            ? 'about'
+            : 'website';
+
+let body = '';
+let scripts: string[] = [];
+
+if (!isRedirect && entry.kind === 'legacy') {
+  const dir = path.join(process.cwd(), 'src', 'content', 'routes', entry.id);
+  const dataFile = path.join(dir, `${lang}.json`);
+  const data = JSON.parse(fs.readFileSync(dataFile, 'utf8')) as {
+    values: Record<string, string>;
+    scripts?: string[];
+  };
+  scripts = data.scripts ?? [];
+
+  const localizedTemplate = path.join(dir, `template.${lang}.html`);
+  const sharedTemplate = path.join(dir, 'template.html');
+  const templateFile = fs.existsSync(localizedTemplate) ? localizedTemplate : sharedTemplate;
+  const template = fs.readFileSync(templateFile, 'utf8');
+  body = template.replace(/@@I18N:([^@]+)@@/g, (_match: string, key: string) => data.values[key] ?? '');
+}
+
+let Component: any = null;
+let componentProps: Record<string, unknown> = {};
+let staffBody = '';
+if (entry.kind === 'staff') {
+  const pages = JSON.parse(fs.readFileSync(path.join(process.cwd(), 'src', 'data', 'staff-pages.json'), 'utf8')) as Array<{ lang: string; url: string; body: string }>;
+  staffBody = pages.find((page) => page.url === url)?.body ?? '';
+}
+if (!isRedirect && entry.kind !== 'legacy' && entry.kind !== 'post' && entry.kind !== 'staff') {
+  if (entry.id === 'cloud') {
+    Component = CloudHub;
+  } else if (entry.id === 'cloud_coverage') {
+    Component = CloudCoverage;
+  } else if (entry.id === 'cloud_methodology') {
+    Component = CloudMethodology;
+  } else if (entry.id === 'cloud_map') {
+    Component = CloudMap;
+  } else if (entry.id.startsWith('cloud_')) {
+    Component = CloudProvider;
+    componentProps = { slug: entry.id.slice('cloud_'.length) };
+  } else if (entry.id === 'compliance') {
+    Component = ComplianceHub;
+  } else if (entry.id.startsWith('compliance_')) {
+    Component = RegulationPage;
+    componentProps = { slug: entry.id.slice('compliance_'.length) };
+  } else if (entry.id === 'for') {
+    Component = ForHub;
+  } else if (entry.id.startsWith('for_')) {
+    Component = PersonaHub;
+    componentProps = { slug: entry.id.slice('for_'.length) };
+  } else if (entry.id === 'contributors') {
+    Component = ContributorsHome;
+  } else if (entry.id === 'contributors_badge') {
+    Component = ContributorBadge;
+  } else if (entry.id === 'contributors_ranks') {
+    Component = ContributorRanks;
+  } else if (entry.id === 'trust') {
+    Component = TrustPage;
+  } else if (entry.id === 'sovereignty') {
+    Component = SovereigntyPage;
+  } else if (entry.id === 'swiss-market') {
+    Component = SwissMarketPage;
+  } else if (entry.id === 'newsletter') {
+    Component = NewsletterPage;
+  } else if (entry.id === 'brand') {
+    Component = BrandPage;
+  } else if (entry.id === 'blog') {
+    Component = BlogIndex;
+  } else if (entry.id.startsWith('blog_category_')) {
+    Component = BlogCategory;
+    componentProps = { slug: entry.id.slice('blog_category_'.length), title: meta?.title ?? '', description: meta?.description ?? '' };
+  } else if (entry.id.startsWith('category_')) {
+    Component = CategoryArchive;
+    componentProps = { slug: entry.id.slice('category_'.length) };
+  } else if (entry.id === 'wombat' || entry.id === 'wombatpass_scorecard') {
+    Component = AppPage;
+    componentProps = { url };
+  } else {
+    throw new Error(
+      `Registry entry "${entry.id}" is enabled but component "${entry.component}" is not implemented yet.`
+    );
+  }
+}
+
+const redirectTo = meta?.redirectTo || '/';
+---
+
+{isRedirect ? (
+  <RedirectDocument lang={lang} to={redirectTo} canonical={canonical} />
+) : entry.kind === 'legacy' ? (
+  <Layout lang={lang} ref={entry.id as RouteId} meta={meta} scripts={scripts} pageType={pageType}>
+    <Fragment set:html={body} />
+  </Layout>
+) : entry.kind === 'post' ? (
+  <Layout
+    lang={lang}
+    meta={meta}
+    path={url}
+    alternates={entry.locales}
+    pageId={entry.id}
+    ogType="article"
+    pageType="article"
+    article={article}
+    bodyClass="frontpage"
+  >
+    <PostPage lang={lang} url={url} />
+  </Layout>
+) : entry.kind === 'staff' ? (
+  <Layout
+    lang={lang}
+    meta={meta}
+    path={url}
+    alternates={entry.locales}
+    pageId={entry.id}
+    ogType="profile"
+    pageType="profile"
+    profile={profile}
+    bodyClass="frontpage"
+  >
+    <Fragment set:html={staffBody} />
+  </Layout>
+) : (
+  <Layout
+    lang={lang}
+    meta={meta}
+    path={url}
+    alternates={entry.locales}
+    pageId={entry.id}
+    pageType={pageType}
+    bodyClass={entry.id === 'blog' || entry.id.startsWith('blog_category_') ? 'frontpage' : undefined}
+  >
+    {Component && <Component lang={lang} {...componentProps} />}
+  </Layout>
+)}

@@ -1,0 +1,242 @@
+---
+import type { Locale } from '../../i18n/routes';
+import { postByUrl, postsForLang, authorFor, categorySlug } from '../../data/posts';
+import { formatDate, truncate } from '../../lib/dates';
+import BlogCard from './BlogCard.astro';
+import SocialIcon from '../SocialIcon.astro';
+
+interface Props {
+  lang: Locale;
+  url: string;
+}
+
+const { lang, url } = Astro.props;
+const de = lang === 'de';
+const post = postByUrl(url);
+if (!post) throw new Error(`Unknown post: ${url}`);
+const author = authorFor(post);
+const langPosts = postsForLang(lang);
+const index = langPosts.findIndex((item) => item.url === post.url);
+const prev = index > 0 ? langPosts[index - 1] : undefined;
+const next = index >= 0 && index < langPosts.length - 1 ? langPosts[index + 1] : undefined;
+const more = langPosts.filter((item) => item.url !== post.url).slice(0, 6);
+
+const copy = de
+  ? {
+      minRead: 'Min. Lesezeit',
+      back: 'Zur Übersicht',
+      viewProfile: 'Profil ansehen',
+      more: 'Weitere Artikel',
+      continueReading: 'Weiterlesen',
+      authorLabel: 'Autor',
+      blogNav: 'Blog Navigation',
+      kicker: 'Blog · Einblick',
+      writtenBy: 'Geschrieben von',
+      prev: 'Vorheriger Artikel',
+      next: 'Nächster Artikel',
+      categoryPrefix: '/de/blog/category/',
+      blogIndex: '/de/blog/',
+      staffPrefix: '/staff_members/',
+      ctaTitle: 'Keep reading.',
+      ctaText: 'Browse the full blog, follow updates, or contribute your own perspective. Wombat is built in public.',
+      allArticles: 'All articles',
+      changelog: 'Changelog',
+      rfc: 'RFC tracker',
+    }
+  : {
+      minRead: 'min read',
+      back: 'Back to overview',
+      viewProfile: 'View profile',
+      more: 'More from Wombat',
+      continueReading: 'Continue reading',
+      authorLabel: 'Author',
+      blogNav: 'Blog Navigation',
+      kicker: 'Blog · Insight',
+      writtenBy: 'Written by',
+      prev: 'Previous article',
+      next: 'Next article',
+      categoryPrefix: '/blog/category/',
+      blogIndex: '/blog/',
+      staffPrefix: '/staff_members/',
+      ctaTitle: 'Keep reading.',
+      ctaText: 'Browse the full blog, follow updates, or contribute your own perspective. Wombat is built in public.',
+      allArticles: 'All articles',
+      changelog: 'Changelog',
+      rfc: 'RFC tracker',
+    };
+
+---
+
+<div class="pst-page">
+  <section class="pst-hero">
+    <div class="dl-wrap">
+      <h1 class="pst-hero__title dl-rise">{post.title}</h1>
+
+      <div class="pst-hero__meta dl-rise dl-d1">
+        <span>{formatDate(post.date, lang)}</span>
+        {post.categories.length > 0 && (
+          <>
+            <span class="pst-hero__meta-sep">·</span>
+            {post.categories.map((category, i) => (
+              <>
+                <a href={`${copy.categoryPrefix}${categorySlug(category)}/`}>{category.replace(/_/g, ' ')}</a>
+                {i < post.categories.length - 1 && <span class="pst-hero__meta-sep">,</span>}
+              </>
+            ))}
+          </>
+        )}
+        <span class="pst-hero__meta-sep">·</span>
+        <span>{post.readTime} {copy.minRead}</span>
+      </div>
+
+      {post.description && <p class="pst-hero__lead dl-rise dl-d2">{post.description}</p>}
+
+      {author && (
+        <a class="pst-hero__byline dl-rise dl-d3" href={`${copy.staffPrefix}${author.slug}/`}>
+          <span class="pst-hero__avatar"><img src={author.image} alt={author.name} /></span>
+          <span>
+            <span class="pst-hero__byline-name">{copy.writtenBy} {author.name}</span>
+            {author.position && <><br /><span class="pst-hero__byline-role">{author.position}</span></>}
+          </span>
+        </a>
+      )}
+    </div>
+  </section>
+
+  {post.image && (
+    <section>
+      <div class="dl-wrap">
+        <div class="pst-cover dl-rise">
+          <img src={post.image} alt={post.title} />
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="pst-body">
+    <div class="dl-wrap">
+      <article class="pst-prose" set:html={post.body} />
+
+      {author && (
+        <div class="pst-author dl-rise" role="group" aria-label={copy.authorLabel}>
+          <div class="pst-author__avatar"><img src={author.image} alt={author.name} /></div>
+          <div>
+            <div class="pst-author__name">{author.name}</div>
+            {author.position && <div class="pst-author__role">{author.position}</div>}
+            {author.blurb && <p class="pst-author__blurb">{author.blurb}</p>}
+            <div class="pst-author__actions">
+              {author.social.length > 0 && (
+                <div class="pst-author__social">
+                  {author.social.map((link) => (
+                    <a
+                      href={link.link}
+                      target={link.new_window ? '_blank' : undefined}
+                      rel={link.new_window ? 'noopener' : undefined}
+                      aria-label={link.name}
+                    >
+                      {link.social_icon && <SocialIcon icon={link.social_icon} />}
+                    </a>
+                  ))}
+                </div>
+              )}
+              <a class="wf6-btn wf6-btn--line" href={`${copy.staffPrefix}${author.slug}/`}>{copy.viewProfile}</a>
+            </div>
+          </div>
+        </div>
+      )}
+
+      <nav class="pst-nav dl-rise" aria-label={copy.blogNav}>
+        {prev ? (
+          <a class="pst-nav__link pst-nav__link--prev" href={prev.url}>
+            <div class="pst-nav__label">← {copy.prev}</div>
+            <div class="pst-nav__title">{truncate(prev.title, 55)}</div>
+          </a>
+        ) : <span></span>}
+
+        <a class="wf6-btn wf6-btn--line pst-nav__back" href={copy.blogIndex}>{copy.back}</a>
+
+        {next ? (
+          <a class="pst-nav__link pst-nav__link--next" href={next.url}>
+            <div class="pst-nav__label">{copy.next} →</div>
+            <div class="pst-nav__title">{truncate(next.title, 55)}</div>
+          </a>
+        ) : <span></span>}
+      </nav>
+    </div>
+  </section>
+
+  {more.length > 0 && (
+    <section class="pst-more">
+      <div class="dl-wrap">
+        <div class="pst-more__head dl-rise">
+          <h2 class="dl-heading">{copy.continueReading}</h2>
+          <div class="pst-slider__controls">
+            <button type="button" class="pst-slider__btn" data-slider-prev aria-label={copy.prev}>‹</button>
+            <button type="button" class="pst-slider__btn" data-slider-next aria-label={copy.next}>›</button>
+          </div>
+        </div>
+        <div class="pst-slider">
+          <div class="pst-slider__track" data-slider-track>
+            {more.map((item) => <BlogCard lang={lang} post={item} />)}
+          </div>
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="dl-section pst-cta-section">
+    <div class="dl-wrap">
+      <div class="pst-cta dl-rise">
+        <h2 class="dl-heading">{copy.ctaTitle}</h2>
+        <p class="dl-lead">{copy.ctaText}</p>
+        <div class="pst-cta__actions">
+          <a class="wf6-btn wf6-btn--pill" href={copy.blogIndex}>
+            {copy.allArticles}
+            <span class="wf6-btn__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M7 7h10v10" /></svg>
+            </span>
+          </a>
+          <a class="wf6-btn wf6-btn--line" href="/changelog/">{copy.changelog}</a>
+          <a class="wf6-btn wf6-btn--line" href="/rfc/">{copy.rfc}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script is:inline>
+  (function () {
+    var items = document.querySelectorAll('.dl-rise');
+    if (!items.length) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12 });
+    items.forEach(function (el) { io.observe(el); });
+  })();
+
+  (function () {
+    document.querySelectorAll('.pst-more').forEach(function (section) {
+      var track = section.querySelector('[data-slider-track]');
+      var prevBtn = section.querySelector('[data-slider-prev]');
+      var nextBtn = section.querySelector('[data-slider-next]');
+      if (!track || !prevBtn || !nextBtn) return;
+      function step() {
+        var card = track.querySelector('.bpc-card');
+        var gap = parseFloat(getComputedStyle(track).columnGap) || 24;
+        return card ? card.getBoundingClientRect().width + gap : track.clientWidth * 0.8;
+      }
+      function update() {
+        var max = track.scrollWidth - track.clientWidth - 1;
+        prevBtn.disabled = track.scrollLeft <= 0;
+        nextBtn.disabled = track.scrollLeft >= max;
+      }
+      prevBtn.addEventListener('click', function () { track.scrollBy({ left: -step(), behavior: 'smooth' }); });
+      nextBtn.addEventListener('click', function () { track.scrollBy({ left: step(), behavior: 'smooth' }); });
+      track.addEventListener('scroll', update, { passive: true });
+      window.addEventListener('resize', update);
+      update();
+    });
+  })();
+</script>

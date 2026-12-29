@@ -1,0 +1,182 @@
+---
+import type { Locale } from '../../i18n/routes';
+import { swissMarketData } from '../../data/swiss-market';
+import { complianceData } from '../../data/compliance';
+import HubBreadcrumb from '../hub/HubBreadcrumb.astro';
+import HubReveal from '../hub/HubReveal.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const de = lang === 'de';
+const sm = swissMarketData[de ? 'de' : 'en'];
+const regs = complianceData[de ? 'de' : 'en'].regulations;
+
+function formatDate(value: string): string {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  if (de) {
+    return `${String(date.getUTCDate()).padStart(2, '0')}.${String(date.getUTCMonth() + 1).padStart(2, '0')}.${date.getUTCFullYear()}`;
+  }
+  const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+  return `${String(date.getUTCDate()).padStart(2, '0')} ${months[date.getUTCMonth()]} ${date.getUTCFullYear()}`;
+}
+
+const copy = de
+  ? {
+      title: 'Schweizer Markt.',
+      roadmap: 'Roadmap',
+      facts: ['nFADP/revDSG · FINMA · ISG/NCSC', 'Zürich · Genf · Cham'],
+      nextRelease: (version: string) => `Nächstes Release ${version}`,
+      reviewed: (date: string) => `Zuletzt geprüft ${date}`,
+      regulationsTitle: 'Schweizer Regulierungen, die wir heute abbilden.',
+      regulationsLead: 'Jeder Hub erklärt, was die Regulierung verlangt, welche Wombat-Säulen relevant sind und wie aus der Lücke ein evidenzbasierter Plan wird.',
+      openHub: (title: string) => `Zum ${title}-Hub →`,
+      available: 'Heute verfügbar',
+      planned: (version: string) => `Geplant · ${version}`,
+      region: 'Schweizer Region',
+      current: 'Schweizer Markt',
+      base: '/de/compliance/',
+      roadmapHref: '/de/roadmap/',
+    }
+  : {
+      title: 'Swiss market.',
+      roadmap: 'Roadmap',
+      facts: ['nFADP · FINMA · ISG/NCSC', 'Zurich · Geneva · Cham'],
+      nextRelease: (version: string) => `Next release ${version}`,
+      reviewed: (date: string) => `Last reviewed ${date}`,
+      regulationsTitle: 'Swiss regulations we map today.',
+      regulationsLead: 'Each hub explains what the regulation asks for, which Wombat pillars matter and how to turn the gap into an evidence-backed plan.',
+      openHub: (title: string) => `Open the ${title} hub →`,
+      available: 'Available now',
+      planned: (version: string) => `Planned · ${version}`,
+      region: 'Swiss region',
+      current: 'Swiss market',
+      base: '/compliance/',
+      roadmapHref: '/roadmap/',
+    };
+---
+
+<div class="hub-page">
+  <section class="hub-hero">
+    <div class="dl-wrap">
+      <HubBreadcrumb lang={lang} crumbs={[]} current={copy.current} />
+      <h1 class="hub-hero__title dl-rise">{copy.title}</h1>
+      <p class="hub-hero__lead dl-rise dl-d1">{sm.intro}</p>
+      <div class="hub-hero__actions dl-rise dl-d2">
+        <a class="dl-btn dl-btn--primary" href={sm.cta.primary_url}>{sm.cta.primary_label} →</a>
+        <a class="dl-btn dl-btn--line" href={sm.cta.secondary_url}>{sm.cta.secondary_label}</a>
+        <a class="dl-btn dl-btn--line" href={copy.roadmapHref}>{copy.roadmap}</a>
+      </div>
+      <ul class="hub-hero__facts dl-rise dl-d3">
+        {copy.facts.map((fact) => <li class="hub-hero__fact">{fact}</li>)}
+        <li class="hub-hero__fact">{copy.nextRelease(sm.next_release_version)}</li>
+        <li class="hub-hero__fact">{copy.reviewed(formatDate(sm.last_reviewed))}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="hub-section hub-section--alt">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.regulationsTitle}</h2>
+        <p class="hub-section__lead">{copy.regulationsLead}</p>
+      </div>
+      <div class="hub-grid hub-grid--3 dl-rise">
+        {sm.swiss_regulations.map((slug) => {
+          const reg = regs[slug];
+          if (!reg) return null;
+          return (
+            <article class="hub-card">
+              <div class="hub-card__kicker">{reg.kicker}</div>
+              <h3 class="hub-card__title">{reg.title}</h3>
+              <p class="hub-card__text">{reg.summary}</p>
+              <div class="hub-card__links">
+                <a class="hub-card__link" href={`${copy.base}${slug}/`}>{copy.openHub(reg.title)}</a>
+                {reg.official_url && (
+                  <a class="hub-card__link" href={reg.official_url} target="_blank" rel="noopener">{reg.official_label} ↗</a>
+                )}
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-section">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{sm.current_title}</h2>
+        <p class="hub-section__lead">{sm.current_lead}</p>
+      </div>
+      <div class="hub-grid hub-grid--2 dl-rise">
+        {sm.current_items.map((item) => (
+          <article class="hub-card">
+            <div class="hub-card__kicker">{copy.available}</div>
+            <h3 class="hub-card__title">{item.title}</h3>
+            <p class="hub-card__text">{item.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-section hub-section--alt">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{sm.next_release_title}</h2>
+        <p class="hub-section__lead">{sm.next_release_lead}</p>
+      </div>
+      <div class="hub-grid hub-grid--3 dl-rise">
+        {sm.next_release_items.map((item) => (
+          <article class="hub-card">
+            <div class="hub-card__kicker">{copy.planned(sm.next_release_version)}</div>
+            <h3 class="hub-card__title">{item.title}</h3>
+            <p class="hub-card__text">{item.text}</p>
+          </article>
+        ))}
+      </div>
+      <p class="hub-disclaimer dl-rise">{sm.next_release_note}</p>
+    </div>
+  </section>
+
+  <section class="hub-section">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{sm.regions_title}</h2>
+        <p class="hub-section__lead">{sm.regions_lead}</p>
+      </div>
+      <div class="hub-grid hub-grid--3 dl-rise">
+        {sm.regions_providers.map((provider) => (
+          <article class="hub-card">
+            <div class="hub-card__kicker">{copy.region}</div>
+            <h3 class="hub-card__title">{provider.name}</h3>
+            <p class="hub-card__text">{provider.locations}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-section hub-section--alt">
+    <div class="dl-wrap">
+      <div class="hub-cta dl-rise">
+        <div class="hub-cta__inner">
+          <div>
+            <h2 class="hub-cta__title">{sm.cta.title}</h2>
+            <p class="hub-cta__text">{sm.cta.text}</p>
+          </div>
+          <div class="hub-cta__actions">
+            <a class="dl-btn dl-btn--primary" href={sm.cta.primary_url}>{sm.cta.primary_label} →</a>
+            <a class="dl-btn dl-btn--line" href={sm.cta.secondary_url}>{sm.cta.secondary_label}</a>
+          </div>
+        </div>
+      </div>
+      <p class="hub-disclaimer dl-rise">{sm.disclaimer}</p>
+    </div>
+  </section>
+</div>
+<HubReveal />

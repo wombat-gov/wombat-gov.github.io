@@ -1,46 +1,27 @@
+# Build output
 _site/
-.sass-cache/
-.jekyll-metadata/
-.jekyll-cache/
-/.idea/.gitignore
-/.bundle/config
-/.idea/misc.xml
-/.idea/modules.xml
-/.idea/vcs.xml
-/.idea/WAF2p-website.iml
-
-# Node.js / Antora
-node_modules/
+astro/dist/
 .cache/
-build/
+
+# Dependencies
+node_modules/
 .vnv/
 
-# Local configuration overrides
+# Local configuration
 .env.local
 Taskfile.local.yml
 
-# Agents
+# Editors / agents
+.idea/
 .opencode
 .claude
 .DS_Store
 .taste-skill/
+
+# Python
 __pycache__/
 scripts/__pycache__/
+
+# Local one-off helpers
 /.cleanup.sh
 /.replace_ga.py
-/scripts/.translation_backoff.json
-/scripts/.translation_cache.json
-/scripts/fix_changelog_pages.py
-/scripts/fix_layout_translations.py
-/scripts/fix_staff_bios.py
-/scripts/generate-avatars.py
-/scripts/make_footer_data.py
-/scripts/translate.pid
-/scripts/translate_i18n_common.py
-/scripts/translate_with_argostranslate.py
-/scripts/translate_with_mymemory.py
-/scripts/translation.log
-/scripts/translation_v2.log
-/scripts/update_i18n.py
-/scripts/update_translations_pages.py
-/scripts/verify_no_german.py
