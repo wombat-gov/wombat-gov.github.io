@@ -207,7 +207,7 @@ for (const file of files) {
     problems.push(`${url}: og:locale:alternate ${ogLocales.length} != ${Math.max(0, localeCount - 1)}`);
   }
 
-  const jsonLd = head.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script\s*>/);
+  const jsonLd = head.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script(?:\s[^>]*)?>/);
   if (!jsonLd) {
     problems.push(`${url}: missing JSON-LD`);
   } else {

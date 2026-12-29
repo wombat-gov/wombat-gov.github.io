@@ -173,7 +173,7 @@ function extractMain(html) {
 function extractScripts(body) {
   const scripts = [];
   let cleaned = body;
-  const paired = /<script\b[^>]*>[\s\S]*?<\/script\s*>/i;
+  const paired = /<script\b[^>]*>[\s\S]*?<\/script(?:\s[^>]*)?>/i;
   let match;
   while ((match = paired.exec(cleaned))) {
     scripts.push(match[0].trim());
