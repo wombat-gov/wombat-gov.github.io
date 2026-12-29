@@ -141,6 +141,24 @@ function renderedFile(url) {
   return path.join(SITE, url.slice(1));
 }
 
+function stripComments(html) {
+  let output = '';
+  let offset = 0;
+  while (offset < html.length) {
+    const start = html.indexOf('<!--', offset);
+    if (start === -1) {
+      output += html.slice(offset);
+      break;
+    }
+    output += html.slice(offset, start);
+    const end = html.indexOf('-->', start + 4);
+    // Drop an unclosed trailing comment completely.
+    if (end === -1) break;
+    offset = end + 3;
+  }
+  return output;
+}
+
 function extractMain(html) {
   const match = html.match(/<main\b[^>]*\bid=["']main["'][^>]*>([\s\S]*?)<\/main>/i);
   let body = match ? match[1] : '';
@@ -148,16 +166,21 @@ function extractMain(html) {
   body = body.replace(/<div\b[^>]*class=["'][^"']*\btranslation-notice\b[^"']*["'][^>]*>[\s\S]*?<\/div>\s*/i, '');
   // Comments are not user-facing and are often translated; drop them so one
   // template can serve every locale.
-  body = body.replace(/<!--[\s\S]*?-->/g, '');
+  body = stripComments(body);
   return body.trim();
 }
 
 function extractScripts(body) {
   const scripts = [];
-  const cleaned = body.replace(/<script\b[^>]*>[\s\S]*?<\/script>\s*/gi, (match) => {
-    scripts.push(match.trim());
-    return '';
-  });
+  let cleaned = body;
+  const paired = /<script\b[^>]*>[\s\S]*?<\/script\s*>/i;
+  let match;
+  while ((match = paired.exec(cleaned))) {
+    scripts.push(match[0].trim());
+    cleaned = cleaned.slice(0, match.index) + cleaned.slice(match.index + match[0].length);
+  }
+  // A malformed, unclosed script would otherwise swallow the template.
+  cleaned = cleaned.replace(/<script\b[^>]*>[\s\S]*$/i, '');
   return { cleaned, scripts };
 }
 

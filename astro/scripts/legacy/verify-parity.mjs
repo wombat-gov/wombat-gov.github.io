@@ -24,23 +24,35 @@ function distFile(url) {
   if (url.endsWith('.html')) return path.join(DIST, url.slice(1));
   return path.join(DIST, url.slice(1), 'index.html');
 }
+const ENTITIES = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  '#39': "'",
+  '#x27': "'",
+  nbsp: ' ',
+};
+/** Single-pass decode: output is never re-scanned for another entity. */
+function decode(value) {
+  return String(value).replace(/&(amp|lt|gt|quot|#0*39|#x27|nbsp);/gi, (entity, name) => {
+    const key = name.toLowerCase().replace(/^#0+/, '#');
+    return ENTITIES[key] ?? entity;
+  });
+}
 function bodyOf(html) {
   const match = html.match(/<main\b[^>]*\bid=["']main["'][^>]*>([\s\S]*?)<\/main>/i);
   return (match ? match[1] : '')
     .replace(/<template[\s\S]*?<\/template>/gi, ' ')
-    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
-    .replace(/<style[\s\S]*?<\/style>/gi, ' ');
+    .replace(/<script\b[^>]*>[\s\S]*?<\/script\s*>/gi, ' ')
+    .replace(/<style\b[^>]*>[\s\S]*?<\/style\s*>/gi, ' ');
 }
 function textOf(html) {
-  return bodyOf(html)
-    .replace(/<!--[\s\S]*?-->/g, ' ')
-    .replace(/<[^>]+>/g, ' ')
-    .replace(/&nbsp;/g, ' ')
-    .replace(/&amp;/g, '&')
-    .replace(/&quot;/g, '"')
-    .replace(/&#39;/g, "'")
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
+  return decode(
+    bodyOf(html)
+      .replace(/<!--[\s\S]*?-->/g, ' ')
+      .replace(/<[^>]+>/g, ' ')
+  )
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -52,18 +64,8 @@ function titleOf(html) {
   return match ? decode(match[1].replace(/\s+/g, ' ').trim()) : '';
 }
 function descriptionOf(html) {
-  const match = html.match(/<meta\s+name=["']description["']\s+content=["']([^"']*)["']/i);
-  return match ? decode(match[1]) : '';
-}
-function decode(value) {
-  return value
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#0*39;/g, "'")
-    .replace(/&#x27;/gi, "'")
-    .replace(/&nbsp;/g, ' ');
+  const match = html.match(/<meta\s+name=["']description["']\s+content=(["'])([\s\S]*?)\1/i);
+  return match ? decode(match[2]) : '';
 }
 
 let checked = 0;

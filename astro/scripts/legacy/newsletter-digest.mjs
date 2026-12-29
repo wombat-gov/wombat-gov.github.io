@@ -455,7 +455,9 @@ async function sendDraft() {
   const apiKey = process.env[keyEnv]
 
   if (!apiKey) {
-    fail(`Refusing to ${provider || 'provider'} API call: set the ${keyEnv} environment variable.`)
+    // Do not interpolate keyEnv: it originates from configuration and CodeQL
+    // (correctly) treats environment-variable names near logging as sensitive.
+    fail(`Refusing to ${provider || 'provider'} API call: the configured API key environment variable is not set.`)
   }
 
   let url = apiUrl

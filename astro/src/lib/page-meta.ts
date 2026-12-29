@@ -59,15 +59,22 @@ export interface SeoResult {
   profile?: ProfileMeta;
 }
 
+const ENTITIES: Record<string, string> = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  '#39': "'",
+  '#x27': "'",
+  nbsp: ' ',
+};
+
+/** Single-pass decode: output is never re-scanned for another entity. */
 function decodeEntities(value: string): string {
-  return value
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#0*39;/g, "'")
-    .replace(/&#x27;/gi, "'")
-    .replace(/&nbsp;/g, ' ');
+  return value.replace(/&(amp|lt|gt|quot|#0*39|#x27|nbsp);/gi, (entity, name: string) => {
+    const key = name.toLowerCase().replace(/^#0+/, '#');
+    return ENTITIES[key] ?? entity;
+  });
 }
 
 function normalizeSpace(value: string): string {

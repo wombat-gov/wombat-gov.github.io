@@ -43,15 +43,22 @@ function toUrl(file) {
   return '/' + relative;
 }
 
+const ENTITIES = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  '#39': "'",
+  '#x27': "'",
+  nbsp: ' ',
+};
+
+/** Single-pass decode: output is never re-scanned for another entity. */
 function decode(value) {
-  return String(value)
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#0*39;/g, "'")
-    .replace(/&#x27;/gi, "'")
-    .replace(/&nbsp;/g, ' ');
+  return String(value).replace(/&(amp|lt|gt|quot|#0*39|#x27|nbsp);/gi, (entity, name) => {
+    const key = name.toLowerCase().replace(/^#0+/, '#');
+    return ENTITIES[key] ?? entity;
+  });
 }
 
 function headOf(html) {
@@ -200,7 +207,7 @@ for (const file of files) {
     problems.push(`${url}: og:locale:alternate ${ogLocales.length} != ${Math.max(0, localeCount - 1)}`);
   }
 
-  const jsonLd = head.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+  const jsonLd = head.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script\s*>/);
   if (!jsonLd) {
     problems.push(`${url}: missing JSON-LD`);
   } else {

@@ -51,14 +51,22 @@ function urlFor(fm, fileSlug) {
   return `/${categories.join('/')}/${yyyy}/${mm}/${dd}/${fileSlug}/`;
 }
 
+const ENTITIES = {
+  amp: '&',
+  lt: '<',
+  gt: '>',
+  quot: '"',
+  '#39': "'",
+  '#x27': "'",
+  nbsp: ' ',
+};
+
+/** Single-pass decode: output is never re-scanned for another entity. */
 function decode(value) {
-  return String(value)
-    .replace(/&amp;/g, '&')
-    .replace(/&lt;/g, '<')
-    .replace(/&gt;/g, '>')
-    .replace(/&quot;/g, '"')
-    .replace(/&#0*39;/g, "'")
-    .replace(/&nbsp;/g, ' ');
+  return String(value).replace(/&(amp|lt|gt|quot|#0*39|#x27|nbsp);/gi, (entity, name) => {
+    const key = name.toLowerCase().replace(/^#0+/, '#');
+    return ENTITIES[key] ?? entity;
+  });
 }
 
 function textOf(html) {
