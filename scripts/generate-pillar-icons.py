@@ -11,7 +11,7 @@ plain <img> (they render in the surrounding text color).
 
 import os
 
-OUT = "images/brand/pillars"
+OUT = "astro/public/images/brand/pillars"
 
 ICONS = {
     "security": {

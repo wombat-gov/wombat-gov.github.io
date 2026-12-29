@@ -1,0 +1,96 @@
+# Main navigation (data-driven)
+# name: label
+# link: url
+# highlight: renders as primary CTA button in header
+# children: optional dropdown entries
+
+- key: home
+  link: /
+
+- key: get_started
+  link: /wombatpass-install/
+  highlight: true
+  highlight_class: warn
+
+- key: framework
+  link: /saeulen/
+  children:
+    - key: pillars
+      link: /saeulen/
+    - key: controls_showcase
+      link: /controls/
+    - key: comparison
+      link: /comparison/
+    - key: why_not
+      link: /why-not/
+    - key: rfc_tracker
+      link: /rfc/
+    - key: glossary
+      link: /glossary/
+
+- key: platform
+  link: /wombatpass/
+  children:
+    - key: pass
+      link: /wombatpass/
+    - key: wafpass_install
+      link: /wombatpass-install/
+    - key: wafpass_action
+      link: /wombatpass-action/
+    - key: wafpass_mcp
+      link: /wombatpass-mcp/
+
+- key: community
+  link: /conferences/
+  children:
+    - group: Engage
+      group_key: group_engage
+      items:
+        - key: conferences
+          link: /conferences/
+        - key: blog
+          link: /blog/
+        - key: newsletter
+          link: /newsletter/
+        - key: contributing
+          link: /contributing/
+    - group: Project
+      group_key: group_project
+      items:
+        - key: about
+          link: /about/
+        - key: vision
+          link: /vision/
+        - key: changelog
+          link: /changelog/
+        - key: faq
+          link: /faq/
+        - key: press
+          link: /press/
+        - key: code_of_conduct
+          link: /code-of-conduct/
+    - group: Governance
+      group_key: group_governance
+      items:
+        - key: governance_community
+          link: /governance-community/
+        - key: roles_members
+          link: /roles/
+        - key: contributors
+          link: /contributors/
+          localized: false
+    - group: Adoption
+      group_key: group_adoption
+      items:
+        - key: use_cases
+          link: /use-cases/
+        - key: swiss_market
+          link: /swiss-market/
+          localized: false
+        - key: stay_updated
+          link: /stay-updated/
+
+- key: docs
+  link: /docs/
+  localized: false
+  highlight: true

@@ -1,0 +1,60 @@
+---
+import { LOCALES, routes, type Locale, type RouteId } from '../i18n/routes';
+import { dictionaries } from '../i18n';
+import { FLAGS, SWITCHER_ARIA } from '../i18n/ui';
+
+interface Props {
+  lang: Locale;
+  ref?: RouteId;
+  alternates?: Partial<Record<Locale, string>>;
+}
+
+const { lang, ref, alternates } = Astro.props;
+const currentName = dictionaries[lang].lang_name;
+const aria = SWITCHER_ARIA[lang].replace('{name}', currentName);
+
+// Prefer explicit alternates (posts/staff/component pages); otherwise use the
+// legacy route table. Only locales with a real equivalent page are listed.
+const sources = alternates ?? (ref ? routes[ref] : undefined) ?? {};
+
+const items = LOCALES.flatMap((target) => {
+  const href = sources[target];
+  if (!href) return [];
+  return [{
+    lang: target,
+    name: dictionaries[target].lang_name,
+    flag: FLAGS[target],
+    href,
+  }];
+});
+---
+
+{items.length > 1 && (
+  <div class="lang-switch" data-lang-toggle>
+    <button
+      type="button"
+      class="lang-switch__trigger"
+      aria-haspopup="true"
+      aria-expanded="false"
+      aria-controls="lang-switch-menu"
+      aria-label={aria}
+    >
+      <span aria-hidden="true">{FLAGS[lang]}</span>
+    </button>
+    <div class="lang-switch__menu" id="lang-switch-menu">
+      {items.map((item) => (
+        <a
+          class:list={['lang-option', { 'is-current': item.lang === lang }]}
+          href={item.href}
+          hreflang={item.lang}
+          lang={item.lang}
+          data-lang-option
+          aria-current={item.lang === lang ? 'true' : undefined}
+        >
+          <span aria-hidden="true">{item.flag}</span>
+          <span>{item.name}</span>
+        </a>
+      ))}
+    </div>
+  </div>
+)}

@@ -1,0 +1,19 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import type { Locale } from '../../i18n/routes';
+
+interface Props {
+  lang: Locale;
+  url: string;
+}
+
+const { url } = Astro.props;
+const pages = JSON.parse(
+  fs.readFileSync(path.join(process.cwd(), 'src', 'data', 'app-pages.json'), 'utf8')
+) as Array<{ url: string; body: string }>;
+const page = pages.find((candidate) => candidate.url === url);
+if (!page) throw new Error(`Missing app page body for ${url}`);
+---
+
+<Fragment set:html={page.body} />

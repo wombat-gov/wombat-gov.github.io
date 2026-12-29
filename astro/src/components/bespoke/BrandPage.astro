@@ -1,0 +1,385 @@
+---
+import type { Locale } from '../../i18n/routes';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const de = lang === 'de';
+
+const copy = de
+  ? {
+      title: 'Die Wombat-Marke',
+      lead: 'Ein Wombat, ein Bauhelm, acht Säulen. Das ist das visuelle System hinter Wombat: ein Vektor-Maskottchen, das erklärt, ein einfarbiges Icon-Set für das Framework und ein Terminal, das alles ehrlich hält. Alles auf dieser Seite ist herunterladbar.',
+      kit: 'Brand-Kit herunterladen',
+      room: 'Kontrollraum besuchen',
+      roomHref: '/de/wombat/',
+      heroAlt: 'Wombat-Maskottchen mit gelbem Bauhelm',
+      mascotTitle: 'Ein Maskottchen mit einem Job.',
+      mascotLead: 'Der Wombat trägt einen Bauhelm, weil es um Fundamente geht: Kontrollen, Evidenz, Exit-Strategien. Der Kopf ist die Marke. Die sechs Gesichter decken die Tonlage ab — nutze sie, um einen Satz zu klären, nie als Dekoration.',
+      downloadSvg: 'SVG herunterladen',
+      mascots: [
+        ['Ruhig', 'Der Standard. Freundlich, nicht albern.', 'Wombat-Maskottchen, ruhiger Ausdruck', 'wombat-idle'],
+        ['Graben', 'Kontrollen, Evidenz und alles, was vergraben ist.', 'Wombat-Maskottchen, grabender Ausdruck', 'wombat-digging'],
+        ['Alarm', 'Risiken und Blocker. Nie ein generischer Fehler.', 'Wombat-Maskottchen, alarmierter Ausdruck', 'wombat-alert'],
+        ['Feiern', 'Releases, Beiträge und der 8/8-Moment.', 'Wombat-Maskottchen, feiernder Ausdruck', 'wombat-celebrate'],
+        ['Nachdenken', 'Architektur-Reviews und offene Fragen.', 'Wombat-Maskottchen, nachdenklicher Ausdruck', 'wombat-thinking'],
+        ['Müde', 'Idle-Workloads, ruhige Wochen, geplante Wartung.', 'Wombat-Maskottchen, müder Ausdruck', 'wombat-sleepy'],
+      ],
+      fullTitle: 'Der ganze Wombat, sechs Varianten.',
+      fullLead: 'Der Kopf ist die Marke; der Körper ist der Charakter. Diese gemalten PNGs teilen denselben Kontrollraum-Hintergrund — zeigen, graben, erklären, feiern, ohne den Stil zu wechseln.',
+      downloadPng: 'PNG herunterladen',
+      full: [
+        ['Stand', 'Die neutrale Basis. Für Sätze, die selbst die Arbeit machen.', 'Wombat-Maskottchen, Pose stand, ganzkörperlich mit Hintergrund', 'wombat-stand'],
+        ['Winken', 'Begrüßung, Dank, erster Beitrag.', 'Wombat-Maskottchen, Pose winken, ganzkörperlich mit Hintergrund', 'wombat-wave'],
+        ['Präsentieren', 'Zeig auf das Diagramm. Der Wombat übernimmt das Zeigen.', 'Wombat-Maskottchen, Pose präsentieren, ganzkörperlich mit Hintergrund', 'wombat-present'],
+        ['Graben', 'Kontrollen, Evidenz und alles, was in Slide-Decks vergraben wird.', 'Wombat-Maskottchen, Pose graben, ganzkörperlich mit Hintergrund', 'wombat-dig'],
+        ['Feiern', 'Releases, Beiträge, 8/8.', 'Wombat-Maskottchen, Pose feiern, ganzkörperlich mit Hintergrund', 'wombat-celebrate'],
+        ['Nachdenken', 'Architektur-Reviews und unbequeme Fragen.', 'Wombat-Maskottchen, Pose nachdenken, ganzkörperlich mit Hintergrund', 'wombat-think'],
+      ],
+      fullNote: 'Full-body PNGs, 928×1152, with the control-room backdrop included. WebP variants are used on this page.',
+      pillarsTitle: 'Acht Säulen, acht Icons.',
+      pillarsLead: 'Eine Form pro Säule, auf einem 24×24-Raster mit 1,75er Strich, damit sie neben Lucide-Icons bestehen. Sie erben <code>currentColor</code> — eine Datei funktioniert in Light und Dark. Kein Maskottchen im Icon: Das Framework bekommt seine eigene Sprache.',
+      pillars: [
+        ['security', 'Sicherheit', 'WAF-SEC'],
+        ['cost-optimization', 'Kostenoptimierung', 'WAF-COST'],
+        ['performance-efficiency', 'Leistungseffizienz', 'WAF-PERF'],
+        ['reliability', 'Zuverlässigkeit', 'WAF-REL'],
+        ['operational-excellence', 'Operative Exzellenz', 'WAF-OPS'],
+        ['sustainability', 'Nachhaltigkeit', 'WAF-SUS'],
+        ['sovereign', 'Souverän', 'WAF-SOV'],
+        ['agentic', 'Agentisch', 'WAF-AGN'],
+      ],
+      pillarAria: (name: string) => `Das Icon der Säule ${name} herunterladen (SVG)`,
+      live: 'Live-Beispiele: die <a href="/de/saeulen/">8 Säulen</a> und der <a href="/de/wombat/">Kontrollraum</a>.',
+      colorTitle: 'Farbe mit einer Aufgabe.',
+      colorLead: 'Die Produkt-UI reagiert auf das Theme und bleibt bei einem Akzent. Das Maskottchen hat seine eigene wärmere Palette — der Bauhelm ist die Konstante. Klicke auf ein Feld, um den Hex-Wert zu kopieren.',
+      colors: [
+        ['#8B5A3C', 'Wombat-Fell', 'Charakter', 'Hex-Wert für Wombat-Fell kopieren, 8B5A3C'],
+        ['#FFCF63', 'Bauhelm-Gelb', 'Markenkonstante', 'Hex-Wert für Bauhelm-Gelb kopieren, FFCF63'],
+        ['#0B1220', 'Kontrollraum-Dunkel', 'Avatar, Terminal', 'Hex-Wert für Kontrollraum-Dunkel kopieren, 0B1220'],
+        ['#0094FF', 'Markenblau', 'Der eine UI-Akzent', 'Hex-Wert für Markenblau kopieren, 0094FF'],
+        ['#7C3AED', 'Agentic-Violett', 'Reserviert für Agentic', 'Hex-Wert für Agentic-Violett kopieren, 7C3AED'],
+        ['#8DF5B5', 'Terminal-Grün', 'Nur Konsole', 'Hex-Wert für Terminal-Grün kopieren, 8DF5B5'],
+      ],
+      typeTitle: 'Drei Stimmen.',
+      typeLead: 'League Spartan trägt die Headline. Plus Jakarta Sans trägt den Satz. Monospace trägt das Terminal und alles, was nach Evidenz aussehen soll.',
+      type: [
+        ['Display', 'Tiefer graben.', 'League Spartan · 600', 'display'],
+        ['Text', 'Offen, forkbar, zitierbar.', 'Plus Jakarta Sans · 400–600', 'body'],
+        ['Mono', 'wombat@bau:~$ help', 'System-Monospace', 'mono'],
+      ],
+      rulesTitle: 'Die Regeln, die wir wirklich halten.',
+      rulesLead: 'Ein Maskottchen verdient seinen Platz, indem es nützlich ist. Das sind die Linien, die wir nicht überschreiten.',
+      doTitle: 'Do',
+      dontTitle: "Don't",
+      doRules: [
+        'Gib dem Maskottchen eine Aufgabe: Es zeigt auf das, was der Leser sehen soll.',
+        'Bauhelm bleibt gelb, Kontur bleibt dunkel. Der Helm ist die Konstante.',
+        'Stimme den Ausdruck auf den Satz ab — ruhig für Ruhe, Alarm für Risiko.',
+        'Lass eine Helmbreite Freiraum um den Kopf.',
+        'Nutze die Säulen-Icons für Framework-Konzepte; sie sind für 24 px gezeichnet.',
+      ],
+      dontRules: [
+        'Nicht umfärben, verzerren, drehen oder beschneiden.',
+        'Keinen Anzug. Der Wombat ist Bauarbeiter.',
+        'Nicht als Aufzählungspunkt oder Ladespinner — dafür sind die Icons da.',
+        'Den Kopf nicht auf unruhige Artwork ohne feste Fläche setzen.',
+        'Bauhelm-Gelb nicht für Buttons. Das ist Markenblaus Job.',
+      ],
+      ogTitle: 'Social Cards, die wie das Produkt aussehen.',
+      ogLead: 'Jede Säule bekommt eine generierte 1200×630-Karte: Säulen-Icon, Code, Terminal-Palette und derselbe Bauhelm. Die Säulen-Seiten verweisen mit ihrem <code>image:</code>-Front-Matter auf diese Dateien — ein geteilter Link sieht aus, als käme er aus demselben Raum.',
+      og: [
+        ['security-de', 'Open-Graph-Karte für die Säule Sicherheit'],
+        ['sovereign-de', 'Open-Graph-Karte für die Säule Souverän'],
+        ['agentic-de', 'Open-Graph-Karte für die Säule Agentisch'],
+      ],
+      ogNote: 'Generiert mit demselben Template wie der Rest der Site; siehe <code>scripts/generate-og.mjs</code> im Repository.',
+      takeTitle: 'Nimm es mit.',
+      takeLead: 'Das komplette Set, plus der Avatar für die Orte, an denen nur ein Quadrat passt.',
+      kitTitle: 'Wombat-Brand-Kit',
+      kitMeta: 'Sechs Maskottchen-Ausdrücke, sechs Ganzkörper-PNG-Illustrationen, der Avatar, die acht Säulen-Icons und eine kurze Usage-README.',
+      kitFile: 'ZIP · wombat-brand-kit.zip',
+      avatarTitle: 'Maskottchen-Avatar',
+      avatarMeta: 'Der Kopf mit Bauhelm auf dunkler Scheibe, für GitHub-Organisationen, Slack und Konferenz-Badges.',
+      avatarFile: 'SVG · wombat-avatar.svg',
+      note: 'Brand-Assets sind für Community, Presse und Projektnutzung. Bauhelm gelb lassen, die Marke nicht verzerren und keine Unterstützung suggerieren, die das Projekt nicht ausgesprochen hat. Fragen? <a href="/de/governance-community/">Sprich mit der Community.</a>',
+    }
+  : {
+      title: 'The Wombat brand',
+      lead: 'One wombat, one hard hat, eight pillars. This is the visual system behind Wombat: a vector mascot that explains, a monochrome icon set for the framework, and a terminal that keeps the whole thing honest. Everything on this page is downloadable.',
+      kit: 'Download brand kit',
+      room: 'Visit the control room',
+      roomHref: '/wombat/',
+      heroAlt: 'Wombat mascot in a yellow hard hat',
+      mascotTitle: 'A mascot with a job.',
+      mascotLead: 'The wombat wears a hard hat because the work is foundations: controls, evidence, exit strategies. The head is the mark. The six expressions cover the tone of voice — use them to clarify a sentence, never as decoration.',
+      downloadSvg: 'Download SVG',
+      mascots: [
+        ['Idle', 'The default. Friendly, not goofy.', 'Wombat mascot, idle expression', 'wombat-idle'],
+        ['Digging', 'Controls, evidence, and finding what is buried.', 'Wombat mascot, digging expression', 'wombat-digging'],
+        ['Alert', 'Risks and blockers. Never a generic error.', 'Wombat mascot, alert expression', 'wombat-alert'],
+        ['Celebrate', 'Releases, contributions, and the 8/8 moment.', 'Wombat mascot, celebrating expression', 'wombat-celebrate'],
+        ['Thinking', 'Architecture reviews and open questions.', 'Wombat mascot, thinking expression', 'wombat-thinking'],
+        ['Sleepy', 'Idle workloads, quiet weeks, scheduled maintenance.', 'Wombat mascot, sleepy expression', 'wombat-sleepy'],
+      ],
+      fullTitle: 'The whole wombat, six ways.',
+      fullLead: 'The head is the mark; the body is the character. These painterly PNGs carry the same control-room backdrop, so the wombat can point, dig, explain or celebrate without changing style.',
+      downloadPng: 'Download PNG',
+      full: [
+        ['Stand', 'The neutral base. Use it when the words do the work.', 'Wombat mascot, stand pose, full body with background', 'wombat-stand'],
+        ['Wave', 'A greeting, a thank-you, a first contribution.', 'Wombat mascot, wave pose, full body with background', 'wombat-wave'],
+        ['Present', 'Point at the diagram. Let the wombat do the pointing.', 'Wombat mascot, present pose, full body with background', 'wombat-present'],
+        ['Dig', 'Controls, evidence, and the things people bury in slide decks.', 'Wombat mascot, dig pose, full body with background', 'wombat-dig'],
+        ['Celebrate', 'Releases, contributions, 8/8.', 'Wombat mascot, celebrate pose, full body with background', 'wombat-celebrate'],
+        ['Think', 'Architecture reviews and uncomfortable questions.', 'Wombat mascot, think pose, full body with background', 'wombat-think'],
+      ],
+      fullNote: 'Full-body PNGs, 928×1152, with the control-room backdrop included. WebP variants are used on this page.',
+      pillarsTitle: 'Eight pillars, eight icons.',
+      pillarsLead: 'One shape per pillar, drawn on a 24×24 grid with a 1.75 stroke so they sit next to Lucide icons without arguing. They inherit <code>currentColor</code>, which means one file works in light and dark mode. No mascot inside the icon — the framework gets its own language.',
+      pillars: [
+        ['security', 'Security', 'WAF-SEC'],
+        ['cost-optimization', 'Cost Optimization', 'WAF-COST'],
+        ['performance-efficiency', 'Performance Efficiency', 'WAF-PERF'],
+        ['reliability', 'Reliability', 'WAF-REL'],
+        ['operational-excellence', 'Operational Excellence', 'WAF-OPS'],
+        ['sustainability', 'Sustainability', 'WAF-SUS'],
+        ['sovereign', 'Sovereign', 'WAF-SOV'],
+        ['agentic', 'Agentic', 'WAF-AGN'],
+      ],
+      pillarAria: (name: string) => `Download the ${name} pillar icon (SVG)`,
+      live: 'Live examples: the <a href="/saeulen/">8 pillars page</a> and the <a href="/wombat/">control room</a>.',
+      colorTitle: 'Color with a job.',
+      colorLead: 'The product UI is theme-reactive and keeps to one accent. The mascot has its own warmer palette — the hard hat is the constant. Click a swatch to copy its hex value.',
+      colors: [
+        ['#8B5A3C', 'Wombat fur', 'Character', 'Copy the Wombat fur hex value, 8B5A3C'],
+        ['#FFCF63', 'Hard-hat yellow', 'Brand constant', 'Copy the Hard-hat yellow hex value, FFCF63'],
+        ['#0B1220', 'Control-room dark', 'Avatar, terminal chrome', 'Copy the Control-room dark hex value, 0B1220'],
+        ['#0094FF', 'Brand blue', 'The one UI accent', 'Copy the Brand blue hex value, 0094FF'],
+        ['#7C3AED', 'Agentic purple', 'Reserved for Agentic', 'Copy the Agentic purple hex value, 7C3AED'],
+        ['#8DF5B5', 'Terminal green', 'Console only', 'Copy the Terminal green hex value, 8DF5B5'],
+      ],
+      typeTitle: 'Three voices.',
+      typeLead: 'League Spartan carries the headline. Plus Jakarta Sans carries the sentence. Monospace carries the terminal and anything that should feel like evidence.',
+      type: [
+        ['Display', 'Burrow deeper.', 'League Spartan · 600', 'display'],
+        ['Body', 'Open, forkable, citable.', 'Plus Jakarta Sans · 400–600', 'body'],
+        ['Mono', 'wombat@burrow:~$ help', 'System monospace', 'mono'],
+      ],
+      rulesTitle: 'The rules we actually keep.',
+      rulesLead: 'A mascot earns its place by being useful. These are the lines we do not cross.',
+      doTitle: 'Do',
+      dontTitle: "Don't",
+      doRules: [
+        'Give the mascot a job: let it point at the thing the reader should look at.',
+        'Keep the hard hat yellow and the outline dark. The hat is the constant.',
+        'Match the expression to the sentence — idle for calm, alert for risk.',
+        'Leave one brim-height of clear space around the head.',
+        'Use the pillar icons for framework concepts; they are drawn to work at 24px.',
+      ],
+      dontRules: [
+        'Recolor, stretch, rotate or crop the mark.',
+        'Put the wombat in a suit. It is a builder.',
+        'Use the mascot as a bullet or a loading spinner — that is what the icons are for.',
+        'Place the head on busy artwork without a solid surface behind it.',
+        'Use hard-hat yellow for buttons. That is brand blue\'s job.',
+      ],
+      ogTitle: 'Social cards that look like the product.',
+      ogLead: 'Every pillar gets a generated 1200×630 card: the pillar icon, its code, the terminal palette and the same hard hat. Pillar pages point their <code>image:</code> front matter at these files, so a shared link looks like it came from the same room.',
+      og: [
+        ['security', 'Open graph card for the Security pillar'],
+        ['sovereign', 'Open graph card for the Sovereign pillar'],
+        ['agentic', 'Open graph card for the Agentic pillar'],
+      ],
+      ogNote: 'Generated with the same template as the rest of the site; see <code>scripts/generate-og.mjs</code> in the repository.',
+      takeTitle: 'Take it with you.',
+      takeLead: 'The full set, plus the avatar for the places where a square is all you get.',
+      kitTitle: 'Wombat brand kit',
+      kitMeta: 'Six mascot expressions, six full-body PNG illustrations, the avatar, the eight pillar icons and a short usage README.',
+      kitFile: 'ZIP · wombat-brand-kit.zip',
+      avatarTitle: 'Mascot avatar',
+      avatarMeta: 'The hard-hat head on a dark disc, for GitHub organisations, Slack and conference badges.',
+      avatarFile: 'SVG · wombat-avatar.svg',
+      note: 'Brand assets are for community, press and project use. Keep the hard hat yellow, don\'t stretch the mark, and don\'t use it to imply endorsement of something the project has not endorsed. Questions? <a href="/governance-community/">Talk to the community.</a>',
+    };
+---
+
+<div class="brand-page">
+  <section class="brand-hero">
+    <div class="dl-wrap brand-hero__inner">
+      <div>
+        <h1 class="brand-hero__title">{copy.title}</h1>
+        <p class="brand-hero__lead">{copy.lead}</p>
+        <div class="brand-hero__actions">
+          <a class="dl-btn dl-btn--primary" href="/downloads/wombat-brand-kit.zip" download>{copy.kit}</a>
+          <a class="dl-btn dl-btn--line" href={copy.roomHref}>{copy.room}</a>
+        </div>
+      </div>
+      <figure class="brand-hero__art">
+        <img src="/images/brand/mascot/wombat-idle.svg" alt={copy.heroAlt} width="240" height="240" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="brand-section">
+    <div class="dl-wrap">
+      <h2 class="brand-section__title">{copy.mascotTitle}</h2>
+      <p class="brand-section__lead">{copy.mascotLead}</p>
+
+      <div class="brand-mascots">
+        {copy.mascots.map(([name, text, alt, file]) => (
+          <figure class="brand-mascot">
+            <div class="brand-mascot__art"><img src={`/images/brand/mascot/${file}.svg`} alt={alt} width="240" height="240" loading="lazy" /></div>
+            <figcaption class="brand-mascot__body">
+              <h3 class="brand-mascot__name">{name}</h3>
+              <p class="brand-mascot__text">{text}</p>
+              <a class="brand-mascot__link" href={`/images/brand/mascot/${file}.svg`} download>{copy.downloadSvg}</a>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="brand-section brand-section--alt">
+    <div class="dl-wrap">
+      <h2 class="brand-section__title">{copy.fullTitle}</h2>
+      <p class="brand-section__lead">{copy.fullLead}</p>
+
+      <div class="brand-mascots">
+        {copy.full.map(([name, text, alt, file]) => (
+          <figure class="brand-mascot">
+            <div class="brand-mascot__art brand-mascot__art--full">
+              <picture>
+                <source
+                  type="image/webp"
+                  srcset={`/images/brand/mascot/full/${file}-480.webp 480w, /images/brand/mascot/full/${file}-720.webp 720w, /images/brand/mascot/full/${file}-928.webp 928w`}
+                  sizes="(max-width: 560px) 45vw, (max-width: 1000px) 45vw, 300px"
+                />
+                <img src={`/images/brand/mascot/full/${file}.png`} alt={alt} width="928" height="1152" loading="lazy" />
+              </picture>
+            </div>
+            <figcaption class="brand-mascot__body">
+              <h3 class="brand-mascot__name">{name}</h3>
+              <p class="brand-mascot__text">{text}</p>
+              <a class="brand-mascot__link" href={`/images/brand/mascot/full/${file}.png`} download>{copy.downloadPng}</a>
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+      <p class="brand-note">{copy.fullNote}</p>
+    </div>
+  </section>
+
+  <section class="brand-section">
+    <div class="dl-wrap">
+      <h2 class="brand-section__title">{copy.pillarsTitle}</h2>
+      <p class="brand-section__lead" set:html={copy.pillarsLead} />
+
+      <div class="brand-pillars">
+        {copy.pillars.map(([slug, name, code]) => (
+          <a class="brand-pillar" href={`/images/brand/pillars/${slug}.svg`} download aria-label={copy.pillarAria(name)}>
+            <span class="brand-icon" style={`--brand-icon: url('/images/brand/pillars/${slug}.svg');`} aria-hidden="true"></span>
+            <span class="brand-pillar__name">{name}</span>
+            <span class="brand-pillar__code">{code}</span>
+            <span class="brand-pillar__dl">SVG ↓</span>
+          </a>
+        ))}
+      </div>
+      <p class="brand-note" set:html={copy.live} />
+    </div>
+  </section>
+
+  <section class="brand-section brand-section--alt">
+    <div class="dl-wrap">
+      <h2 class="brand-section__title">{copy.colorTitle}</h2>
+      <p class="brand-section__lead">{copy.colorLead}</p>
+
+      <div class="brand-colors">
+        {copy.colors.map(([hex, name, hint, aria]) => (
+          <button class="brand-swatch" type="button" data-copy={hex} style={`--swatch: ${hex}`} aria-label={aria}>
+            <span class="brand-swatch__chip" aria-hidden="true"></span>
+            <span>
+              <span class="brand-swatch__name">{name}</span>
+              <span class="brand-swatch__hex">{hex}</span>
+              <span class="brand-swatch__hint">{hint}</span>
+            </span>
+          </button>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="brand-section">
+    <div class="dl-wrap">
+      <h2 class="brand-section__title">{copy.typeTitle}</h2>
+      <p class="brand-section__lead">{copy.typeLead}</p>
+
+      <div class="brand-type">
+        {copy.type.map(([label, sample, meta, kind]) => (
+          <div class="brand-type__row">
+            <span class="brand-type__label">{label}</span>
+            <span class={`brand-type__sample brand-type__sample--${kind}`}>{sample}</span>
+            <span class="brand-type__meta">{meta}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="brand-section brand-section--alt">
+    <div class="dl-wrap">
+      <h2 class="brand-section__title">{copy.rulesTitle}</h2>
+      <p class="brand-section__lead">{copy.rulesLead}</p>
+
+      <div class="brand-rules">
+        <div class="brand-rule brand-rule--do">
+          <h3 class="brand-rule__title">{copy.doTitle}</h3>
+          <ul>{copy.doRules.map((rule) => <li>{rule}</li>)}</ul>
+        </div>
+        <div class="brand-rule brand-rule--dont">
+          <h3 class="brand-rule__title">{copy.dontTitle}</h3>
+          <ul>{copy.dontRules.map((rule) => <li>{rule}</li>)}</ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="brand-section">
+    <div class="dl-wrap">
+      <h2 class="brand-section__title">{copy.ogTitle}</h2>
+      <p class="brand-section__lead" set:html={copy.ogLead} />
+
+      <div class="brand-og">
+        {copy.og.map(([file, alt]) => (
+          <a href={`/images/og/pillars/${file}.png`}><img src={`/images/og/pillars/${file}.png`} alt={alt} width="1200" height="630" loading="lazy" /></a>
+        ))}
+      </div>
+      <p class="brand-note" set:html={copy.ogNote} />
+    </div>
+  </section>
+
+  <section class="brand-section brand-section--alt">
+    <div class="dl-wrap">
+      <h2 class="brand-section__title">{copy.takeTitle}</h2>
+      <p class="brand-section__lead">{copy.takeLead}</p>
+
+      <div class="brand-downloads">
+        <a class="brand-download-card" href="/downloads/wombat-brand-kit.zip" download>
+          <span class="brand-download-card__title">{copy.kitTitle}</span>
+          <span class="brand-download-card__meta">{copy.kitMeta}</span>
+          <span class="brand-download-card__file">{copy.kitFile}</span>
+        </a>
+        <a class="brand-download-card" href="/images/brand/mascot/wombat-avatar.svg" download>
+          <span class="brand-download-card__title">{copy.avatarTitle}</span>
+          <span class="brand-download-card__meta">{copy.avatarMeta}</span>
+          <span class="brand-download-card__file">{copy.avatarFile}</span>
+        </a>
+      </div>
+
+      <p class="brand-note" set:html={copy.note} />
+    </div>
+  </section>
+</div>
+<script is:inline src="/assets/js/brand-page.js" defer></script>

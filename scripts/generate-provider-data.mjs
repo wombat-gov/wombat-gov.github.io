@@ -18,8 +18,8 @@ import process from 'node:process'
 import { load as yamlLoad } from 'js-yaml'
 
 const ROOT = process.cwd()
-const DATA = path.join(ROOT, '_data')
-const OUT = path.join(ROOT, 'assets', 'data')
+const DATA = path.join(ROOT, 'astro/content-source/data')
+const OUT = path.join(ROOT, 'astro/public/assets/data')
 
 const cloudsFile = path.join(DATA, 'clouds.yml')
 const regionsFile = path.join(DATA, 'cloud_regions.yml')

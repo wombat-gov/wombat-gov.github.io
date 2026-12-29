@@ -1,0 +1,128 @@
+---
+import type { Locale } from '../../i18n/routes';
+import newsletter from '../../data/newsletter.json';
+import HubReveal from '../hub/HubReveal.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const de = lang === 'de';
+const nl = newsletter as {
+  enabled: boolean;
+  button_label?: string;
+  form_action?: string;
+  email_field?: string;
+  providers?: Record<string, unknown>;
+};
+
+const copy = de
+  ? {
+      title: 'Aus dem Bau.',
+      lead: 'Ein kurzer, gelegentlicher Brief darüber, was die Wombat-Community baut: Framework-Änderungen, offene RFCs, neue Artikel und die Menschen, die daran arbeiten.',
+      what: 'Was im Postfach landet.',
+      items: [
+        ['Framework- und WOMBATpass-Änderungen', ' — Releases und Control-Updates, die wichtig sind, mit Links zum Changelog.'],
+        ['Offene RFCs und Entscheidungen', ' — was diskutiert wird, was entschieden wurde und wo du kommentieren kannst.'],
+        ['Artikel und Erfahrungsberichte', ' — praktische Cloud-Architektur aus der Community.'],
+        ['Community-Arbeit', ' — Mitwirkenden-Ränge, Talks, Workshops und kommende Sessions.'],
+      ],
+      note: 'Keine Tracking-Pixel. Keine Verkaufsstrecke. Das Archiv bleibt öffentlich, damit du alles vor dem Abonnieren lesen kannst.',
+      subscribe: 'Abonnieren',
+      signupLead: 'Eine kurze E-Mail, wenn es etwas zu sagen gibt. Abmelden ist jederzeit möglich.',
+      email: 'E-Mail-Adresse',
+      placeholder: 'du@example.com',
+      button: 'Abonnieren',
+      formNote: 'Das Formular sendet direkt an den konfigurierten Anbieter. Wombat speichert auf dieser Seite keine Adressen.',
+      soon: 'Anmeldung öffnet bald.',
+      archive: 'Archiv.',
+      archiveLead: 'Jede Ausgabe bleibt hier lesbar. Kein Konto, keine Bezahlschranke.',
+      empty: 'Noch keine Ausgaben veröffentlicht. Die erste Ausgabe wird vorbereitet.',
+      issue: 'Ausgabe',
+    }
+  : {
+      title: 'From the Burrow.',
+      lead: 'A short, occasional letter about what the Wombat community is building: framework changes, open RFCs, new articles, and the people doing the work.',
+      what: 'What lands in your inbox.',
+      items: [
+        ['Framework and WOMBATpass changes', ' — the releases and control updates worth knowing about, with links to the changelog.'],
+        ['Open RFCs and decisions', ' — what is being discussed, what was decided, and where to comment.'],
+        ['Articles and experience reports', ' — practical cloud architecture writing from the community.'],
+        ['Community work', ' — contributor ranks, talks, workshops and the sessions coming up.'],
+      ],
+      note: 'No tracking pixels. No sales sequence. The archive stays public, so you can read everything before subscribing.',
+      subscribe: 'Subscribe',
+      signupLead: 'One short email when there is something worth saying. You can unsubscribe at any time.',
+      email: 'Email address',
+      placeholder: 'you@example.com',
+      button: 'Subscribe',
+      formNote: 'The form posts directly to the configured provider. Wombat does not store addresses on this site.',
+      soon: 'Signup opening soon.',
+      archive: 'Archive.',
+      archiveLead: 'Every issue stays readable here. No account, no paywall.',
+      empty: 'No issues published yet. The first issue is being prepared.',
+      issue: 'Issue',
+    };
+---
+
+<div class="nl-page">
+  <section class="nl-hero">
+    <div class="dl-wrap">
+      <h1 class="nl-hero__title dl-rise">{copy.title}</h1>
+      <p class="nl-hero__lead dl-rise dl-d1">{copy.lead}</p>
+    </div>
+  </section>
+
+  <section class="nl-section">
+    <div class="dl-wrap">
+      <div class="nl-layout">
+        <div class="dl-rise">
+          <h2 class="dl-heading">{copy.what}</h2>
+          <ul class="nl-list">
+            {copy.items.map(([strong, text]) => (
+              <li><strong>{strong}</strong>{text}</li>
+            ))}
+          </ul>
+          <p class="nl-note">{copy.note}</p>
+        </div>
+
+        <aside class="nl-signup dl-rise dl-d1" aria-labelledby="nl-signup-title">
+          <h2 class="nl-signup__title" id="nl-signup-title">{copy.subscribe}</h2>
+          {nl.enabled && nl.form_action ? (
+            <>
+              <p class="nl-signup__lead">{copy.signupLead}</p>
+              <form class="nl-signup__form" action={nl.form_action} method="post" target="_blank">
+                <label class="nl-signup__label" for="nl-email">{copy.email}</label>
+                <input
+                  class="nl-input"
+                  id="nl-email"
+                  type="email"
+                  name={nl.email_field ?? 'email'}
+                  required
+                  autocomplete="email"
+                  placeholder={copy.placeholder}
+                />
+                <button class="dl-btn dl-btn--primary" type="submit">{nl.button_label ?? copy.button}</button>
+              </form>
+              <p class="nl-signup__note">{copy.formNote}</p>
+            </>
+          ) : (
+            <p class="nl-signup__soon">{copy.soon}</p>
+          )}
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <section class="nl-section nl-section--alt">
+    <div class="dl-wrap">
+      <div class="dl-rise">
+        <h2 class="dl-heading">{copy.archive}</h2>
+        <p class="dl-lead">{copy.archiveLead}</p>
+      </div>
+      <p class="nl-empty">{copy.empty}</p>
+    </div>
+  </section>
+</div>
+<HubReveal />

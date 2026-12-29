@@ -1,211 +1,71 @@
-# Wombat Website - Quick Start Setup
-
-This guide will help you set up the Wombat website development environment on your local machine.
+# Wombat Website — Quick Start
 
 ## Prerequisites
 
-Ensure you have the following installed:
+- **Node.js 20+** (Node 24 recommended)
+- **Task** (optional, for `task` commands)
+- **Git**
 
-- **Ruby 4.0+** (for Jekyll)
-- **Node.js 20+** (for Antora)
-- **Task** (go-task for build automation)
-- **Git** (for version control)
+Ruby/Jekyll is no longer required. Documentation builds use Antora via Node.
 
-### Installing Prerequisites
-
-**macOS (using Homebrew):**
-```bash
-brew install ruby node go-task
-```
-
-**Linux (Ubuntu/Debian):**
-```bash
-# Ruby
-sudo apt-get install ruby-full
-
-# Node.js (via NodeSource)
-curl -fsSL https://deb.nodesource.com/setup_20.x | sudo -E bash -
-sudo apt-get install -y nodejs
-
-# Task
-sh -c "$(curl --location https://taskfile.dev/install.sh)" -- -d -b /usr/local/bin
-```
-
-**Windows:**
-```powershell
-# Using Chocolatey
-choco install ruby nodejs-lts golang-task
-
-# Or using Scoop
-scoop install ruby nodejs-lts task
-```
-
-## Repository Setup
-
-### Standard Setup (Recommended)
-
-Clone both repositories as sibling directories:
+## Install
 
 ```bash
-# Create a parent directory for both repos
-mkdir waf2p-development
-cd waf2p-development
-
-# Clone the website repository
 git clone https://github.com/WAF2p/waf2p.github.io.git
-
-# Clone the framework repository (documentation source)
-git clone https://github.com/WAF2p/framework.git
-
-# Your directory structure should now look like:
-# waf2p-development/
-# ├── waf2p.github.io/    # Website repository
-# └── framework/           # Framework repository
-```
-
-### Custom Setup
-
-If you prefer a different directory structure, set the `LOCAL_FRAMEWORK_PATH` environment variable:
-
-```bash
-# Set for current session
-export LOCAL_FRAMEWORK_PATH=/your/custom/path/to/framework
-
-# Or add to your shell configuration (~/.bashrc, ~/.zshrc, etc.)
-echo 'export LOCAL_FRAMEWORK_PATH=/your/custom/path/to/framework' >> ~/.zshrc
-source ~/.zshrc
-```
-
-## Installation
-
-Navigate to the website repository and install dependencies:
-
-```bash
 cd waf2p.github.io
-task deps:install
+npm ci
+npm --prefix astro ci
 ```
 
-This will install:
-- Ruby gems (Jekyll and plugins)
-- Node.js packages (Antora)
-
-## Development Workflow
-
-### Build and Serve Complete Site
-
-Build both Jekyll (marketing pages) and Antora (documentation), then serve locally:
+## Develop
 
 ```bash
-task site:serve
+npm --prefix astro run dev      # http://localhost:4321
 ```
 
-Access the site at:
-- **Marketing pages**: http://localhost:8000/
-- **Documentation**: http://localhost:8000/docs/wafpp/1.1.0/
-
-### Jekyll Only (Marketing Pages)
-
-For faster iteration on marketing pages:
+## Build
 
 ```bash
-task jekyll:serve
+npm --prefix astro run build    # -> astro/dist
 ```
 
-Includes live reload - changes are reflected immediately.
-
-### Documentation Only
-
-Build and serve just the documentation:
+Complete site with docs:
 
 ```bash
-task docs:serve
-```
-
-### Common Commands
-
-```bash
-# Show all available tasks
-task --list
-
-# Clean build artifacts
-task site:clean
-
-# Update dependencies
-task deps:update
-
-# Build without serving
 task site:build
+task site:serve                 # http://localhost:8000/
 ```
 
-## Project Structure
-
-```
-waf2p.github.io/
-├── _config.yml           # Jekyll configuration
-├── _data/                # YAML data files
-├── _includes/            # Reusable HTML components
-├── _layouts/             # Page layouts
-├── _posts/               # Blog posts
-├── _sass/                # SCSS stylesheets
-├── Taskfile.yml          # Build automation
-├── antora-playbook.yml   # Antora production config
-└── antora-playbook-local.yml  # Antora local dev config
-```
-
-## Troubleshooting
-
-### "bundle: command not found"
-
-Ensure Ruby's bin directory is in your PATH:
+Or manually:
 
 ```bash
-# macOS (Homebrew)
-export PATH="/opt/homebrew/opt/ruby/bin:$PATH"
-
-# Linux
-export PATH="$HOME/.local/share/gem/ruby/bin:$PATH"
+npm run astro:build
+npm run docs:build:local        # reads ../framework and ../framework-en
+mkdir -p astro/dist/docs && cp -R _site/docs/. astro/dist/docs/
+python3 -m http.server 8000 -d astro/dist
 ```
 
-### "Framework repository not found"
-
-Ensure the framework repository is cloned in the correct location:
-- Default: `../framework` (sibling directory)
-- Custom: Set `LOCAL_FRAMEWORK_PATH` environment variable
-
-### Port Already in Use
-
-If port 8000 or 4000 is already in use:
+For the production docs build (remote framework branches):
 
 ```bash
-# Find and kill the process
-lsof -ti:8000 | xargs kill -9
-
-# Or use a different port for Jekyll
-bundle exec jekyll serve --port 4001
+npm run docs:build
 ```
 
-### Jekyll Build Errors
-
-Clear the cache and rebuild:
+## Verify
 
 ```bash
-task site:clean
-task site:build
+npm run astro:check
+npm run verify:golden
+SITE_DIR=astro/dist npm run check:links
+SITE_DIR=astro/dist npm run check:html
+npm run astro:smoke             # needs a server on BASE_URL
 ```
 
-## Next Steps
+## Where things live
 
-- Read the full **[README.md](README.md)** for detailed documentation
-- Review **[AGENTS.md](AGENTS.md)** for agentic coding assistant guidelines
-- Check the **[Wombat Framework documentation](https://www.wombat-gov.dev/docs/wafpp/1.1.0/)**
-- Join the Wombat community discussions
-
-## Getting Help
-
-- **Issues**: [GitHub Issues](https://github.com/WAF2p/waf2p.github.io/issues)
-- **Documentation**: [Full README](README.md)
-- **Community**: Visit [www.wombat-gov.dev](https://www.wombat-gov.dev)
-
----
-
-**Happy coding!**
+- `astro/src/` — Astro pages, components, i18n, data
+- `astro/public/` — images, assets, downloads, badges, CNAME, robots
+- `astro/tests/golden/` — frozen Jekyll parity baseline
+- `astro/content-source/data/` — original YAML data sources
+- `docs/` — Antora docs submodule
+- `_site/docs/` — generated Antora output (not committed)

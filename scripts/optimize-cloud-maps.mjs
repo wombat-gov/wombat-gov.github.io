@@ -12,7 +12,7 @@ import path from 'node:path'
 import process from 'node:process'
 
 const ROOT = process.cwd()
-const DIR = path.join(ROOT, 'images/cloud-regions')
+const DIR = path.join(ROOT, 'astro/public/images/cloud-regions')
 
 function roundPathData(svg) {
   return svg.replace(/\bd="([^"]*)"/g, (match, data) => {

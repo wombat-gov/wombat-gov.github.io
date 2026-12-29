@@ -1,0 +1,34 @@
+---
+import type { Locale } from '../../i18n/routes';
+import type { Post } from '../../data/posts';
+import { formatCardDate } from '../../lib/dates';
+
+interface Props {
+  lang: Locale;
+  post: Post;
+}
+
+const { lang, post } = Astro.props;
+const readMore = 'Read more';
+const image = post.image || '/images/wombat-og.png';
+const firstCategory = post.categories[0];
+---
+
+<article class="bpc-card dl-rise">
+  <a class="bpc-card__media" href={post.url}>
+    <img src={image} alt={post.title} loading="lazy" />
+  </a>
+
+  <div class="bpc-card__body">
+    <div class="bpc-card__meta">
+      <span>{formatCardDate(post.date, lang)}</span>
+      {firstCategory && <span>· {firstCategory.replace(/_/g, ' ')}</span>}
+    </div>
+
+    <h3 class="bpc-card__title"><a href={post.url}>{post.title}</a></h3>
+
+    <p class="bpc-card__excerpt">{post.excerpt}</p>
+
+    <a class="bpc-card__link" href={post.url}>{readMore} →</a>
+  </div>
+</article>

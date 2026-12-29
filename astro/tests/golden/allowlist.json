@@ -1,0 +1,13 @@
+{
+  "expectedExtraUrls": [
+    "/de/for/",
+    "/de/for/cisos/",
+    "/de/for/finops/",
+    "/de/for/platform-teams/",
+    "/de/for/sustainability/",
+    "/de/contributors/",
+    "/de/contributors/badge/",
+    "/de/contributors/ranks/"
+  ],
+  "expectedDifferences": {}
+}

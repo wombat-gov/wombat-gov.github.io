@@ -1,0 +1,184 @@
+/* ============================================================
+   Swiss market — homepage section.
+   Scope: pages with <body class="frontpage"> (EN/DE home).
+   The /swiss-market/ and /de/swiss-market/ pages use the shared
+   hub furniture from marketing-hubs.scss.
+   ============================================================ */
+
+.wf6-swiss__kicker {
+  margin: 0 0 18px;
+  font-family: var(--wf6-font-mono);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--wf6-accent);
+}
+
+.wf6-swiss__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: clamp(40px, 5vw, 64px);
+}
+
+.wf6-swiss-card {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(22px, 3vw, 30px);
+  border: 1px solid var(--wf6-border);
+  border-radius: var(--wf6-radius);
+  background: var(--wf6-surface);
+}
+
+.wf6-swiss-card__tag {
+  font-family: var(--wf6-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--wf6-accent);
+}
+
+.wf6-swiss-card__title {
+  margin: 12px 0 10px;
+  font-family: var(--wf6-font-display);
+  font-weight: 500;
+  font-size: 1.5rem;
+  line-height: 1.15;
+  color: var(--wf6-text);
+}
+
+.wf6-swiss-card__text {
+  margin: 0 0 22px;
+  font-size: var(--wf6-size-body);
+  line-height: 1.6;
+  color: var(--wf6-muted);
+}
+
+.wf6-swiss-card__link {
+  margin-top: auto;
+  font-family: var(--wf6-font-body);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  color: var(--wf6-text);
+  text-decoration: none;
+}
+
+.wf6-swiss-card__link:hover {
+  color: var(--wf6-accent);
+}
+
+/* ---------- Next-release panel ---------- */
+
+.wf6-swiss-plan {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: clamp(28px, 4vw, 56px);
+  margin-top: 16px;
+  padding: clamp(28px, 4vw, 48px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: var(--wf6-radius-lg);
+  background: var(--wf6-ink);
+  color: #fff;
+}
+
+.wf6-swiss-plan__badge {
+  display: inline-flex;
+  padding: 6px 12px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.1);
+  font-family: var(--wf6-font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: #fff;
+}
+
+.wf6-swiss-plan__title {
+  margin: 18px 0 0;
+  font-family: var(--wf6-font-display);
+  font-weight: 400;
+  font-size: clamp(1.75rem, 2.6vw, 2.5rem);
+  line-height: 1.05;
+  color: #fff;
+}
+
+.wf6-swiss-plan__lead {
+  margin: 14px 0 0;
+  font-size: var(--wf6-size-body);
+  line-height: 1.6;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.wf6-swiss-plan__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 26px;
+}
+
+.wf6-swiss-plan .wf6-btn--pill {
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+
+.wf6-swiss-plan .wf6-btn--pill .wf6-btn__arrow {
+  border-color: rgba(255, 255, 255, 0.5);
+  color: #fff;
+}
+
+.wf6-swiss-plan .wf6-btn--line {
+  border-color: rgba(255, 255, 255, 0.28);
+  color: #fff;
+}
+
+.wf6-swiss-plan .wf6-btn--line:hover {
+  border-color: #fff;
+}
+
+.wf6-swiss-plan .wf6-btn--pill:hover {
+  background: #fff;
+  border-color: #fff;
+  color: var(--wf6-ink);
+}
+
+.wf6-swiss-plan .wf6-btn--pill:hover .wf6-btn__arrow {
+  border-color: var(--wf6-ink);
+  background: var(--wf6-ink);
+  color: #fff;
+}
+
+.wf6-swiss-plan__list {
+  display: grid;
+  gap: 16px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.wf6-swiss-plan__list li {
+  display: grid;
+  gap: 4px;
+  padding-left: 18px;
+  border-left: 2px solid rgba(255, 255, 255, 0.18);
+}
+
+.wf6-swiss-plan__list strong {
+  font-family: var(--wf6-font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  color: #fff;
+}
+
+.wf6-swiss-plan__list span {
+  font-size: 0.9375rem;
+  line-height: 1.55;
+  color: rgba(255, 255, 255, 0.68);
+}
+
+@media (max-width: 960px) {
+  .wf6-swiss__grid,
+  .wf6-swiss-plan {
+    grid-template-columns: 1fr;
+  }
+}

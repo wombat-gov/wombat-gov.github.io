@@ -1,0 +1,140 @@
+---
+import { routes, type RouteId, type Locale } from '../i18n/routes';
+import { useTranslations } from '../i18n';
+import { isActivePath, labelFor, resolveHref } from '../lib/nav';
+import navigationData from '../data/navigation.json';
+import LangSwitch from './LangSwitch.astro';
+import SlackIcon from './SlackIcon.astro';
+
+interface NavChild {
+  key?: string;
+  name?: string;
+  link?: string;
+  localized?: boolean;
+  group?: string;
+  group_key?: string;
+  items?: NavChild[];
+}
+
+interface NavItem {
+  key?: string;
+  name?: string;
+  link: string;
+  highlight?: boolean;
+  highlight_class?: string;
+  localized?: boolean;
+  children?: NavChild[];
+}
+
+interface Props {
+  lang: Locale;
+  ref?: RouteId;
+  alternates?: Partial<Record<Locale, string>>;
+}
+
+const { lang, ref, alternates } = Astro.props;
+const dict = useTranslations(lang);
+const navigation = navigationData as unknown as NavItem[];
+const pathname = Astro.url.pathname;
+const home = routes.home?.[lang] ?? (lang === 'en' ? '/' : `/${lang}/`);
+
+function isActive(href: string): boolean {
+  return isActivePath(href, pathname, lang);
+}
+
+function label(key: string | undefined, fallback: string | undefined): string {
+  return labelFor(dict, key, fallback);
+}
+
+function slug(value: string): string {
+  return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+}
+
+const brandHome = (dict.common as Record<string, string>).brand_home ?? 'Wombat Home';
+const menuOpen = (dict.common as Record<string, string>).menu_open ?? 'Open menu';
+const mainNavigation = (dict.common as Record<string, string>).main_navigation ?? 'Main navigation';
+const joinSlack = (dict.common as Record<string, string>).join_slack ?? 'Join Wombat Community on Slack';
+const themeToggleLabel = (dict.common as Record<string, string>).theme_toggle ?? 'Toggle theme';
+const slackHref = 'https://join.slack.com/t/waf2p/shared_invite/zt-3rmu39vuf-nESwJheP4WAHxp15gEXgsA';
+---
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="brand" href={home} aria-label={brandHome}>
+      <picture>
+        <source type="image/webp" srcset="/images/wombat-mark-88.webp 1x, /images/wombat-mark-176.webp 2x" />
+        <img src="/images/wombat-mark-176.png" alt="" width="44" height="44" />
+      </picture>
+      <span class="brand__name">Wombat</span>
+    </a>
+
+    <a class="mobile-brand-name" href={home} aria-label={brandHome}>Wombat</a>
+
+    <button type="button" class="burger" id="nav-toggle" aria-label={menuOpen} aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
+
+    <nav class="nav" aria-label={mainNavigation}>
+      <div class="nav-main">
+        {navigation.filter((item) => !item.highlight).map((item) => {
+          const itemHref = resolveHref(item.link, lang, item.localized !== false);
+          const itemLabel = label(item.key, item.name);
+          const active = isActive(itemHref);
+          if (item.children?.length) {
+            const dropdownId = `nav-dropdown-${slug(item.key ?? itemLabel)}`;
+            return (
+              <div class:list={['nav-group', { 'is-active': active }]}>
+                <a class:list={['nav-group-label', { active }]} href={itemHref}>{itemLabel}</a>
+                <button class="nav-group-toggle" type="button" aria-expanded="false" aria-controls={dropdownId}>{itemLabel}</button>
+                <div class="nav-dropdown" id={dropdownId} role="group" aria-label={`${itemLabel} submenu`}>
+                  {item.children.map((child) => {
+                    if (child.group || child.items?.length) {
+                      const groupLabel = label(child.group_key, child.group);
+                      return (
+                        <>
+                          <span class="nav-dropdown__group">{groupLabel}</span>
+                          {(child.items ?? []).map((sub) => {
+                            const href = resolveHref(sub.link, lang, item.localized !== false && sub.localized !== false);
+                            return <a class:list={['nav-dropdown__link', { active: isActive(href) }]} href={href}>{label(sub.key, sub.name)}</a>;
+                          })}
+                        </>
+                      );
+                    }
+                    const href = resolveHref(child.link, lang, item.localized !== false && child.localized !== false);
+                    return <a class:list={['nav-dropdown__link', { active: isActive(href) }]} href={href}>{label(child.key, child.name)}</a>;
+                  })}
+                </div>
+              </div>
+            );
+          }
+          return <a class:list={{ active }} href={itemHref}>{itemLabel}</a>;
+        })}
+      </div>
+
+      <div class="cta-row">
+        <div class="cta-row__toolbar">
+          <LangSwitch lang={lang} ref={ref} alternates={alternates} />
+          <a
+            class="theme-toggle cta-row__icon"
+            href={slackHref}
+            target="_blank"
+            rel="noopener"
+            aria-label={joinSlack}
+            title={(dict.common as Record<string, string>).join_slack_short ?? 'Join Community Slack'}
+          >
+            <SlackIcon size={18} />
+          </a>
+          <button class="theme-toggle cta-row__icon" id="theme-toggle" type="button" aria-label={themeToggleLabel} aria-pressed="false">
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401"/></svg>
+          </button>
+        </div>
+
+        {navigation.filter((item) => item.highlight).map((item) => {
+          const href = resolveHref(item.link, lang, item.localized !== false);
+          const cls = item.highlight_class ?? 'primary';
+          return <a class:list={['btn', `btn-${cls}`, { active: isActive(href) }]} href={href}>{label(item.key, item.name)}</a>;
+        })}
+      </div>
+    </nav>
+  </div>
+</header>

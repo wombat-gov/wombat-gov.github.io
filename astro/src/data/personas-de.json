@@ -1,0 +1,156 @@
+{
+  "personas": {
+    "platform-teams": {
+      "title": "Für Plattform-Teams",
+      "kicker": "Golden Paths ohne Lock-in",
+      "summary": "Gib Produktteams einen sicheren, beobachtbaren und portablen Weg — ohne dass das Plattform-Team zur Ticket-Warteschlange wird.",
+      "intro": "Plattform-Teams werden gleichzeitig an Adoption, Zuverlässigkeit und Kosten gemessen. Wombat liefert die gemeinsame Baseline: ein Control-Modell, ein Score und CI-Feedback, das Teams vor dem Review umsetzen können.",
+      "pains": [
+        "Jedes Team liefert Infrastruktur mit einer anderen Sicherheitslage aus.",
+        "Das Architektur-Review findet die teuren Probleme zu spät.",
+        "Golden Paths driften, sobald sich der Provider oder die Organisation ändert.",
+        "Kosten, Zuverlässigkeit und Sicherheit werden in verschiedenen Tools verfolgt."
+      ],
+      "outcomes": [
+        "Eine gemeinsame Control-Baseline über Provider und Umgebungen hinweg.",
+        "Eine Scorecard, die das Architektur-Review zu einer wiederholbaren Baseline macht.",
+        "Ein CI-Gate, das Teams im Pull Request Feedback gibt, nicht Wochen später.",
+        "Ein portabler Evidenzpfad für Audits und Management-Reporting."
+      ],
+      "pillars": [
+        { "slug": "security", "why": "Sichere Defaults und Konfigurationsprüfungen gehören in die Plattform, nicht in eine Review-Checkliste." },
+        { "slug": "reliability", "why": "Recovery, Backup und Fehlerbehandlung sind Teil des Golden Path." },
+        { "slug": "operational-excellence", "why": "Runbooks, Change Control und Observability machen den Golden Path betreibbar." },
+        { "slug": "cost-optimization", "why": "Kosten-Feedback gehört neben die Infrastrukturänderung, nicht in einen Quartalsbericht." }
+      ],
+      "links": [
+        { "label": "WOMBATpass Action", "url": "/wombatpass-action/" },
+        { "label": "Use Case: Platform Golden Paths", "url": "/use-cases/platform-golden-paths/" },
+        { "label": "Scorecard starten", "url": "/wombatpass/scorecard/" },
+        { "label": "Control-Katalog", "url": "/controls/" }
+      ],
+      "cta": {
+        "title": "Die Baseline in den Pull Request bringen",
+        "text": "Starte mit einem Score und verdrahte dieselben Checks in CI, damit das Plattform-Team Ausnahmen statt jeder Änderung prüft.",
+        "primary_label": "Scorecard starten",
+        "primary_url": "/wombatpass/scorecard/",
+        "secondary_label": "CI-Action ansehen",
+        "secondary_url": "/wombatpass-action/"
+      }
+    },
+    "cisos": {
+      "title": "Für CISOs und Security-Leader",
+      "kicker": "Evidenz statt Assurance-Theater",
+      "summary": "Übersetze Cloud-Architektur in eine Risikolage, die der Vorstand versteht, der Auditor prüfen und das Engineering-Team tatsächlich ändern kann.",
+      "intro": "Security-Leader brauchen kein weiteres Dashboard, das Rot meldet. Sie brauchen eine belastbare Baseline, einen klaren Owner für jede Lücke und Evidenz, die zwischen Audits aktuell bleibt. Wombat verbindet Architektur-Controls mit den Regulierungen und Frameworks, die bereits im Risikoregister stehen.",
+      "pains": [
+        "Risikoregister und Cloud-Architektur sprechen unterschiedliche Sprachen.",
+        "Audit-Evidenz wird am Ende des Zyklus manuell zusammengestellt.",
+        "Lieferanten- und Jurisdiktionsrisiken werden einmal bewertet und veralten dann.",
+        "Board-Reporting ist von den Controls entkoppelt, die das Engineering tatsächlich betreibt."
+      ],
+      "outcomes": [
+        "Eine gemeinsame Baseline über die 8 Säulen und die zugeordneten Frameworks.",
+        "Control-Evidenz, die für Audit und Beschaffung exportiert werden kann.",
+        "Eine direkte Linie von NIS2-, DORA- oder C5-Pflichten zu technischen Controls.",
+        "Ein wiederholbarer Score, der Fortschritt zeigt statt einer Momentaufnahme."
+      ],
+      "pillars": [
+        { "slug": "security", "why": "Das Kern-Control-Umfeld: Zugriff, Segmentierung, Kryptografie und Schwachstellenbehandlung." },
+        { "slug": "sovereign", "why": "Jurisdiktion, Lieferantenkonzentration und Exit-Risiko gehören ins Risikoregister." },
+        { "slug": "operational-excellence", "why": "Incident Response, Change Control und Lieferantenaufsicht brauchen Evidenz, keine Behauptungen." },
+        { "slug": "reliability", "why": "Business Continuity und Recovery sind Resilienzfragen auf Vorstandsebene." }
+      ],
+      "links": [
+        { "label": "Compliance-Hubs", "url": "/compliance/" },
+        { "label": "Trust Center", "url": "/trust/" },
+        { "label": "Control-Katalog", "url": "/controls/" },
+        { "label": "Governance & Community", "url": "/governance-community/" }
+      ],
+      "cta": {
+        "title": "Das nächste Audit zur Baseline machen, nicht zum Krisenmodus",
+        "text": "Nutze einen Score über Architektur, Betrieb und Lieferanten und ordne die Lücken den Pflichten in deinem Register zu.",
+        "primary_label": "Compliance-Hubs öffnen",
+        "primary_url": "/compliance/",
+        "secondary_label": "Trust Center öffnen",
+        "secondary_url": "/trust/"
+      }
+    },
+    "finops": {
+      "title": "Für FinOps und Cloud-Ökonomie",
+      "kicker": "Unit Economics, nicht nur Ausgaben",
+      "summary": "Verbinde Kostenentscheidungen mit Zuverlässigkeit, Performance und Nachhaltigkeit — damit die günstigste Änderung nicht immer die ist, die den nächsten Incident erzeugt.",
+      "intro": "FinOps ist am nützlichsten, wenn es eine Engineering-Entscheidung ändert. Wombat stellt Kosten-Controls neben die Signale für Zuverlässigkeit, Performance und Nachhaltigkeit, die bestimmen, ob eine Einsparung real oder nur verschoben ist.",
+      "pains": [
+        "Kosten-Dashboards zeigen Ausgaben, nicht die Architekturentscheidung dahinter.",
+        "Rightsizing wird ohne Guardrail für Zuverlässigkeit oder Performance vorgeschlagen.",
+        "Commitments und Provider-Rabatte verdecken Konzentrationsrisiken.",
+        "Nachhaltigkeitsziele sind vom Workload-Owner entkoppelt."
+      ],
+      "outcomes": [
+        "Eine gemeinsame Sprache für Trade-offs zwischen Kosten, Performance und Zuverlässigkeit.",
+        "Controls, die Waste und Überprovisionierung im Review sichtbar machen.",
+        "Ein Score, der zeigt, ob eine Einsparung die Architektur verbessert oder schwächt.",
+        "Evidenz für Showback, Chargeback und Lieferantenverhandlungen."
+      ],
+      "pillars": [
+        { "slug": "cost-optimization", "why": "Die dedizierte Säule für Waste-Vermeidung, Unit Economics und Commitment-Planung." },
+        { "slug": "performance-efficiency", "why": "Rightsizing funktioniert nur, wenn Auslastung und Performance gemeinsam gemessen werden." },
+        { "slug": "sustainability", "why": "Carbon- und Energieintensität gehören zum selben Effizienzgespräch." },
+        { "slug": "reliability", "why": "Eine Einsparung, die Resilienz reduziert, ist ein zukünftiger Kostenblock, keine Optimierung." }
+      ],
+      "links": [
+        { "label": "Säule Kostenoptimierung", "url": "/pillars/cost-optimization/" },
+        { "label": "Use Case: Sustainability Rightsizing", "url": "/use-cases/sustainability-rightsizing/" },
+        { "label": "Control-Katalog", "url": "/controls/" },
+        { "label": "Scorecard starten", "url": "/wombatpass/scorecard/" }
+      ],
+      "cta": {
+        "title": "Den Trade-off bepreisen, nicht nur die Rechnung",
+        "text": "Bewerte den Workload gegen Kosten, Performance und Zuverlässigkeit und nutze die Lücken, um Einsparungen zu priorisieren, die kein neues Risiko erzeugen.",
+        "primary_label": "Scorecard starten",
+        "primary_url": "/wombatpass/scorecard/",
+        "secondary_label": "Kosten-Säule ansehen",
+        "secondary_url": "/pillars/cost-optimization/"
+      }
+    },
+    "sustainability": {
+      "title": "Für Nachhaltigkeits- und ESG-Teams",
+      "kicker": "Carbon-bewusste Architektur",
+      "summary": "Mache Cloud-Effizienz und Carbon-Reporting zum Teil der Architektur-Baseline, nicht zu einer separaten Tabelle, die jemand anderes verantwortet.",
+      "intro": "Nachhaltigkeitsziele scheitern, wenn der Workload-Owner den Trade-off nicht sieht. Wombat verbindet effiziente Ressourcennutzung, Regionswahl, Idle-Eliminierung und Reporting-Evidenz mit denselben Controls, die das Engineering-Team bereits prüft.",
+      "pains": [
+        "Carbon-Reporting ist jährlich, Cloud-Entscheidungen fallen wöchentlich.",
+        "Effizienzverbesserungen sind nicht mit Kosten- oder Zuverlässigkeitsergebnissen verbunden.",
+        "Die Regionswahl wird von Latenz und Preis bestimmt, nicht von Carbon-Intensität.",
+        "Evidenz für ESG-Reporting entsteht außerhalb des Engineering-Workflows."
+      ],
+      "outcomes": [
+        "Effizienz- und Carbon-Signale in derselben Baseline wie Kosten und Zuverlässigkeit.",
+        "Controls für Idle-Eliminierung, Scheduling und Regionsbewusstsein.",
+        "Ein wiederholbarer Evidenzpfad für ESG- und Beschaffungs-Reporting.",
+        "Eine Sprache, die Nachhaltigkeitsziele mit Workload-Entscheidungen verbindet."
+      ],
+      "pillars": [
+        { "slug": "sustainability", "why": "Die dedizierte Säule für Carbon-Messung, Effizienz, Scheduling und Reporting." },
+        { "slug": "performance-efficiency", "why": "Auslastung und Rightsizing sind die praktischen Hebel für Effizienz." },
+        { "slug": "cost-optimization", "why": "Die günstigste Ressource ist oft die, die nicht läuft." },
+        { "slug": "reliability", "why": "Effizienzänderungen brauchen eine Zuverlässigkeits-Guardrail, keinen blinden Schnitt." }
+      ],
+      "links": [
+        { "label": "Säule Nachhaltigkeit", "url": "/pillars/sustainability/" },
+        { "label": "Use Case: Sustainability Rightsizing", "url": "/use-cases/sustainability-rightsizing/" },
+        { "label": "Control-Katalog", "url": "/controls/" },
+        { "label": "Vergleich mit Provider-Frameworks", "url": "/comparison/" }
+      ],
+      "cta": {
+        "title": "Carbon ins Architektur-Review bringen",
+        "text": "Bewerte Effizienz, Regionswahl und Idle-Waste gemeinsam und mache aus den Lücken Änderungen, die der Workload-Owner umsetzen kann.",
+        "primary_label": "Scorecard starten",
+        "primary_url": "/wombatpass/scorecard/",
+        "secondary_label": "Nachhaltigkeits-Säule lesen",
+        "secondary_url": "/pillars/sustainability/"
+      }
+    }
+  }
+}

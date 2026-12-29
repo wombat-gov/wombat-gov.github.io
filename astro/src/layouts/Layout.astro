@@ -1,0 +1,277 @@
+---
+import '../styles/screen.scss';
+import { routes, routeMeta, type Locale, type RouteId } from '../i18n/routes';
+import type { PageMeta } from '../routes/registry';
+import { buildSeo, type ArticleMeta, type ProfileMeta } from '../lib/page-meta';
+import { resolveSocialImage } from '../lib/social-image';
+import { buildStructuredData, type PageSchemaType } from '../lib/structured-data';
+import { useTranslations } from '../i18n';
+import { ASSET_VERSION, isFrontPageRef, SITE } from '../i18n/ui';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import CookieConsent from '../components/CookieConsent.astro';
+import ChristmasIntro from '../components/ChristmasIntro.astro';
+import conferencesData from '../data/conferences.json';
+
+interface Props {
+  lang: Locale;
+  ref?: RouteId;
+  meta?: PageMeta;
+  path?: string;
+  alternates?: Partial<Record<Locale, string>>;
+  scripts?: string[];
+  bodyClass?: string;
+  pageId?: string;
+  ogType?: 'website' | 'article' | 'profile';
+  pageType?: PageSchemaType;
+  article?: ArticleMeta;
+  profile?: ProfileMeta;
+}
+
+const {
+  lang,
+  ref,
+  meta: metaOverride,
+  path: pathOverride,
+  alternates: alternatesOverride,
+  scripts = [],
+  bodyClass: bodyClassOverride,
+  pageId,
+  ogType,
+  pageType: pageTypeOverride,
+  article,
+  profile,
+} = Astro.props;
+const dict = useTranslations(lang);
+const rawMeta = metaOverride ?? (ref ? routeMeta[ref]?.[lang] : undefined) ?? {
+  title: '',
+  description: '',
+  image: SITE.logo,
+  noindex: false,
+  redirectTo: '',
+  layout: 'default',
+};
+
+const path = pathOverride ?? (ref ? routes[ref]?.[lang] : undefined) ?? (lang === 'en' ? '/' : `/${lang}/`);
+const sourceAlternates = alternatesOverride ?? (ref ? routes[ref] : undefined) ?? {};
+const socialImage = resolveSocialImage(pageId ?? ref, lang, rawMeta.image || SITE.logo);
+const meta: PageMeta = { ...rawMeta, image: socialImage };
+const seo = buildSeo({
+  lang,
+  path,
+  meta,
+  alternates: sourceAlternates,
+  fallbackDescription: dict.site_description || SITE.description,
+  ogType,
+  article,
+  profile,
+});
+
+const pageType: PageSchemaType =
+  pageTypeOverride ?? (ogType === 'article' ? 'article' : ogType === 'profile' ? 'profile' : 'website');
+
+const bodyClass =
+  bodyClassOverride ??
+  (isFrontPageRef(ref) ? `frontpage${ref === 'advent' ? ' adv-body' : ''}` : undefined);
+const dataPage = pageId ?? ref ?? 'page';
+
+const structuredData = buildStructuredData({
+  lang,
+  path,
+  seo,
+  pageType,
+  siteDescription: dict.site_description || SITE.description,
+  navigation: {
+    home: dict.nav.home,
+    blog: dict.nav.blog,
+    about: dict.nav.about,
+  },
+});
+
+const isoDate = (value?: string) => {
+  if (!value) return undefined;
+  return /^\d{4}-\d{2}-\d{2}$/.test(value) ? `${value}T00:00:00Z` : value;
+};
+const authorName = article?.authorName || (profile ? `${profile.firstName} ${profile.lastName}`.trim() : undefined);
+
+const today = new Date().toISOString().slice(0, 10);
+const upcomingConferences = ref === 'conferences'
+  ? (conferencesData as any[]).filter((conf) => String(conf.start_date) >= today).sort((a, b) => String(a.start_date).localeCompare(String(b.start_date)))
+  : [];
+const events = upcomingConferences.length
+  ? {
+      '@context': 'https://schema.org',
+      '@graph': upcomingConferences.map((conf) => ({
+        '@type': 'Event',
+        name: conf.name,
+        startDate: conf.start_date,
+        ...(conf.end_date ? { endDate: conf.end_date } : {}),
+        ...(conf.description ? { description: conf.description } : {}),
+        ...(conf.link ? { url: conf.link } : {}),
+        eventStatus: 'https://schema.org/EventScheduled',
+        eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+        organizer: { '@type': 'Organization', name: SITE.title, url: SITE.url },
+        location: {
+          '@type': 'Place',
+          name: conf.location || conf.city || 'TBA',
+          address: conf.location || conf.city || 'TBA',
+        },
+      })),
+    }
+  : null;
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+
+    <script is:inline>
+      (function () {
+        var host = (location.hostname || '').toLowerCase();
+        if (host === 'waf2p.dev' || host === 'www.waf2p.dev') {
+          location.replace('https://www.wombat-gov.dev' + location.pathname + location.search + location.hash);
+        }
+      })();
+    </script>
+
+    <script is:inline>
+      (function () {
+        try {
+          var t = localStorage.getItem('theme');
+          if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
+
+    <title>{seo.title}</title>
+    <meta name="description" content={seo.description} />
+    <meta name="robots" content={seo.robots} />
+    {authorName && <meta name="author" content={authorName} />}
+
+    <link rel="canonical" href={seo.canonical} />
+    {seo.alternates.map((alt) => <link rel="alternate" hreflang={alt.lang} href={alt.href} />)}
+    <link rel="alternate" hreflang="x-default" href={seo.xDefault} />
+    <link rel="alternate" type="application/rss+xml" title={`${SITE.title} — ${dict.nav.blog}`} href="/feed.xml" />
+
+    <meta property="og:type" content={seo.ogType} />
+    <meta property="og:title" content={seo.title} />
+    <meta property="og:description" content={seo.description} />
+    <meta property="og:url" content={seo.canonical} />
+    <meta property="og:image" content={seo.image} />
+    <meta property="og:image:secure_url" content={seo.image} />
+    <meta property="og:image:type" content={seo.imageType} />
+    {seo.imageWidth && <meta property="og:image:width" content={String(seo.imageWidth)} />}
+    {seo.imageHeight && <meta property="og:image:height" content={String(seo.imageHeight)} />}
+    <meta property="og:image:alt" content={seo.imageAlt} />
+    <meta property="og:site_name" content={SITE.title} />
+    <meta property="og:locale" content={seo.ogLocale} />
+    {seo.ogLocaleAlternates.map((locale) => <meta property="og:locale:alternate" content={locale} />)}
+
+    {seo.article?.publishedTime && <meta property="article:published_time" content={isoDate(seo.article.publishedTime)} />}
+    {seo.article?.modifiedTime && <meta property="article:modified_time" content={isoDate(seo.article.modifiedTime)} />}
+    {seo.article?.authorUrl && <meta property="article:author" content={seo.article.authorUrl} />}
+    {seo.article?.section && <meta property="article:section" content={seo.article.section} />}
+    {seo.article?.tags?.map((tag) => <meta property="article:tag" content={tag} />)}
+
+    {seo.profile && <meta property="profile:first_name" content={seo.profile.firstName} />}
+    {seo.profile && <meta property="profile:last_name" content={seo.profile.lastName} />}
+    {seo.profile?.username && <meta property="profile:username" content={seo.profile.username} />}
+
+    <meta name="twitter:card" content={seo.twitterCard} />
+    <meta name="twitter:title" content={seo.title} />
+    <meta name="twitter:description" content={seo.description} />
+    <meta name="twitter:image" content={seo.image} />
+    <meta name="twitter:image:alt" content={seo.imageAlt} />
+
+    <meta name="application-name" content={SITE.title} />
+    <meta name="apple-mobile-web-app-title" content={SITE.title} />
+    <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#070a12" media="(prefers-color-scheme: dark)" />
+    <meta name="format-detection" content="telephone=no" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+
+    <link rel="icon" type="image/png" sizes="32x32" href="/images/favicon-32.png" />
+    <link rel="apple-touch-icon" href="/images/apple-touch-icon.png" />
+
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(structuredData)}></script>
+    {events && <script type="application/ld+json" is:inline set:html={JSON.stringify(events)}></script>}
+  </head>
+
+  <body data-page={dataPage} class={bodyClass}>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <Header lang={lang} ref={ref} alternates={sourceAlternates} />
+    <main id="main">
+      <slot />
+    </main>
+    {scripts.length > 0 && <Fragment set:html={scripts.join('\n')} />}
+    <Footer lang={lang} ref={ref} />
+    <CookieConsent lang={lang} ref={ref} />
+    <ChristmasIntro lang={lang} ref={ref} />
+
+    <script is:inline src={`/assets/js/lucide-subset.js?v=${ASSET_VERSION}`} defer></script>
+    <script is:inline>
+      document.addEventListener('DOMContentLoaded', function () {
+        if (window.lucide) { window.lucide.createIcons(); }
+
+        document.querySelectorAll('[data-lucide="linkedin"]').forEach(function (el) {
+          var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('width', '24');
+          svg.setAttribute('height', '24');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('fill', 'none');
+          svg.setAttribute('stroke', 'currentColor');
+          svg.setAttribute('stroke-width', '2');
+          svg.setAttribute('stroke-linecap', 'round');
+          svg.setAttribute('stroke-linejoin', 'round');
+          for (var i = 0; i < el.attributes.length; i++) {
+            var attr = el.attributes[i];
+            if (attr.name !== 'data-lucide') svg.setAttribute(attr.name, attr.value);
+          }
+          var p1 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          p1.setAttribute('d', 'M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z');
+          var rect = document.createElementNS('http://www.w3.org/2000/svg', 'rect');
+          rect.setAttribute('width', '4');
+          rect.setAttribute('height', '12');
+          rect.setAttribute('x', '2');
+          rect.setAttribute('y', '9');
+          var circle = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
+          circle.setAttribute('cx', '4');
+          circle.setAttribute('cy', '4');
+          circle.setAttribute('r', '2');
+          svg.appendChild(p1);
+          svg.appendChild(rect);
+          svg.appendChild(circle);
+          if (el.parentNode) el.parentNode.replaceChild(svg, el);
+        });
+
+        document.querySelectorAll('[data-lucide="github"]').forEach(function (el) {
+          var svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+          svg.setAttribute('width', '24');
+          svg.setAttribute('height', '24');
+          svg.setAttribute('viewBox', '0 0 24 24');
+          svg.setAttribute('fill', 'none');
+          svg.setAttribute('stroke', 'currentColor');
+          svg.setAttribute('stroke-width', '2');
+          svg.setAttribute('stroke-linecap', 'round');
+          svg.setAttribute('stroke-linejoin', 'round');
+          for (var i = 0; i < el.attributes.length; i++) {
+            var attr = el.attributes[i];
+            if (attr.name !== 'data-lucide') svg.setAttribute(attr.name, attr.value);
+          }
+          var p1 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          p1.setAttribute('d', 'M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4');
+          var p2 = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+          p2.setAttribute('d', 'M9 18c-4.51 2-5-2-7-2');
+          svg.appendChild(p1);
+          svg.appendChild(p2);
+          if (el.parentNode) el.parentNode.replaceChild(svg, el);
+        });
+      });
+    </script>
+    <script is:inline src={`/assets/js/main.js?v=${ASSET_VERSION}`} defer></script>
+    <script is:inline src={`/assets/js/code-window.js?v=${ASSET_VERSION}`} defer></script>
+    <script is:inline src={`/assets/js/christmas-intro.js?v=${ASSET_VERSION}`} defer></script>
+  </body>
+</html>

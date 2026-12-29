@@ -1,0 +1,120 @@
+---
+import type { Locale } from '../../i18n/routes';
+import HubReveal from '../hub/HubReveal.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const de = lang === 'de';
+
+const copy = de
+  ? {
+      title: 'Mitwirkende.',
+      lead: 'Wombat entsteht offen. Code, Reviews, Issue-Triage, Dokumentation, Übersetzungen, RFCs und Community-Sessions bringen das Framework voran — und alle werden anerkannt.',
+      ranks: 'So funktionieren Ränge',
+      badge: 'Badge-Suche',
+      governance: 'Governance & Community',
+      recognitionTitle: 'Zwei Wege der Anerkennung.',
+      recognitionLead: 'Der Rang ist eine transparente, datenabgeleitete Zusammenfassung. Das Badge ist die portable Version davon für dein README oder Profil.',
+      rankLabel: 'Beitrags-Ränge',
+      rankPoints: 'Digger → Foreman → Burrow Engineer',
+      rankDesc: 'Gewichtete Signale, Kategorie-Obergrenzen und manuelle Overrides für nicht-codebasierte Wirkung. Schwellen und Gewichte liegen in einer Datendatei, damit Erklärung und Berechnung nicht auseinanderlaufen.',
+      rankLink: 'Regeln lesen →',
+      badgeLabel: 'Statische Rang-Badges',
+      badgePoints: '/badges/<login>.svg',
+      badgeDesc: 'Ein eigenständiges SVG mit Wombat-Maskottchen, den acht Säulen-Akzenten und der Rangfarbe. Kein Tracking, keine externen Requests, eine stabile öffentliche URL.',
+      badgeLink: 'Badge finden →',
+      standingsTitle: 'Aktueller Stand.',
+      standingsLead: 'Die sortierte Liste, die Stufen-Schwellen und die Gewichte dahinter stehen auf der Rang-Seite.',
+      standings: 'Aktuellen Stand ansehen →',
+      contribute: 'Mitmachen',
+      ranksHref: '/de/contributors/ranks/',
+      badgeHref: '/de/contributors/badge/',
+      governanceHref: '/de/governance-community/',
+      contributingHref: '/de/contributing/',
+    }
+  : {
+      title: 'Contributors.',
+      lead: 'Wombat is built in the open. Code, reviews, issue triage, documentation, translations, RFCs and community sessions all move the framework forward — and all of them are recognised.',
+      ranks: 'How ranks work',
+      badge: 'Badge lookup',
+      governance: 'Governance & Community',
+      recognitionTitle: 'Two ways to be recognised.',
+      recognitionLead: 'The rank is a transparent, data-derived summary. The badge is a portable version of it that you can put on your own README or profile.',
+      rankLabel: 'Contributor ranks',
+      rankPoints: 'Digger → Foreman → Burrow Engineer',
+      rankDesc: 'Weighted signals, per-category caps and manual overrides for non-code impact. The thresholds and weights live in one data file, so the explanation and the calculation cannot drift apart.',
+      rankLink: 'Read the rules →',
+      badgeLabel: 'Static rank badges',
+      badgePoints: '/badges/<login>.svg',
+      badgeDesc: 'A self-contained SVG with the Wombat mascot, the eight pillar accents and the rank colour. No tracking, no external requests, and a stable public URL.',
+      badgeLink: 'Find your badge →',
+      standingsTitle: 'Current standings.',
+      standingsLead: 'The sorted list, the tier thresholds and the weights behind them live on the ranks page.',
+      standings: 'See current standings →',
+      contribute: 'Start contributing',
+      ranksHref: '/contributors/ranks/',
+      badgeHref: '/contributors/badge/',
+      governanceHref: '/governance-community/',
+      contributingHref: '/contributing/',
+    };
+---
+
+<div class="cr-page">
+  <section class="cr-hero">
+    <div class="dl-wrap">
+      <h1 class="cr-hero__title dl-rise">{copy.title}</h1>
+      <p class="cr-hero__lead dl-rise dl-d1">{copy.lead}</p>
+      <div class="cr-hero__actions dl-rise dl-d2">
+        <a class="dl-btn dl-btn--primary" href={copy.ranksHref}>{copy.ranks} →</a>
+        <a class="dl-btn dl-btn--line" href={copy.badgeHref}>{copy.badge}</a>
+        <a class="dl-btn dl-btn--line" href={copy.governanceHref}>{copy.governance}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="cr-section cr-section--alt">
+    <div class="dl-wrap">
+      <div class="cr-section__head dl-rise">
+        <h2 class="cr-section__title">{copy.recognitionTitle}</h2>
+        <p class="cr-section__lead">{copy.recognitionLead}</p>
+      </div>
+
+      <div class="cr-signals dl-rise">
+        <article class="cr-signal">
+          <div class="cr-signal__head">
+            <h3 class="cr-signal__label">{copy.rankLabel}</h3>
+            <span class="cr-signal__points">{copy.rankPoints}</span>
+          </div>
+          <p class="cr-signal__desc">{copy.rankDesc}</p>
+          <p class="cr-signal__source"><a class="dl-link" href={copy.ranksHref}>{copy.rankLink}</a></p>
+        </article>
+
+        <article class="cr-signal">
+          <div class="cr-signal__head">
+            <h3 class="cr-signal__label">{copy.badgeLabel}</h3>
+            <span class="cr-signal__points">{copy.badgePoints}</span>
+          </div>
+          <p class="cr-signal__desc">{copy.badgeDesc}</p>
+          <p class="cr-signal__source"><a class="dl-link" href={copy.badgeHref}>{copy.badgeLink}</a></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="cr-section">
+    <div class="dl-wrap">
+      <div class="cr-section__head dl-rise">
+        <h2 class="cr-section__title">{copy.standingsTitle}</h2>
+        <p class="cr-section__lead">{copy.standingsLead}</p>
+      </div>
+      <div class="cr-actions dl-rise">
+        <a class="dl-btn dl-btn--primary" href={copy.ranksHref}>{copy.standings}</a>
+        <a class="dl-btn dl-btn--line" href={copy.contributingHref}>{copy.contribute}</a>
+      </div>
+    </div>
+  </section>
+</div>
+<HubReveal />

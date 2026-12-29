@@ -15,10 +15,10 @@ import { load as yamlLoad } from 'js-yaml'
 
 const ROOT = process.cwd()
 const FILES = [
-  '_data/compliance.yml',
-  '_data/compliance_de.yml',
-  '_data/trust.yml',
-  '_data/trust_de.yml',
+  'astro/content-source/data/compliance.yml',
+  'astro/content-source/data/compliance_de.yml',
+  'astro/content-source/data/trust.yml',
+  'astro/content-source/data/trust_de.yml',
 ]
 
 const urls = new Set()

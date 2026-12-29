@@ -1,0 +1,29 @@
+---
+import type { Locale } from '../../i18n/routes';
+
+interface Crumb {
+  name: string;
+  url: string;
+}
+
+interface Props {
+  lang: Locale;
+  crumbs?: Crumb[];
+  current: string;
+}
+
+const { lang, crumbs = [], current } = Astro.props;
+const homeLabel = lang === 'de' ? 'Start' : 'Home';
+---
+
+<nav class="hub-breadcrumb" aria-label="Breadcrumb">
+  <a href="/">{homeLabel}</a>
+  {crumbs.map((crumb) => (
+    <>
+      <span class="hub-breadcrumb__sep" aria-hidden="true">/</span>
+      <a href={crumb.url}>{crumb.name}</a>
+    </>
+  ))}
+  <span class="hub-breadcrumb__sep" aria-hidden="true">/</span>
+  <span aria-current="page">{current}</span>
+</nav>

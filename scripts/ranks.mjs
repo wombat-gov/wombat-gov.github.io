@@ -29,11 +29,12 @@ import process from 'node:process'
 import { dump as yamlDump, load as yamlLoad } from 'js-yaml'
 
 const ROOT = process.cwd()
-const DATA_DIR = path.join(ROOT, '_data')
-const BADGE_DIR = path.join(ROOT, 'badges')
-const PUBLIC_DATA_DIR = path.join(ROOT, 'assets', 'data')
-const PILLAR_DIR = path.join(ROOT, 'images', 'brand', 'pillars')
-const AVATAR_FILE = path.join(ROOT, 'images', 'brand', 'mascot', 'wombat-avatar.svg')
+const DATA_DIR = path.join(ROOT, 'astro/content-source/data')
+const BADGE_DIR = path.join(ROOT, 'astro/public/badges')
+const PUBLIC_DATA_DIR = path.join(ROOT, 'astro/public/assets/data')
+const SRC_DATA_DIR = path.join(ROOT, 'astro/src/data')
+const PILLAR_DIR = path.join(ROOT, 'astro/public/images/brand/pillars')
+const AVATAR_FILE = path.join(ROOT, 'astro/public/images/brand/mascot/wombat-avatar.svg')
 
 const PILLAR_ORDER = [
   'security',
@@ -561,6 +562,7 @@ async function main() {
   const json = `${JSON.stringify(output, null, 2)}\n`
   const wroteData = writeIfChanged(path.join(DATA_DIR, 'contributor_ranks.json'), json)
   const wrotePublic = writeIfChanged(path.join(PUBLIC_DATA_DIR, 'contributor-ranks.json'), json)
+  writeIfChanged(path.join(SRC_DATA_DIR, 'contributor-ranks.json'), json)
 
   // Badges. Read the mascot and pillar art once; no external references.
   const avatarInner = existsSync(AVATAR_FILE) ? innerSvg(readText(AVATAR_FILE)) : ''

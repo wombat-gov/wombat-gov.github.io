@@ -27,37 +27,45 @@ jobs:
           node-version: "24"
           cache: "npm"
 
-      - name: Setup Ruby
-        uses: ruby/setup-ruby@v1
-        with:
-          ruby-version: "3.2"
-          bundler-cache: true
-
-      - name: Install Node dependencies
+      - name: Install root dependencies
         run: npm ci
+
+      - name: Install Astro dependencies
+        run: npm --prefix astro ci
 
       - name: Verify provider data export is current
         run: |
           node scripts/generate-provider-data.mjs
-          git diff --exit-code assets/data/providers.json assets/data/providers.csv
+          git diff --exit-code astro/public/assets/data/providers.json astro/public/assets/data/providers.csv
 
-      - name: Build Jekyll site
-        run: bundle exec jekyll build
-        env:
-          JEKYLL_ENV: production
+      - name: Build Astro marketing site
+        run: npm --prefix astro run build
+
+      - name: Astro type check
+        run: npm --prefix astro run check
+
+      - name: Golden parity gate
+        run: npm --prefix astro run verify:golden
+
+      - name: SEO and social metadata gate
+        run: npm --prefix astro run verify:seo
 
       - name: Check local links
-        run: node scripts/check-links.mjs
+        run: node scripts/check-links.mjs --all
+        env:
+          SITE_DIR: astro/dist
 
       - name: Check rendered HTML
         run: node scripts/check-html.mjs
+        env:
+          SITE_DIR: astro/dist
 
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps chromium
 
       - name: Run smoke tests against the built site
         run: |
-          python3 -m http.server 4000 -d _site >/tmp/site-server.log 2>&1 &
+          python3 -m http.server 4000 -d astro/dist >/tmp/site-server.log 2>&1 &
           server_pid=$!
           trap 'kill "$server_pid" 2>/dev/null || true' EXIT
           for _ in $(seq 1 30); do
@@ -66,4 +74,4 @@ jobs:
             fi
             sleep 1
           done
-          node tests/site-smoke.mjs
+          BASE_URL=http://127.0.0.1:4000 npm --prefix astro run smoke

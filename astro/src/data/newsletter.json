@@ -1,0 +1,39 @@
+{
+  "enabled": false,
+  "provider": "",
+  "form_action": "",
+  "email_field": "email",
+  "button_label": "Subscribe",
+  "archive_path": "/newsletter/",
+  "issues_per_page": 10,
+  "providers": {
+    "buttondown": {
+      "form_action": "https://buttondown.email/api/emails/embed-subscribe/<username>",
+      "email_field": "email",
+      "hidden_fields": {
+        "tag": "wombat-website"
+      }
+    },
+    "mailchimp": {
+      "form_action": "https://<dc>.list-manage.com/subscribe/post?u=<u>&id=<id>",
+      "email_field": "EMAIL",
+      "hidden_fields": {}
+    },
+    "listmonk": {
+      "form_action": "https://<listmonk-host>/subscription/form",
+      "email_field": "email",
+      "hidden_fields": {}
+    }
+  },
+  "digest": {
+    "provider": "",
+    "api_url": "",
+    "api_key_env": "NEWSLETTER_API_KEY",
+    "from_name": "Wombat Community",
+    "from_email": "",
+    "reply_to": "",
+    "max_posts": 5,
+    "max_changelog_groups": 2,
+    "sessions_file": "_data/sessions.yml"
+  }
+}

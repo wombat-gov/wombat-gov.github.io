@@ -5,7 +5,7 @@
  *   bundle exec jekyll build
  *   node scripts/check-links.mjs
  *
- * Checks every href/src in the built _site HTML files for a matching local file.
+ * Checks every href/src in the built Astro HTML files for a matching local file.
  * External URLs, mailto/tel/javascript/data links and fragments are ignored.
  * Antora output under /docs/ is checked when it has been built; skipped only
  * for a Jekyll-only build, where those files cannot exist.
@@ -16,7 +16,9 @@ import process from 'node:process'
 import { fileURLToPath } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
-const SITE = path.join(ROOT, '_site')
+const SITE = process.env.SITE_DIR
+  ? path.resolve(ROOT, process.env.SITE_DIR)
+  : path.join(ROOT, 'astro', 'dist')
 // Only skip /docs when Antora has not run; otherwise a version mismatch
 // (e.g. links to 1.1.0 while the build outputs 1.0.2) ships 240 dead links.
 const DOCS_BUILT = existsSync(path.join(SITE, 'docs'))
@@ -72,7 +74,7 @@ function targetExists(base, rawPath) {
 }
 
 if (!existsSync(SITE)) {
-  console.error('error: _site/ does not exist. Run `bundle exec jekyll build` first.')
+  console.error(`error: ${path.relative(ROOT, SITE)}/ does not exist. Build the site first (or set SITE_DIR).`)
   process.exit(1)
 }
 

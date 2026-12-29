@@ -1,0 +1,208 @@
+#!/usr/bin/env node
+/**
+ * Generates the route metadata for Phase 1:
+ *   - src/routes/component-routes.ts  (96 component pages, disabled until built)
+ *   - src/routes/redirect-routes.ts   (legacy redirects not covered by the 47)
+ *
+ * These are routing/metadata only. No page markup is copied.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { routes as legacyRoutes } from '../src/i18n/routes.ts';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ASTRO = path.resolve(__dirname, '..');
+const GOLDEN = path.join(ASTRO, 'tests/golden');
+const OUT = path.join(ASTRO, 'src/routes');
+
+const SITE = { image: '/images/wombat-og.png' };
+
+function readJson(file) {
+  return JSON.parse(fs.readFileSync(path.join(GOLDEN, file), 'utf8'));
+}
+
+const pages = readJson('pages.json');
+const urls = readJson('urls.json');
+const redirects = readJson('redirects.json');
+
+const CONTENT_GROUPS = new Set(['posts', 'staff']);
+const legacyUrls = new Set(
+  Object.values(legacyRoutes).flatMap((paths) => Object.values(paths).filter(Boolean))
+);
+
+function localeOf(url) {
+  const first = url.split('/')[1];
+  return ['de', 'fr', 'nl', 'es', 'it', 'pl', 'pt'].includes(first) ? first : 'en';
+}
+
+function groupOf(url, kind) {
+  if (kind === 'post') return 'posts';
+  if (kind === 'staff') return 'staff';
+  if (kind === 'blog-index' || kind === 'blog-category' || kind === 'archive') return 'blog';
+  if (/^\/(de\/)?cloud\//.test(url)) return 'cloud';
+  if (/^\/(de\/)?compliance\//.test(url)) return 'compliance';
+  if (/^\/(de\/)?for\//.test(url)) return 'personas';
+  if (/^\/(de\/)?contributors\//.test(url)) return 'contributors';
+  if (kind === 'app') return 'apps';
+  return 'bespoke';
+}
+
+function componentId(url) {
+  return url
+    .replace(/^\/(de|fr|nl|es|it|pl|pt)\//, '/')
+    .replace(/^\/|\/$/g, '')
+    .replace(/\//g, '_') || 'home';
+}
+
+const componentEntries = [];
+for (const entry of urls) {
+  if (entry.kind === 'redirect') continue;
+  if (legacyUrls.has(entry.url)) continue;
+  const group = groupOf(entry.url, entry.kind);
+  if (CONTENT_GROUPS.has(group)) continue;
+  componentEntries.push({
+    url: entry.url,
+    kind: entry.kind,
+    group,
+    locale: localeOf(entry.url),
+    id: componentId(entry.url),
+  });
+}
+
+// German persona pages have no Jekyll counterpart; add them from the
+// translated data so the registry can emit /de/for/... too.
+const personasDe = JSON.parse(
+  fs.readFileSync(path.join(ASTRO, 'src/data/personas-de.json'), 'utf8')
+).personas;
+componentEntries.push({
+  url: '/de/for/',
+  kind: 'page',
+  group: 'personas',
+  locale: 'de',
+  id: 'for',
+  title: 'Für deine Rolle',
+  description: 'Wombat-Landingpages für Plattform-Teams, CISOs, FinOps und Nachhaltigkeitsteams.',
+});
+for (const [slug, persona] of Object.entries(personasDe)) {
+  componentEntries.push({
+    url: `/de/for/${slug}/`,
+    kind: 'page',
+    group: 'personas',
+    locale: 'de',
+    id: `for_${slug}`,
+    title: persona.title,
+    description: persona.summary,
+  });
+}
+
+// German contributor pages (translated content, no Jekyll counterpart).
+for (const entry of [
+  { url: '/de/contributors/', id: 'contributors', title: 'Mitwirkende', description: 'Wombat entsteht offen. Lerne Maintainer und Mitwirkende kennen, verstehe die Ränge und hole dir ein Badge für dein README.' },
+  { url: '/de/contributors/badge/', id: 'contributors_badge', title: 'Beitrags-Badge', description: 'Suche einen Wombat-Beitragsrang und kopiere den Markdown-Badge-Snippet für dein README.' },
+  { url: '/de/contributors/ranks/', id: 'contributors_ranks', title: 'Beitrags-Ränge', description: 'Wie Wombat Beiträge anerkennt: Stufen-Schwellen, gewichtete Signale, Kategorie-Obergrenzen und Datenschutz.' },
+]) {
+  componentEntries.push({ ...entry, kind: 'page', group: 'contributors', locale: 'de' });
+}
+
+const byId = new Map();
+for (const entry of componentEntries) {
+  if (!byId.has(entry.id)) {
+    byId.set(entry.id, {
+      id: entry.id,
+      group: entry.group,
+      component: entry.group,
+      kind: entry.kind,
+      enabled: false,
+      locales: {},
+      meta: {},
+    });
+  }
+  const route = byId.get(entry.id);
+  route.locales[entry.locale] = entry.url;
+  const page = pages[entry.url] ?? {};
+  route.meta[entry.locale] = {
+    title: String(entry.title ?? page.title ?? '').replace(/ · Wombat$/, ''),
+    description: entry.description ?? page.description ?? '',
+    image: SITE.image,
+  };
+}
+
+// Detect duplicate URLs across groups so the registry cannot emit two pages
+// for the same path.
+const seen = new Map();
+for (const route of byId.values()) {
+  for (const url of Object.values(route.locales)) {
+    if (seen.has(url)) throw new Error(`Duplicate component URL ${url}: ${seen.get(url)} and ${route.id}`);
+    seen.set(url, route.id);
+  }
+}
+
+const componentRoutes = [...byId.values()].sort((a, b) => a.id.localeCompare(b.id));
+const componentFile = `// Generated by scripts/build-component-routes.mjs — do not edit by hand.
+// Component pages are disabled until their Astro component is implemented.
+import type { Locale } from '../i18n/routes';
+
+export interface ComponentRouteMeta {
+  title: string;
+  description: string;
+  image: string;
+}
+
+export interface ComponentRoute {
+  id: string;
+  group: string;
+  component: string;
+  kind: string;
+  enabled: boolean;
+  locales: Partial<Record<Locale, string>>;
+  meta: Partial<Record<Locale, ComponentRouteMeta>>;
+}
+
+export const componentRoutes: ComponentRoute[] = ${JSON.stringify(componentRoutes, null, 2)};
+`;
+fs.mkdirSync(OUT, { recursive: true });
+fs.writeFileSync(path.join(OUT, 'component-routes.ts'), componentFile);
+
+// Redirects: keep only those not already emitted by the 47 legacy routes.
+const redirectEntries = [];
+for (const [url, target] of Object.entries(redirects)) {
+  // Legacy routes already emit their own redirect pages; the registry takes
+  // over the remaining public stubs (pillars and wafpass/scorecard).
+  if (legacyUrls.has(url)) continue;
+  const lang = localeOf(url);
+  redirectEntries.push({
+    id: `redirect:${url}`,
+    kind: 'redirect',
+    enabled: true,
+    lang,
+    url,
+    redirectTo: target,
+  });
+}
+
+const redirectFile = `// Generated by scripts/build-component-routes.mjs — do not edit by hand.
+import type { Locale } from '../i18n/routes';
+
+export interface RedirectRoute {
+  id: string;
+  kind: 'redirect';
+  enabled: boolean;
+  lang: Locale;
+  url: string;
+  redirectTo: string;
+}
+
+export const redirectRoutes: RedirectRoute[] = ${JSON.stringify(redirectEntries, null, 2)};
+`;
+fs.writeFileSync(path.join(OUT, 'redirect-routes.ts'), redirectFile);
+
+const counts = componentRoutes.reduce((acc, route) => {
+  acc[route.group] = (acc[route.group] ?? 0) + Object.keys(route.locales).length;
+  return acc;
+}, {});
+
+console.log(`Component routes: ${componentRoutes.length} ids / ${componentEntries.length} URLs`);
+console.log('  ', counts);
+console.log(`Redirect routes: ${redirectEntries.length}`);
+for (const entry of redirectEntries) console.log(`   ${entry.url} -> ${entry.redirectTo}`);

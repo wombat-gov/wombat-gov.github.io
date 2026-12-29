@@ -1,0 +1,121 @@
+@charset "utf-8";
+
+/* Core */
+@use "theme/fonts" as *;
+@use "theme/base" as *;
+@use "theme/design-language" as *;
+@use "theme/layout" as *;
+@use "theme/components" as *;
+@use "theme/sections" as *;
+
+/* Pages / sections */
+@use "home" as *;
+@use "home-v6" as *;
+@use "swiss-market" as *;
+@use "controls-v2" as *;
+@use "conferences" as *;
+@use "conferences-v2" as *;
+@use "saulen" as *;
+@use "pillar-detail" as *;
+@use "faq" as *;
+@use "vision" as *;
+@use "roadmap" as *;
+@use "legal" as *;
+@use "impressum" as *;
+@use "comparison" as *;
+@use "comparison-v2" as *;
+@use "why-not-v2" as *;
+@use "rfc-v2" as *;
+@use "changelog" as *;
+@use "rfc" as *;
+@use "code-window" as *;
+@use "glossary" as *;
+@use "wombatpass" as *;
+@use "wombatpass-install" as *;
+@use "wombatpass-action" as *;
+@use "wombatpass-mcp" as *;
+@use "wombatpass-scorecard" as *;
+@use "newsletter" as *;
+@use "marketing-hubs" as *;
+@use "press" as *;
+@use "contributors" as *;
+@use "contributor-ranks" as *;
+@use "contributing-v2" as *;
+@use "about-v2" as *;
+@use "vision-v2" as *;
+@use "changelog-v2" as *;
+@use "faq-v2" as *;
+@use "press-v2" as *;
+@use "code-of-conduct-v2" as *;
+@use "governance-community-v2" as *;
+@use "roles-v2" as *;
+@use "use-cases-v2" as *;
+@use "stay-updated-v2" as *;
+@use "advent" as *;
+@use "roadmap-v2" as *;
+@use "legal-v2" as *;
+@use "impressum-v2" as *;
+@use "pillar-detail-v2" as *;
+@use "error-404-v2" as *;
+@use "cto-v2" as *;
+@use "blog" as *;
+@use "blog-v2" as *;
+@use "post-v2" as *;
+@use "code-of-conduct" as *;
+@use "contributing" as *;
+@use "use-cases" as *;
+@use "staff_member" as *;
+@use "stay-updated" as *;
+@use "errors" as *;
+@use "onboarding" as *;
+@use "wombat-room" as *;
+@use "brand" as *;
+
+/* Release announcement */
+@use "release-modal" as *;
+
+/* Optional nav behaviour (keep only if these files exist) */
+@use "navigation-hover-intent" as *;
+@use "github-hero" as *;
+@use "github-hero-inline-fix" as *;
+@use "theme/footer_patch";
+@use "theme/cookie-consent" as *;
+@use "theme/illustrations" as *;
+@use "compositions" as *;
+
+/* --- Phase 3: translation workflow helpers --- */
+.translation-notice {
+  margin: 1rem auto 0;
+  max-width: 1100px;
+  padding: 0.75rem 1rem;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  border-radius: 0.75rem;
+  background: rgba(0, 0, 0, 0.03);
+  font-size: 0.95rem;
+}
+
+.translation-report {
+  overflow-x: auto;
+  margin-top: 1rem;
+}
+
+.translation-report table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.translation-report th,
+.translation-report td {
+  padding: 0.6rem 0.75rem;
+  border-bottom: 1px solid rgba(0, 0, 0, 0.12);
+  vertical-align: top;
+}
+
+.translation-report code {
+  font-size: 0.9em;
+}
+
+.translation-report .is-missing,
+.translation-report .is-ok {
+  font-weight: 600;
+}

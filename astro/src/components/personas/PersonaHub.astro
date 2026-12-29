@@ -1,0 +1,197 @@
+---
+import type { Locale } from '../../i18n/routes';
+import { personaData } from '../../data/personas';
+import { pillarList } from '../../data/clouds';
+import HubBreadcrumb from '../hub/HubBreadcrumb.astro';
+import HubReveal from '../hub/HubReveal.astro';
+
+interface Props {
+  lang: Locale;
+  slug: string;
+}
+
+const { lang, slug } = Astro.props;
+const de = lang === 'de';
+const personas = personaData[de ? 'de' : 'en'];
+const persona = personas[slug];
+if (!persona) throw new Error(`Unknown persona: ${slug}`);
+
+const copy = de
+  ? {
+      allRoles: 'Alle Rollen',
+      relevantPillars: (count: number) => `${count} relevante Säulen`,
+      startingPoints: (count: number) => `${count} Einstiegspunkte`,
+      frictionTitle: 'Was im Weg steht.',
+      friction: 'Reibung',
+      outcomesTitle: 'Was sich mit einer gemeinsamen Baseline ändert.',
+      outcomesLead: 'Das Ziel ist kein weiteres Dashboard. Es ist ein Control-Modell, das Engineering, Security und Finanzen im selben Gespräch nutzen können.',
+      pillarsTitle: 'Säulen, die für diese Rolle zählen.',
+      pillarsLead: 'Starte mit den Säulen, die deinen Entscheidungen am nächsten liegen, und nutze die Scorecard für das Gesamtsystem.',
+      readPillar: (label: string) => `Mehr zur Säule ${label} →`,
+      startTitle: 'Hier starten.',
+      startLead: 'Wähle das Artefakt, das deiner nächsten Entscheidung am nächsten liegt. Jedes führt zurück auf dasselbe Control-Modell.',
+      open: 'Öffnen →',
+      relatedTitle: 'Weitere Rollen.',
+      relatedLead: 'Dasselbe Control-Modell wird von jeder Rolle anders gelesen. Nutze die angrenzende Seite, um die Fragen des restlichen Teams zu finden.',
+      openRole: 'Rollen-Seite öffnen →',
+      crumbs: 'Für deine Rolle',
+      base: '/de/for/',
+    }
+  : {
+      allRoles: 'All roles',
+      relevantPillars: (count: number) => `${count} relevant pillars`,
+      startingPoints: (count: number) => `${count} starting points`,
+      frictionTitle: 'What gets in the way.',
+      friction: 'Friction',
+      outcomesTitle: 'What changes with a shared baseline.',
+      outcomesLead: 'The goal is not another dashboard. It is a control model that engineering, security and finance can all use in the same conversation.',
+      pillarsTitle: 'Pillars that matter for this role.',
+      pillarsLead: 'Start with the pillars closest to the decisions you own, then use the scorecard to see the whole system.',
+      readPillar: (label: string) => `Read the ${label} pillar →`,
+      startTitle: 'Start here.',
+      startLead: 'Pick the artifact closest to your next decision. Each one leads back to the same control model.',
+      open: 'Open →',
+      relatedTitle: 'Other roles.',
+      relatedLead: 'The same control model is read differently by each role. Use the adjacent page to find the questions that matter to the rest of the team.',
+      openRole: 'Open the role page →',
+      crumbs: 'For your role',
+      base: '/for/',
+    };
+
+function href(url: string): string {
+  if (!de || url.startsWith('/de/')) return url;
+  return `/de${url}`;
+}
+
+const related = Object.entries(personas).filter(([relatedSlug]) => relatedSlug !== slug);
+---
+
+<div class="hub-page">
+  <section class="hub-hero">
+    <div class="dl-wrap">
+      <HubBreadcrumb
+        lang={lang}
+        crumbs={[{ name: copy.crumbs, url: copy.base }]}
+        current={persona.title}
+      />
+      <h1 class="hub-hero__title dl-rise">{persona.title}</h1>
+      <p class="hub-hero__lead dl-rise dl-d1">{persona.summary}</p>
+      <div class="hub-hero__actions dl-rise dl-d2">
+        <a class="dl-btn dl-btn--primary" href={href(persona.cta.primary_url)}>{persona.cta.primary_label} →</a>
+        {persona.cta.secondary_url && (
+          <a class="dl-btn dl-btn--line" href={href(persona.cta.secondary_url)}>{persona.cta.secondary_label}</a>
+        )}
+        <a class="dl-btn dl-btn--line" href={copy.base}>{copy.allRoles}</a>
+      </div>
+      <ul class="hub-hero__facts dl-rise dl-d3">
+        <li class="hub-hero__fact">{persona.kicker}</li>
+        <li class="hub-hero__fact">{copy.relevantPillars(persona.pillars.length)}</li>
+        <li class="hub-hero__fact">{copy.startingPoints(persona.links.length)}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="hub-section">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.frictionTitle}</h2>
+        <p class="hub-section__lead">{persona.intro}</p>
+      </div>
+      <div class="hub-grid hub-grid--2 dl-rise">
+        {persona.pains.map((pain) => (
+          <article class="hub-card">
+            <div class="hub-card__kicker">{copy.friction}</div>
+            <p class="hub-card__text">{pain}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-section hub-section--alt">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.outcomesTitle}</h2>
+        <p class="hub-section__lead">{copy.outcomesLead}</p>
+      </div>
+      <ul class="hub-list dl-rise">
+        {persona.outcomes.map((outcome) => <li>{outcome}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="hub-section">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.pillarsTitle}</h2>
+        <p class="hub-section__lead">{copy.pillarsLead}</p>
+      </div>
+      <div class="hub-grid hub-grid--2 dl-rise">
+        {persona.pillars.map((entry) => {
+          const pillar = pillarList.find((candidate) => candidate.slug === entry.slug);
+          const label = pillar ? (de ? pillar.label_de ?? pillar.label : pillar.label) : entry.slug;
+          return (
+            <article class="hub-card">
+              <div class="hub-card__kicker">{pillar ? pillar.code : entry.slug}</div>
+              <h3 class="hub-card__title">{label}</h3>
+              <p class="hub-card__text">{entry.why}</p>
+              {pillar && (
+                <a class="hub-card__link" href={href(pillar.url)}>{copy.readPillar(label)}</a>
+              )}
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-section hub-section--alt">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.startTitle}</h2>
+        <p class="hub-section__lead">{copy.startLead}</p>
+      </div>
+      <div class="hub-grid hub-grid--2 dl-rise">
+        {persona.links.map((link) => (
+          <article class="hub-card">
+            <h3 class="hub-card__title">{link.label}</h3>
+            <a class="hub-card__link" href={href(link.url)}>{copy.open}</a>
+          </article>
+        ))}
+      </div>
+
+      <div class="hub-cta dl-rise">
+        <div class="hub-cta__inner">
+          <div>
+            <h2 class="hub-cta__title">{persona.cta.title}</h2>
+            <p class="hub-cta__text">{persona.cta.text}</p>
+          </div>
+          <div class="hub-cta__actions">
+            <a class="dl-btn dl-btn--primary" href={href(persona.cta.primary_url)}>{persona.cta.primary_label} →</a>
+            <a class="dl-btn dl-btn--line" href={href(persona.cta.secondary_url)}>{persona.cta.secondary_label}</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-section">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.relatedTitle}</h2>
+        <p class="hub-section__lead">{copy.relatedLead}</p>
+      </div>
+      <div class="hub-grid hub-grid--2 dl-rise">
+        {related.map(([relatedSlug, relatedPersona]) => (
+          <article class="hub-card">
+            <div class="hub-card__kicker">{relatedPersona.kicker}</div>
+            <h3 class="hub-card__title">{relatedPersona.title}</h3>
+            <p class="hub-card__text">{relatedPersona.summary}</p>
+            <a class="hub-card__link" href={`${copy.base}${relatedSlug}/`}>{copy.openRole}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</div>
+<HubReveal />

@@ -11,7 +11,7 @@ scales cleanly for stickers, docs callouts, avatars and print.
 
 import os
 
-OUT = "images/brand/mascot"
+OUT = "astro/public/images/brand/mascot"
 
 FUR = "#8b5a3c"
 FUR_INNER = "#c98e6b"

@@ -1,0 +1,101 @@
+---
+import type { Locale } from '../../i18n/routes';
+import HubBreadcrumb from '../hub/HubBreadcrumb.astro';
+import ProviderDataDisclaimer from '../hub/ProviderDataDisclaimer.astro';
+import HubReveal from '../hub/HubReveal.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const de = lang === 'de';
+
+const copy = de
+  ? {
+      title: 'Provider-Karte.',
+      lead: 'Eine kombinierte, ungefähre Ansicht der Regionsstandorte, die das WOMBATpass-Dashboard erkennt. Punkte sind Stadt-/Regionmarker, keine Datacenter-Adressen.',
+      all: 'Alle Provider',
+      coverage: 'Abdeckungstabelle',
+      methodology: 'Datenmethodik',
+      facts: ['25 Provider', 'Framework- · Dashboard- · Region-Map-Abdeckung', 'Nur ungefähre Standorte'],
+      heading: 'Alle Provider auf einen Blick.',
+      headingLead: 'Die Farben zeigen die Tiefe der Wombat-Unterstützung, nicht die Qualität des Providers. Ein Punkt bedeutet, dass die Dashboard-Map einen Regionscode erkennt; er bedeutet nicht, dass der Provider einen dedizierten Control-Pack hat.',
+      alt: 'Ungefähre Weltkarte der Cloud-Provider-Regionen, die das WOMBATpass-Dashboard erkennt',
+      caption: 'Ungefähre Regionsangaben aus der Dashboard-Map. Keine Datacenter-Karte.',
+      cards: [
+        ['Framework-Controls', 'AWS, Azure, GCP, STACKIT, OVHcloud, Hetzner Cloud — mit providerspezifischen Checks im aktuellen Control-Pack.'],
+        ['Dashboard-getrackt', 'Alibaba Cloud, Yandex Cloud, OCI — im Provider-Selector des Dashboards; die Control-Abdeckung wird ausgebaut.'],
+        ['Region-Map', 'Europäische Provider, die die Region-Map des Dashboards erkennt; Discovery-Baseline, bis ein dedizierter Control-Pack existiert.'],
+      ],
+      crumb: 'Cloud-Provider',
+      current: 'Provider-Karte',
+      base: '/de/cloud/',
+    }
+  : {
+      title: 'Provider map.',
+      lead: 'A combined, approximate view of the region locations recognised by the WOMBATpass dashboard. Dots are city/region markers, not datacenter addresses.',
+      all: 'All providers',
+      coverage: 'Coverage table',
+      methodology: 'Data methodology',
+      facts: ['25 providers', 'Framework · dashboard · region-map coverage', 'Approximate locations only'],
+      heading: 'All providers at a glance.',
+      headingLead: 'The colours show the depth of Wombat support, not the quality of the provider. A dot means the dashboard map recognises a region code; it does not mean the provider has a dedicated control pack.',
+      alt: 'Approximate world map of cloud provider regions recognised by the WOMBATpass dashboard',
+      caption: 'Approximate region locations from the dashboard map. Not a datacenter map.',
+      cards: [
+        ['Framework controls', 'AWS, Azure, GCP, STACKIT, OVHcloud, Hetzner Cloud — with provider-specific checks in the current control pack.'],
+        ['Dashboard-tracked', 'Alibaba Cloud, Yandex Cloud, OCI — present in the dashboard provider selector; control coverage is expanding.'],
+        ['Region-map', 'European providers recognised in the dashboard region map; discovery baseline until a dedicated control pack exists.'],
+      ],
+      crumb: 'Cloud providers',
+      current: 'Provider map',
+      base: '/cloud/',
+    };
+---
+
+<div class="hub-page">
+  <section class="hub-hero">
+    <div class="dl-wrap">
+      <HubBreadcrumb lang={lang} crumbs={[{ name: copy.crumb, url: copy.base }]} current={copy.current} />
+      <h1 class="hub-hero__title dl-rise">{copy.title}</h1>
+      <p class="hub-hero__lead dl-rise dl-d1">{copy.lead}</p>
+      <div class="hub-hero__actions dl-rise dl-d2">
+        <a class="dl-btn dl-btn--primary" href={copy.base}>{copy.all} →</a>
+        <a class="dl-btn dl-btn--line" href={de ? '/de/cloud/coverage/' : '/cloud/coverage/'}>{copy.coverage}</a>
+        <a class="dl-btn dl-btn--line" href={de ? '/de/cloud/methodology/' : '/cloud/methodology/'}>{copy.methodology}</a>
+      </div>
+      <ul class="hub-hero__facts dl-rise dl-d3">
+        {copy.facts.map((fact) => <li class="hub-hero__fact">{fact}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="hub-section hub-section--alt">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.heading}</h2>
+        <p class="hub-section__lead">{copy.headingLead}</p>
+      </div>
+
+      <div class="hub-map dl-rise">
+        <img src="/images/cloud-regions/all-providers.svg" alt={copy.alt} width="800" height="400" loading="lazy" />
+      </div>
+      <p class="hub-map__caption dl-rise">{copy.caption}</p>
+
+      <div class="hub-grid hub-grid--3 dl-rise" style="margin-top: 20px;">
+        {copy.cards.map(([kicker, text]) => (
+          <article class="hub-card">
+            <div class="hub-card__kicker">{kicker}</div>
+            <p class="hub-card__text">{text}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="dl-rise" style="margin-top: 24px;">
+        <ProviderDataDisclaimer lang={lang} />
+      </div>
+    </div>
+  </section>
+</div>
+<HubReveal />

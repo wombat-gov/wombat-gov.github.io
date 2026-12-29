@@ -24,7 +24,7 @@ const REPOS = [
   { owner: 'WAF2p', repo: 'wafpass-mcp', name: 'wafpass-mcp' },
 ]
 
-const OUTPUT = path.resolve(process.cwd(), '_data/github_rfcs.yml')
+const OUTPUT = path.resolve(process.cwd(), 'astro/content-source/data/github_rfcs.yml')
 const RFC_TITLE_RE = /\bRFC\b/i
 
 async function ghFetch(url) {

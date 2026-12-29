@@ -1,0 +1,106 @@
+---
+import type { Locale } from '../../i18n/routes';
+import { postsForLang, categorySlug } from '../../data/posts';
+import BlogCard from './BlogCard.astro';
+import HubReveal from '../hub/HubReveal.astro';
+
+interface Props {
+  lang: Locale;
+  slug: string;
+  title?: string;
+  description?: string;
+}
+
+const { lang, slug, title, description } = Astro.props;
+const de = lang === 'de';
+const langPosts = postsForLang(lang);
+const allCategories = [...new Set(langPosts.flatMap((post) => post.categories))].sort();
+const category = allCategories.find((value) => categorySlug(value) === slug) ?? slug;
+const posts = langPosts.filter((post) => post.categories.includes(category));
+
+const copy = de
+  ? {
+      back: 'Zurück zum Blog',
+      all: 'Alle Kategorien',
+      empty: 'In dieser Kategorie gibt es noch keine Artikel.',
+      ctaTitle: 'Explore more.',
+      ctaLead: 'Browse all articles, follow the changelog, or join the RFC process. The Wombat blog is open source and community-written.',
+      allArticles: 'All articles',
+      changelog: 'Changelog',
+      rfc: 'RFC tracker',
+      categoryPrefix: '/de/blog/category/',
+      blogIndex: '/de/blog/',
+      changelogHref: '/changelog/',
+      rfcHref: '/rfc/',
+    }
+  : {
+      back: 'Back to Blog',
+      all: 'All categories',
+      empty: 'No articles in this category yet.',
+      ctaTitle: 'Explore more.',
+      ctaLead: 'Browse all articles, follow the changelog, or join the RFC process. The Wombat blog is open source and community-written.',
+      allArticles: 'All articles',
+      changelog: 'Changelog',
+      rfc: 'RFC tracker',
+      categoryPrefix: '/blog/category/',
+      blogIndex: '/blog/',
+      changelogHref: '/changelog/',
+      rfcHref: '/rfc/',
+    };
+---
+
+<div class="blg-page">
+  <section class="blg-hero">
+    <div class="dl-wrap">
+      <h1 class="blg-hero__title dl-rise">{title || category.replace(/_/g, ' ')}</h1>
+      <p class="blg-hero__lead dl-rise dl-d1">{description || (de ? `Alle Artikel in der Kategorie ${category.replace(/_/g, ' ')}.` : `All articles in the ${category.replace(/_/g, ' ')} category.`)}</p>
+    </div>
+  </section>
+
+  <section class="dl-section" style="padding-top: 0;">
+    <div class="dl-wrap">
+      <div class="dl-quiet-row blg-filters dl-rise dl-d2">
+        <span class="dl-quiet-row__intro">{copy.all}:</span>
+        <div class="dl-quiet-row__names blg-filters__names">
+          {allCategories.map((value) => (
+            <a class:list={{ 'is-active': value === category }} href={`${copy.categoryPrefix}${categorySlug(value)}/`}>
+              {value.replace(/_/g, ' ')}
+            </a>
+          ))}
+        </div>
+      </div>
+
+      {posts.length > 0 ? (
+        <div class="blg-grid">
+          {posts.map((post) => <BlogCard lang={lang} post={post} />)}
+        </div>
+      ) : (
+        <p class="blg-empty">{copy.empty}</p>
+      )}
+
+      <div class="blg-pager dl-rise">
+        <a class="wf6-btn wf6-btn--line" href={copy.blogIndex}>{copy.back}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="dl-section blg-cta-section">
+    <div class="dl-wrap">
+      <div class="blg-cta dl-rise">
+        <h2 class="dl-heading">{copy.ctaTitle}</h2>
+        <p class="dl-lead">{copy.ctaLead}</p>
+        <div class="blg-cta__actions">
+          <a class="wf6-btn wf6-btn--pill" href={copy.blogIndex}>
+            {copy.allArticles}
+            <span class="wf6-btn__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M7 7h10v10" /></svg>
+            </span>
+          </a>
+          <a class="wf6-btn wf6-btn--line" href={copy.changelogHref}>{copy.changelog}</a>
+          <a class="wf6-btn wf6-btn--line" href={copy.rfcHref}>{copy.rfc}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<HubReveal />

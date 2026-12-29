@@ -1,0 +1,2108 @@
+[
+  {
+    "url": "/",
+    "kind": "page"
+  },
+  {
+    "url": "/404.html",
+    "kind": "page"
+  },
+  {
+    "url": "/about/",
+    "kind": "page"
+  },
+  {
+    "url": "/advent/",
+    "kind": "page"
+  },
+  {
+    "url": "/blog/",
+    "kind": "blog-index"
+  },
+  {
+    "url": "/blog/category/best-practices/",
+    "kind": "blog-category"
+  },
+  {
+    "url": "/blog/category/cloud/",
+    "kind": "blog-category"
+  },
+  {
+    "url": "/blog/category/governance/",
+    "kind": "blog-category"
+  },
+  {
+    "url": "/blog/category/open-source/",
+    "kind": "blog-category"
+  },
+  {
+    "url": "/brand/",
+    "kind": "page"
+  },
+  {
+    "url": "/category/best-practices/",
+    "kind": "archive"
+  },
+  {
+    "url": "/category/cloud/",
+    "kind": "archive"
+  },
+  {
+    "url": "/category/governance/",
+    "kind": "archive"
+  },
+  {
+    "url": "/category/open-source/",
+    "kind": "archive"
+  },
+  {
+    "url": "/changelog/",
+    "kind": "page"
+  },
+  {
+    "url": "/cloud/",
+    "kind": "page"
+  },
+  {
+    "url": "/cloud/2025/11/25/waf-a-new-approach/",
+    "kind": "post"
+  },
+  {
+    "url": "/cloud/2025/11/25/waf-ein-neuer-ansatz/",
+    "kind": "post"
+  },
+  {
+    "url": "/cloud/alicloud/",
+    "kind": "page"
+  },
+  {
+    "url": "/cloud/aws/",
+    "kind": "page"
+  },
+  {
+    "url": "/cloud/azure/",
+    "kind": "page"
+  },
+  {
+    "url": "/cloud/best_practices/2026/01/31/waf2p-because-best-practices-sometimes-arent/",
+    "kind": "post"
+  },
+  {
+    "url": "/cloud/best_practices/2026/01/31/waf2p-weil-best-practices-manchmal-keine-sind/",
+    "kind": "post"
+  },
+  {
+    "url": "/cloud/cleura/",
+    "kind": "page"
+  },
+  {
+    "url": "/cloud/coverage/",
+    "kind": "page"
+  },
+  {
+    "url": "/cloud/cyso/",
+    "kind": "page"
+  },
+  {
+    "url": "/cloud/exoscale/",
+    "kind": "page"
+  },
+  {
+    "url": "/cloud/gcp/",
+    "kind": "page"
+  },
+  {
+    "url": "/cloud/hetzner/",
+    "kind": "page"
+  },
+  {
+    "url": "/cloud/infomaniak/",
+    "kind": "page"
+  },
+  {
+    "url": "/cloud/ionos/",
+    "kind": "page"
+  },
+  {
+    "url": "/cloud/leafcloud/",
+    "kind": "page"
+  },
+  {
+    "url": "/cloud/leaseweb/",
+    "kind": "page"
+  },
+  {
+    "url": "/cloud/map/",
+    "kind": "page"
+  },
+  {
+    "url": "/cloud/methodology/",
+    "kind": "page"
+  },
+  {
+    "url": "/cloud/numspot/",
+    "kind": "page"
+  },
+  {
+    "url": "/cloud/oci/",
+    "kind": "page"
+  },
+  {
+    "url": "/cloud/open_source/governance/2026/03/14/60-days-to-frankfurt/",
+    "kind": "post"
+  },
+  {
+    "url": "/cloud/open_source/governance/2026/03/14/60-tage-bis-frankfurt/",
+    "kind": "post"
+  },
+  {
+    "url": "/cloud/open-telekom-cloud/",
+    "kind": "page"
+  },
+  {
+    "url": "/cloud/outscale/",
+    "kind": "page"
+  },
+  {
+    "url": "/cloud/ovh/",
+    "kind": "page"
+  },
+  {
+    "url": "/cloud/plusserver/",
+    "kind": "page"
+  },
+  {
+    "url": "/cloud/scaleway/",
+    "kind": "page"
+  },
+  {
+    "url": "/cloud/seeweb/",
+    "kind": "page"
+  },
+  {
+    "url": "/cloud/sina-cloud/",
+    "kind": "page"
+  },
+  {
+    "url": "/cloud/stackit/",
+    "kind": "page"
+  },
+  {
+    "url": "/cloud/syselev/",
+    "kind": "page"
+  },
+  {
+    "url": "/cloud/upcloud/",
+    "kind": "page"
+  },
+  {
+    "url": "/cloud/yandex/",
+    "kind": "page"
+  },
+  {
+    "url": "/code-of-conduct/",
+    "kind": "page"
+  },
+  {
+    "url": "/comparison/",
+    "kind": "page"
+  },
+  {
+    "url": "/compliance/",
+    "kind": "page"
+  },
+  {
+    "url": "/compliance/c3a/",
+    "kind": "page"
+  },
+  {
+    "url": "/compliance/c5/",
+    "kind": "page"
+  },
+  {
+    "url": "/compliance/dora/",
+    "kind": "page"
+  },
+  {
+    "url": "/compliance/finma/",
+    "kind": "page"
+  },
+  {
+    "url": "/compliance/isg/",
+    "kind": "page"
+  },
+  {
+    "url": "/compliance/nfadp/",
+    "kind": "page"
+  },
+  {
+    "url": "/compliance/nis2/",
+    "kind": "page"
+  },
+  {
+    "url": "/conferences/",
+    "kind": "page"
+  },
+  {
+    "url": "/contributing/",
+    "kind": "page"
+  },
+  {
+    "url": "/contributors/",
+    "kind": "page"
+  },
+  {
+    "url": "/contributors/badge/",
+    "kind": "page"
+  },
+  {
+    "url": "/contributors/ranks/",
+    "kind": "page"
+  },
+  {
+    "url": "/controls/",
+    "kind": "page"
+  },
+  {
+    "url": "/cto/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/404.html",
+    "kind": "page"
+  },
+  {
+    "url": "/de/about/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/advent/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/blog/",
+    "kind": "blog-index"
+  },
+  {
+    "url": "/de/blog/category/best-practices/",
+    "kind": "blog-category"
+  },
+  {
+    "url": "/de/blog/category/cloud/",
+    "kind": "blog-category"
+  },
+  {
+    "url": "/de/blog/category/governance/",
+    "kind": "blog-category"
+  },
+  {
+    "url": "/de/blog/category/open-source/",
+    "kind": "blog-category"
+  },
+  {
+    "url": "/de/brand/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/changelog/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cloud/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cloud/alicloud/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cloud/aws/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cloud/azure/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cloud/cleura/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cloud/coverage/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cloud/cyso/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cloud/exoscale/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cloud/gcp/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cloud/hetzner/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cloud/infomaniak/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cloud/ionos/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cloud/leafcloud/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cloud/leaseweb/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cloud/map/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cloud/methodology/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cloud/numspot/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cloud/oci/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cloud/open-telekom-cloud/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cloud/outscale/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cloud/ovh/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cloud/plusserver/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cloud/scaleway/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cloud/seeweb/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cloud/sina-cloud/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cloud/stackit/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cloud/syselev/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cloud/upcloud/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cloud/yandex/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/code-of-conduct/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/comparison/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/compliance/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/compliance/c3a/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/compliance/c5/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/compliance/dora/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/compliance/finma/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/compliance/isg/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/compliance/nfadp/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/compliance/nis2/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/conferences/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/contributing/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/controls/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/cto/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/faq/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/glossary/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/governance-community/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/impressum/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/legal/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/newsletter/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/pass/",
+    "kind": "redirect",
+    "redirectTo": "/de/wombatpass/"
+  },
+  {
+    "url": "/de/pillars/",
+    "kind": "redirect",
+    "redirectTo": "/de/saeulen/"
+  },
+  {
+    "url": "/de/pillars/agentic/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/pillars/cost-optimization/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/pillars/operational-excellence/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/pillars/performance-efficiency/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/pillars/reliability/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/pillars/security/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/pillars/sovereign/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/pillars/sustainability/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/press/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/rfc/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/roadmap/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/roles/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/saeulen/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/sovereignty/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/staff_members/artem/",
+    "kind": "staff"
+  },
+  {
+    "url": "/de/staff_members/sascha/",
+    "kind": "staff"
+  },
+  {
+    "url": "/de/staff_members/sebastian/",
+    "kind": "staff"
+  },
+  {
+    "url": "/de/staff_members/tim/",
+    "kind": "staff"
+  },
+  {
+    "url": "/de/stay-updated/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/swiss-market/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/translations/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/trust/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/use-cases/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/use-cases/academic-cloud-course/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/use-cases/fintech-compliance/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/use-cases/platform-golden-paths/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/use-cases/sustainability-rightsizing/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/vision/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/wafpass-action/",
+    "kind": "redirect",
+    "redirectTo": "/de/wombatpass-action/"
+  },
+  {
+    "url": "/de/wafpass-install/",
+    "kind": "redirect",
+    "redirectTo": "/de/wombatpass-install/"
+  },
+  {
+    "url": "/de/wafpass-mcp/",
+    "kind": "redirect",
+    "redirectTo": "/de/wombatpass-mcp/"
+  },
+  {
+    "url": "/de/wafpass/",
+    "kind": "redirect",
+    "redirectTo": "/de/wombatpass/"
+  },
+  {
+    "url": "/de/wafpass/scorecard/",
+    "kind": "redirect",
+    "redirectTo": "/de/wombatpass/scorecard/"
+  },
+  {
+    "url": "/de/why-not/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/wombat/",
+    "kind": "app"
+  },
+  {
+    "url": "/de/wombatpass-action/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/wombatpass-install/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/wombatpass-mcp/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/wombatpass/",
+    "kind": "page"
+  },
+  {
+    "url": "/de/wombatpass/scorecard/",
+    "kind": "app"
+  },
+  {
+    "url": "/es/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/404.html",
+    "kind": "page"
+  },
+  {
+    "url": "/es/about/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/advent/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/changelog/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/code-of-conduct/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/comparison/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/conferences/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/contributing/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/controls/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/cto/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/faq/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/glossary/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/governance-community/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/impressum/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/legal/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/pass/",
+    "kind": "redirect",
+    "redirectTo": "/es/wombatpass/"
+  },
+  {
+    "url": "/es/pillars/",
+    "kind": "redirect",
+    "redirectTo": "/es/saeulen/"
+  },
+  {
+    "url": "/es/pillars/agentic/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/pillars/cost-optimization/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/pillars/operational-excellence/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/pillars/performance-efficiency/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/pillars/reliability/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/pillars/security/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/pillars/sovereign/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/pillars/sustainability/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/press/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/rfc/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/roadmap/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/roles/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/saeulen/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/stay-updated/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/translations/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/use-cases/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/use-cases/academic-cloud-course/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/use-cases/fintech-compliance/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/use-cases/platform-golden-paths/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/use-cases/sustainability-rightsizing/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/vision/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/wafpass-action/",
+    "kind": "redirect",
+    "redirectTo": "/es/wombatpass-action/"
+  },
+  {
+    "url": "/es/wafpass-install/",
+    "kind": "redirect",
+    "redirectTo": "/es/wombatpass-install/"
+  },
+  {
+    "url": "/es/wafpass-mcp/",
+    "kind": "redirect",
+    "redirectTo": "/es/wombatpass-mcp/"
+  },
+  {
+    "url": "/es/wafpass/",
+    "kind": "redirect",
+    "redirectTo": "/es/wombatpass/"
+  },
+  {
+    "url": "/es/why-not/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/wombatpass-action/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/wombatpass-install/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/wombatpass-mcp/",
+    "kind": "page"
+  },
+  {
+    "url": "/es/wombatpass/",
+    "kind": "page"
+  },
+  {
+    "url": "/faq/",
+    "kind": "page"
+  },
+  {
+    "url": "/for/",
+    "kind": "page"
+  },
+  {
+    "url": "/for/cisos/",
+    "kind": "page"
+  },
+  {
+    "url": "/for/finops/",
+    "kind": "page"
+  },
+  {
+    "url": "/for/platform-teams/",
+    "kind": "page"
+  },
+  {
+    "url": "/for/sustainability/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/404.html",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/about/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/advent/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/changelog/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/code-of-conduct/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/comparison/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/conferences/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/contributing/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/controls/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/cto/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/faq/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/glossary/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/governance-community/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/impressum/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/legal/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/pass/",
+    "kind": "redirect",
+    "redirectTo": "/fr/wombatpass/"
+  },
+  {
+    "url": "/fr/pillars/",
+    "kind": "redirect",
+    "redirectTo": "/fr/saeulen/"
+  },
+  {
+    "url": "/fr/pillars/agentic/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/pillars/cost-optimization/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/pillars/operational-excellence/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/pillars/performance-efficiency/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/pillars/reliability/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/pillars/security/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/pillars/sovereign/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/pillars/sustainability/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/press/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/rfc/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/roadmap/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/roles/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/saeulen/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/stay-updated/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/translations/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/use-cases/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/use-cases/academic-cloud-course/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/use-cases/fintech-compliance/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/use-cases/platform-golden-paths/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/use-cases/sustainability-rightsizing/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/vision/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/wafpass-action/",
+    "kind": "redirect",
+    "redirectTo": "/fr/wombatpass-action/"
+  },
+  {
+    "url": "/fr/wafpass-install/",
+    "kind": "redirect",
+    "redirectTo": "/fr/wombatpass-install/"
+  },
+  {
+    "url": "/fr/wafpass-mcp/",
+    "kind": "redirect",
+    "redirectTo": "/fr/wombatpass-mcp/"
+  },
+  {
+    "url": "/fr/wafpass/",
+    "kind": "redirect",
+    "redirectTo": "/fr/wombatpass/"
+  },
+  {
+    "url": "/fr/why-not/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/wombatpass-action/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/wombatpass-install/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/wombatpass-mcp/",
+    "kind": "page"
+  },
+  {
+    "url": "/fr/wombatpass/",
+    "kind": "page"
+  },
+  {
+    "url": "/glossary/",
+    "kind": "page"
+  },
+  {
+    "url": "/governance-community/",
+    "kind": "page"
+  },
+  {
+    "url": "/governance/cloud/open_source/2026/04/13/exit-is-not-freedom/",
+    "kind": "post"
+  },
+  {
+    "url": "/governance/cloud/open_source/2026/04/13/exit-ist-flucht/",
+    "kind": "post"
+  },
+  {
+    "url": "/governance/open_source/cloud/2026/10/29/wombat-die-neue-stimme-von-wafpp/",
+    "kind": "post"
+  },
+  {
+    "url": "/governance/open_source/cloud/2026/10/29/wombat-the-new-voice-of-wafpp/",
+    "kind": "post"
+  },
+  {
+    "url": "/impressum/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/404.html",
+    "kind": "page"
+  },
+  {
+    "url": "/it/about/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/advent/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/changelog/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/code-of-conduct/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/comparison/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/conferences/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/contributing/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/controls/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/cto/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/faq/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/glossary/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/governance-community/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/impressum/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/legal/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/pass/",
+    "kind": "redirect",
+    "redirectTo": "/it/wombatpass/"
+  },
+  {
+    "url": "/it/pillars/",
+    "kind": "redirect",
+    "redirectTo": "/it/saeulen/"
+  },
+  {
+    "url": "/it/pillars/agentic/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/pillars/cost-optimization/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/pillars/operational-excellence/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/pillars/performance-efficiency/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/pillars/reliability/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/pillars/security/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/pillars/sovereign/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/pillars/sustainability/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/press/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/rfc/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/roadmap/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/roles/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/saeulen/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/stay-updated/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/translations/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/use-cases/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/use-cases/academic-cloud-course/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/use-cases/fintech-compliance/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/use-cases/platform-golden-paths/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/use-cases/sustainability-rightsizing/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/vision/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/wafpass-action/",
+    "kind": "redirect",
+    "redirectTo": "/it/wombatpass-action/"
+  },
+  {
+    "url": "/it/wafpass-install/",
+    "kind": "redirect",
+    "redirectTo": "/it/wombatpass-install/"
+  },
+  {
+    "url": "/it/wafpass-mcp/",
+    "kind": "redirect",
+    "redirectTo": "/it/wombatpass-mcp/"
+  },
+  {
+    "url": "/it/wafpass/",
+    "kind": "redirect",
+    "redirectTo": "/it/wombatpass/"
+  },
+  {
+    "url": "/it/why-not/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/wombatpass-action/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/wombatpass-install/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/wombatpass-mcp/",
+    "kind": "page"
+  },
+  {
+    "url": "/it/wombatpass/",
+    "kind": "page"
+  },
+  {
+    "url": "/legal/",
+    "kind": "page"
+  },
+  {
+    "url": "/newsletter/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/404.html",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/about/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/advent/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/changelog/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/code-of-conduct/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/comparison/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/conferences/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/contributing/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/controls/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/cto/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/faq/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/glossary/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/governance-community/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/impressum/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/legal/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/pass/",
+    "kind": "redirect",
+    "redirectTo": "/nl/wombatpass/"
+  },
+  {
+    "url": "/nl/pillars/",
+    "kind": "redirect",
+    "redirectTo": "/nl/saeulen/"
+  },
+  {
+    "url": "/nl/pillars/agentic/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/pillars/cost-optimization/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/pillars/operational-excellence/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/pillars/performance-efficiency/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/pillars/reliability/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/pillars/security/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/pillars/sovereign/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/pillars/sustainability/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/press/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/rfc/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/roadmap/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/roles/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/saeulen/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/stay-updated/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/translations/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/use-cases/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/use-cases/academic-cloud-course/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/use-cases/fintech-compliance/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/use-cases/platform-golden-paths/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/use-cases/sustainability-rightsizing/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/vision/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/wafpass-action/",
+    "kind": "redirect",
+    "redirectTo": "/nl/wombatpass-action/"
+  },
+  {
+    "url": "/nl/wafpass-install/",
+    "kind": "redirect",
+    "redirectTo": "/nl/wombatpass-install/"
+  },
+  {
+    "url": "/nl/wafpass-mcp/",
+    "kind": "redirect",
+    "redirectTo": "/nl/wombatpass-mcp/"
+  },
+  {
+    "url": "/nl/wafpass/",
+    "kind": "redirect",
+    "redirectTo": "/nl/wombatpass/"
+  },
+  {
+    "url": "/nl/why-not/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/wombatpass-action/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/wombatpass-install/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/wombatpass-mcp/",
+    "kind": "page"
+  },
+  {
+    "url": "/nl/wombatpass/",
+    "kind": "page"
+  },
+  {
+    "url": "/pass/",
+    "kind": "redirect",
+    "redirectTo": "/wombatpass/"
+  },
+  {
+    "url": "/pillars/",
+    "kind": "redirect",
+    "redirectTo": "/saeulen/"
+  },
+  {
+    "url": "/pillars/agentic/",
+    "kind": "page"
+  },
+  {
+    "url": "/pillars/cost-optimization/",
+    "kind": "page"
+  },
+  {
+    "url": "/pillars/operational-excellence/",
+    "kind": "page"
+  },
+  {
+    "url": "/pillars/performance-efficiency/",
+    "kind": "page"
+  },
+  {
+    "url": "/pillars/reliability/",
+    "kind": "page"
+  },
+  {
+    "url": "/pillars/security/",
+    "kind": "page"
+  },
+  {
+    "url": "/pillars/sovereign/",
+    "kind": "page"
+  },
+  {
+    "url": "/pillars/sustainability/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/404.html",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/about/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/advent/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/changelog/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/code-of-conduct/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/comparison/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/conferences/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/contributing/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/controls/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/cto/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/faq/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/glossary/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/governance-community/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/impressum/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/legal/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/pass/",
+    "kind": "redirect",
+    "redirectTo": "/pl/wombatpass/"
+  },
+  {
+    "url": "/pl/pillars/",
+    "kind": "redirect",
+    "redirectTo": "/pl/saeulen/"
+  },
+  {
+    "url": "/pl/pillars/agentic/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/pillars/cost-optimization/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/pillars/operational-excellence/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/pillars/performance-efficiency/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/pillars/reliability/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/pillars/security/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/pillars/sovereign/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/pillars/sustainability/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/press/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/rfc/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/roadmap/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/roles/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/saeulen/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/stay-updated/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/translations/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/use-cases/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/use-cases/academic-cloud-course/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/use-cases/fintech-compliance/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/use-cases/platform-golden-paths/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/use-cases/sustainability-rightsizing/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/vision/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/wafpass-action/",
+    "kind": "redirect",
+    "redirectTo": "/pl/wombatpass-action/"
+  },
+  {
+    "url": "/pl/wafpass-install/",
+    "kind": "redirect",
+    "redirectTo": "/pl/wombatpass-install/"
+  },
+  {
+    "url": "/pl/wafpass-mcp/",
+    "kind": "redirect",
+    "redirectTo": "/pl/wombatpass-mcp/"
+  },
+  {
+    "url": "/pl/wafpass/",
+    "kind": "redirect",
+    "redirectTo": "/pl/wombatpass/"
+  },
+  {
+    "url": "/pl/why-not/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/wombatpass-action/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/wombatpass-install/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/wombatpass-mcp/",
+    "kind": "page"
+  },
+  {
+    "url": "/pl/wombatpass/",
+    "kind": "page"
+  },
+  {
+    "url": "/press/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/404.html",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/about/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/advent/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/changelog/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/code-of-conduct/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/comparison/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/conferences/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/contributing/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/controls/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/cto/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/faq/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/glossary/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/governance-community/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/impressum/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/legal/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/pass/",
+    "kind": "redirect",
+    "redirectTo": "/pt/wombatpass/"
+  },
+  {
+    "url": "/pt/pillars/",
+    "kind": "redirect",
+    "redirectTo": "/pt/saeulen/"
+  },
+  {
+    "url": "/pt/pillars/agentic/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/pillars/cost-optimization/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/pillars/operational-excellence/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/pillars/performance-efficiency/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/pillars/reliability/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/pillars/security/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/pillars/sovereign/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/pillars/sustainability/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/press/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/rfc/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/roadmap/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/roles/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/saeulen/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/stay-updated/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/translations/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/use-cases/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/use-cases/academic-cloud-course/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/use-cases/fintech-compliance/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/use-cases/platform-golden-paths/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/use-cases/sustainability-rightsizing/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/vision/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/wafpass-action/",
+    "kind": "redirect",
+    "redirectTo": "/pt/wombatpass-action/"
+  },
+  {
+    "url": "/pt/wafpass-install/",
+    "kind": "redirect",
+    "redirectTo": "/pt/wombatpass-install/"
+  },
+  {
+    "url": "/pt/wafpass-mcp/",
+    "kind": "redirect",
+    "redirectTo": "/pt/wombatpass-mcp/"
+  },
+  {
+    "url": "/pt/wafpass/",
+    "kind": "redirect",
+    "redirectTo": "/pt/wombatpass/"
+  },
+  {
+    "url": "/pt/why-not/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/wombatpass-action/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/wombatpass-install/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/wombatpass-mcp/",
+    "kind": "page"
+  },
+  {
+    "url": "/pt/wombatpass/",
+    "kind": "page"
+  },
+  {
+    "url": "/rfc/",
+    "kind": "page"
+  },
+  {
+    "url": "/roadmap/",
+    "kind": "page"
+  },
+  {
+    "url": "/roles/",
+    "kind": "page"
+  },
+  {
+    "url": "/saeulen/",
+    "kind": "page"
+  },
+  {
+    "url": "/sovereignty/",
+    "kind": "page"
+  },
+  {
+    "url": "/staff_members/artem/",
+    "kind": "staff"
+  },
+  {
+    "url": "/staff_members/sascha/",
+    "kind": "staff"
+  },
+  {
+    "url": "/staff_members/sebastian/",
+    "kind": "staff"
+  },
+  {
+    "url": "/staff_members/tim/",
+    "kind": "staff"
+  },
+  {
+    "url": "/stay-updated/",
+    "kind": "page"
+  },
+  {
+    "url": "/swiss-market/",
+    "kind": "page"
+  },
+  {
+    "url": "/translations/",
+    "kind": "page"
+  },
+  {
+    "url": "/trust/",
+    "kind": "page"
+  },
+  {
+    "url": "/use-cases/",
+    "kind": "page"
+  },
+  {
+    "url": "/use-cases/academic-cloud-course/",
+    "kind": "page"
+  },
+  {
+    "url": "/use-cases/fintech-compliance/",
+    "kind": "page"
+  },
+  {
+    "url": "/use-cases/platform-golden-paths/",
+    "kind": "page"
+  },
+  {
+    "url": "/use-cases/sustainability-rightsizing/",
+    "kind": "page"
+  },
+  {
+    "url": "/vision/",
+    "kind": "page"
+  },
+  {
+    "url": "/wafpass-action/",
+    "kind": "redirect",
+    "redirectTo": "/wombatpass-action/"
+  },
+  {
+    "url": "/wafpass-install/",
+    "kind": "redirect",
+    "redirectTo": "/wombatpass-install/"
+  },
+  {
+    "url": "/wafpass-mcp/",
+    "kind": "redirect",
+    "redirectTo": "/wombatpass-mcp/"
+  },
+  {
+    "url": "/wafpass/",
+    "kind": "redirect",
+    "redirectTo": "/wombatpass/"
+  },
+  {
+    "url": "/wafpass/scorecard/",
+    "kind": "redirect",
+    "redirectTo": "/wombatpass/scorecard/"
+  },
+  {
+    "url": "/why-not/",
+    "kind": "page"
+  },
+  {
+    "url": "/wombat/",
+    "kind": "app"
+  },
+  {
+    "url": "/wombatpass-action/",
+    "kind": "page"
+  },
+  {
+    "url": "/wombatpass-install/",
+    "kind": "page"
+  },
+  {
+    "url": "/wombatpass-mcp/",
+    "kind": "page"
+  },
+  {
+    "url": "/wombatpass/",
+    "kind": "page"
+  },
+  {
+    "url": "/wombatpass/scorecard/",
+    "kind": "app"
+  }
+]

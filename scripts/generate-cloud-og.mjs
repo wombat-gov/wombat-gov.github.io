@@ -15,8 +15,8 @@ import { load as yamlLoad } from 'js-yaml'
 import { chromium } from 'playwright'
 
 const ROOT = process.cwd()
-const OUT = path.join(ROOT, 'images/og/cloud')
-const MAP_DIR = path.join(ROOT, 'images/cloud-regions')
+const OUT = path.join(ROOT, 'astro/public/images/og/cloud')
+const MAP_DIR = path.join(ROOT, 'astro/public/images/cloud-regions')
 
 const FONTS = {
   display: 'league-spartan-latin-600-normal.woff2',
@@ -74,10 +74,10 @@ function escapeHtml(value) {
 
 const FONT_DISPLAY = readFont(FONTS.display)
 const FONT_BODY = readFont(FONTS.body)
-const MASCOT = innerSvg(readSvg('images/brand/mascot/wombat-avatar.svg'))
+const MASCOT = innerSvg(readSvg('astro/public/images/brand/mascot/wombat-avatar.svg'))
 
-const clouds = yamlLoad(fs.readFileSync(path.join(ROOT, '_data/clouds.yml'), 'utf8')).clouds
-const regions = yamlLoad(fs.readFileSync(path.join(ROOT, '_data/cloud_regions.yml'), 'utf8'))
+const clouds = yamlLoad(fs.readFileSync(path.join(ROOT, 'astro/content-source/data/clouds.yml'), 'utf8')).clouds
+const regions = yamlLoad(fs.readFileSync(path.join(ROOT, 'astro/content-source/data/cloud_regions.yml'), 'utf8'))
 
 function cardHtml(cloud, slug, lang) {
   const t = COPY[lang]

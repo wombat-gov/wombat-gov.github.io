@@ -1,0 +1,219 @@
+---
+import type { Locale } from '../../i18n/routes';
+import { postsForLang, categorySlug } from '../../data/posts';
+import BlogCard from './BlogCard.astro';
+import HubReveal from '../hub/HubReveal.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const de = lang === 'de';
+const langPosts = postsForLang(lang);
+const categories = [...new Set(langPosts.flatMap((post) => post.categories))];
+
+const copy = de
+  ? {
+      title: 'Blog.',
+      lead: 'Updates, Hintergründe und neue Inhalte rund um Wombat.',
+      latest: 'Neueste Artikel',
+      write: 'Für uns schreiben',
+      stats: [
+        [String(langPosts.length), 'Veröffentlichte Artikel'],
+        [String(categories.length), 'Behandelte Themen'],
+        ['EN & DE', 'Sprachen'],
+        ['Offen', 'Auf GitHub geschrieben'],
+      ],
+      latestTitle: 'Neueste Artikel.',
+      latestLead: 'Beiträge von den Menschen, die Wombat entwickeln — über Architektur, Governance und gelegentlich auch Meinung.',
+      browse: 'Nach Thema stöbern:',
+      empty: 'Noch keine Artikel — schreiben Sie den ersten.',
+      writeTitle: 'Teilen Sie Ihre Perspektive.',
+      writeLead: 'Der Wombat-Blog wird von der Community geschrieben und ist Open Source. Wenn Sie in Cloud-Architektur, Platform Engineering oder Governance arbeiten — Ihre Erfahrung gehört hierher.',
+      writeCards: [
+        ['file-text', 'Technische Artikel', 'Deep Dives zu Wombat-Säulen, Cloud-Souveränität, Multi-Cloud-Patterns oder Framework-Vergleichen — fundiert durch echte Engineering-Entscheidungen.'],
+        ['lightbulb', 'Fallstudien & Erfahrungen', 'Wombat in einem echten Projekt eingesetzt? Ein Assessment durchgeführt? Eine Lücke in bestehenden Frameworks entdeckt? Schreiben Sie darüber — die Community lernt aus konkreten Beispielen.'],
+        ['git-pull-request', 'PR eröffnen', 'Beiträge liegen als Markdown im GitHub-Repository. Entwerfen Sie in einem Branch und eröffnen Sie einen PR — der Redaktionsprozess ist vollständig transparent und wird von der Community geprüft.'],
+      ],
+      formatsTitle: 'Wonach wir suchen',
+      formats: [
+        ['shield', 'Cloud-Souveränität & Compliance', 'Regulatorische Anforderungen · Datenresidenz · Exit-Fähigkeit'],
+        ['layers', 'Multi-Cloud & Platform Engineering', 'IDP-Design · Golden Paths · Portabilität von Workloads'],
+        ['scale', 'Governance & offene Standards', 'Framework-Vergleiche · RFC-Prozess · Anbieterneutrale Kriterien'],
+        ['bar-chart-2', 'Architektur-Assessments', 'Wombat in der Praxis · Erfahrungen mit dem Scoring · Säulen im Detail'],
+      ],
+      formatsNote: 'Keine Mindestlänge und keine Formatvorgaben. Ein kurzer Beitrag mit einer konkreten Erkenntnis ist wertvoller als ein langer ohne.',
+      startGithub: 'Auf GitHub starten',
+      ctaTitle: 'Bleiben Sie auf dem Laufenden.',
+      ctaLead: 'Folgen Sie dem Blog, dem Changelog oder dem RFC-Tracker. Wombat entsteht öffentlich, und jedes Update wird mit der Community geteilt.',
+      changelog: 'Changelog',
+      rfc: 'RFC-Tracker',
+      subscribe: 'Abonnieren',
+      changelogHref: '/de/changelog/',
+      rfcHref: '/de/rfc/',
+      subscribeHref: '/de/stay-updated/',
+      categoryPrefix: '/de/blog/category/',
+    }
+  : {
+      title: 'Blog.',
+      lead: 'Updates, insights, and new content around Wombat.',
+      latest: 'Latest articles',
+      write: 'Write for us',
+      stats: [
+        [String(langPosts.length), 'Articles published'],
+        [String(categories.length), 'Topics covered'],
+        ['EN & DE', 'Languages'],
+        ['Open', 'Written on GitHub'],
+      ],
+      latestTitle: 'Latest articles.',
+      latestLead: 'Writing from the people building Wombat — architecture, governance, and the occasional opinion.',
+      browse: 'Browse by topic:',
+      empty: 'No articles yet — be the first to write one.',
+      writeTitle: 'Share your perspective.',
+      writeLead: 'The Wombat blog is community-written and open source. If you work in cloud architecture, platform engineering, or governance — your experience belongs here.',
+      writeCards: [
+        ['file-text', 'Technical articles', 'Deep dives into Wombat pillars, cloud sovereignty, multi-cloud patterns, or framework comparisons — grounded in real engineering decisions.'],
+        ['lightbulb', 'Case studies & experiences', 'Applied Wombat in a real project? Ran an assessment? Encountered a gap in existing frameworks? Write it up — the community learns from concrete examples.'],
+        ['git-pull-request', 'Open a PR', 'Posts live in the GitHub repo as Markdown. Draft in a branch, open a PR — the editorial process is fully transparent and community-reviewed.'],
+      ],
+      formatsTitle: "What we're looking for",
+      formats: [
+        ['shield', 'Cloud sovereignty & compliance', 'Regulatory requirements · Data residency · Exit capability'],
+        ['layers', 'Multi-cloud & platform engineering', 'IDP design · Golden paths · Workload portability'],
+        ['scale', 'Governance & open standards', 'Framework comparisons · RFC process · Vendor-neutral criteria'],
+        ['bar-chart-2', 'Architecture assessments', 'Wombat in practice · Scoring experiences · Pillar deep dives'],
+      ],
+      formatsNote: 'No minimum length or format requirements. A short post with a concrete insight is more valuable than a long one without one.',
+      startGithub: 'Start on GitHub',
+      ctaTitle: 'Stay in the loop.',
+      ctaLead: 'Follow the blog, the changelog, or the RFC tracker. Wombat is built in public and every update is shared with the community.',
+      changelog: 'Changelog',
+      rfc: 'RFC tracker',
+      subscribe: 'Subscribe',
+      changelogHref: '/changelog/',
+      rfcHref: '/rfc/',
+      subscribeHref: '/stay-updated/',
+      categoryPrefix: '/blog/category/',
+    };
+---
+
+<div class="blg-page">
+  <section class="blg-hero">
+    <div class="dl-wrap">
+      <h1 class="blg-hero__title dl-rise">{copy.title}</h1>
+      <p class="blg-hero__lead dl-rise dl-d1">{copy.lead}</p>
+      <div class="blg-hero__actions dl-rise dl-d2">
+        <a class="wf6-btn wf6-btn--pill" href="#posts">
+          {copy.latest}
+          <span class="wf6-btn__arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M7 7h10v10" /></svg>
+          </span>
+        </a>
+        <a class="wf6-btn wf6-btn--line" href="#write-for-us">{copy.write}</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="blg-stats">
+    <div class="dl-wrap">
+      <div class="dl-stats__grid dl-rise">
+        {copy.stats.map(([value, label]) => (
+          <div class="dl-stat"><div class="dl-stat__num">{value}</div><div class="dl-stat__label">{label}</div></div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="dl-section" id="posts">
+    <div class="dl-wrap">
+      <div class="blg-section-head dl-rise">
+        <h2 class="dl-heading">{copy.latestTitle}</h2>
+        <p class="dl-lead">{copy.latestLead}</p>
+      </div>
+
+      {categories.length > 0 && (
+        <div class="dl-quiet-row blg-filters dl-rise" style="margin-top: 28px;">
+          <span class="dl-quiet-row__intro">{copy.browse}</span>
+          <div class="dl-quiet-row__names blg-filters__names">
+            {categories.map((category) => (
+              <a href={`${copy.categoryPrefix}${categorySlug(category)}/`}>{category.replace(/_/g, ' ')}</a>
+            ))}
+          </div>
+        </div>
+      )}
+
+      {langPosts.length > 0 ? (
+        <div class="blg-grid">
+          {langPosts.map((post) => <BlogCard lang={lang} post={post} />)}
+        </div>
+      ) : (
+        <p class="blg-empty">{copy.empty}</p>
+      )}
+    </div>
+  </section>
+
+  <section class="blg-write" id="write-for-us">
+    <div class="dl-wrap">
+      <div class="blg-section-head dl-rise">
+        <h2 class="dl-heading">{copy.writeTitle}</h2>
+        <p class="dl-lead">{copy.writeLead}</p>
+      </div>
+
+      <div class="blg-write__grid">
+        {copy.writeCards.map(([icon, title, desc], index) => (
+          <article class={`blg-write__card dl-rise${index ? ` dl-d${index}` : ''}`}>
+            <div class="blg-write__icon"><i data-lucide={icon} aria-hidden="true"></i></div>
+            <h3 class="blg-write__title">{title}</h3>
+            <p class="blg-write__desc">{desc}</p>
+          </article>
+        ))}
+      </div>
+
+      <div class="blg-write__formats dl-rise">
+        <div class="blg-write__formats-title">{copy.formatsTitle}</div>
+        <div class="blg-write__formats-grid">
+          {copy.formats.map(([icon, title, desc]) => (
+            <div class="blg-format">
+              <i data-lucide={icon} aria-hidden="true"></i>
+              <div>
+                <div class="blg-format__title">{title}</div>
+                <div class="blg-format__desc">{desc}</div>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div class="blg-write__note">{copy.formatsNote}</div>
+      </div>
+
+      <div class="blg-write__cta dl-rise">
+        <a class="wf6-btn wf6-btn--pill" href="https://github.com/waf2p/" target="_blank" rel="noopener">
+          {copy.startGithub}
+          <span class="wf6-btn__arrow" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M7 7h10v10" /></svg>
+          </span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="dl-section blg-cta-section">
+    <div class="dl-wrap">
+      <div class="blg-cta dl-rise">
+        <h2 class="dl-heading">{copy.ctaTitle}</h2>
+        <p class="dl-lead">{copy.ctaLead}</p>
+        <div class="blg-cta__actions">
+          <a class="wf6-btn wf6-btn--pill" href={copy.changelogHref}>
+            {copy.changelog}
+            <span class="wf6-btn__arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7" /><path d="M7 7h10v10" /></svg>
+            </span>
+          </a>
+          <a class="wf6-btn wf6-btn--line" href={copy.rfcHref}>{copy.rfc}</a>
+          <a class="wf6-btn wf6-btn--line" href={copy.subscribeHref}>{copy.subscribe}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</div>
+<HubReveal />

@@ -1,0 +1,167 @@
+---
+import type { Locale } from '../../i18n/routes';
+import { trustData } from '../../data/trust';
+import HubBreadcrumb from '../hub/HubBreadcrumb.astro';
+import HubReveal from '../hub/HubReveal.astro';
+
+interface Props {
+  lang: Locale;
+}
+
+const { lang } = Astro.props;
+const de = lang === 'de';
+const trust = trustData[de ? 'de' : 'en'];
+
+function href(url: string): string {
+  if (url.includes('://') || url.startsWith('/.well-known/') || url.startsWith('/de/')) return url;
+  if (url.startsWith('/docs/') || url.startsWith('/contributors/')) return url;
+  return de ? `/de${url}` : url;
+}
+
+const copy = de
+  ? {
+      title: 'Trust Center.',
+      repository: 'Repository öffnen',
+      governance: 'Governance',
+      compliance: 'Compliance-Hubs',
+      reviewed: (date: string) => `Zuletzt geprüft ${date}`,
+      licenses: 'Apache 2.0 · CC BY 4.0',
+      public: 'Öffentliche RFCs · öffentlicher Changelog',
+      verifyTitle: 'Was du überprüfen kannst.',
+      verifyLead: 'Jede Karte unten verlinkt auf eine öffentliche Quelle. Wenn etwas dort nicht überprüfbar ist, ist es eine Frage an die Maintainer — keine Zusage.',
+      relatedTitle: 'Verwandte Hubs.',
+      relatedLead: 'Die Trust-Story verbindet sich mit Compliance-Pflichten, Provider-Abdeckung und dem öffentlichen Governance-Prozess.',
+      related: [
+        ['Pflichten', 'Compliance-Hubs', 'NIS2, DORA, BSI C5, BSI C3A, Schweizer nFADP/revDSG, FINMA, ISG/NCSC und Souveränität — auf Wombat-Säulen und Control-Themen abgebildet.', '/compliance/', 'Compliance öffnen →'],
+        ['Provider', 'Cloud-Provider', 'Providerneutrale Abdeckung über die vom Dashboard erkannten Cloud-Provider.', '/cloud/', 'Cloud-Provider öffnen →'],
+        ['Governance', 'Governance & Community', 'RFCs, Rollen, Working Groups und der öffentliche Entscheidungsprozess.', '/governance-community/', 'Governance öffnen →'],
+        ['Mitmachen', 'Mitmachen', 'Beitragsregeln, Review-Erwartungen und der Weg zum ersten Beitrag.', '/contributing/', 'Mitmachen →'],
+      ],
+      current: 'Trust Center',
+    }
+  : {
+      title: 'Trust center.',
+      repository: 'Open the repository',
+      governance: 'Governance',
+      compliance: 'Compliance hubs',
+      reviewed: (date: string) => `Last reviewed ${date}`,
+      licenses: 'Apache 2.0 · CC BY 4.0',
+      public: 'Public RFCs · public changelog',
+      verifyTitle: 'What you can verify.',
+      verifyLead: 'Every card below points to a public source. If something cannot be verified there, it is a question for the maintainers — not a commitment.',
+      relatedTitle: 'Related hubs.',
+      relatedLead: 'The trust story connects to the compliance obligations, the role-based landing pages and the provider coverage.',
+      related: [
+        ['Obligations', 'Compliance hubs', 'NIS2, DORA, BSI C5, BSI C3A, Swiss nFADP, FINMA, ISG/NCSC and sovereignty — mapped to Wombat pillars and control themes.', '/compliance/', 'Open compliance →'],
+        ['Roles', 'Wombat for your role', 'Landing pages for platform teams, CISOs, FinOps and sustainability teams.', '/for/', 'Open role pages →'],
+        ['Providers', 'Cloud providers', "Provider-neutral coverage across the dashboard's supported cloud providers.", '/cloud/', 'Open cloud providers →'],
+        ['Governance', 'Governance & community', 'RFCs, roles, working groups and the public decision process behind the project.', '/governance-community/', 'Open governance →'],
+      ],
+      current: 'Trust center',
+    };
+---
+
+<div class="hub-page">
+  <section class="hub-hero">
+    <div class="dl-wrap">
+      <HubBreadcrumb lang={lang} crumbs={[]} current={copy.current} />
+      <h1 class="hub-hero__title dl-rise">{copy.title}</h1>
+      <p class="hub-hero__lead dl-rise dl-d1">{trust.intro}</p>
+      <div class="hub-hero__actions dl-rise dl-d2">
+        <a class="dl-btn dl-btn--primary" href="https://github.com/waf2p/framework" target="_blank" rel="noopener">{copy.repository} →</a>
+        <a class="dl-btn dl-btn--line" href={href('/governance-community/')}>{copy.governance}</a>
+        <a class="dl-btn dl-btn--line" href={href('/compliance/')}>{copy.compliance}</a>
+      </div>
+      <ul class="hub-hero__facts dl-rise dl-d3">
+        <li class="hub-hero__fact">{copy.reviewed(trust.last_reviewed)}</li>
+        <li class="hub-hero__fact">{copy.licenses}</li>
+        <li class="hub-hero__fact">{copy.public}</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="hub-section hub-section--alt">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.verifyTitle}</h2>
+        <p class="hub-section__lead">{copy.verifyLead}</p>
+      </div>
+
+      <div class="hub-trust-grid dl-rise">
+        {trust.sections.map((section) => (
+          <article class="hub-trust-card">
+            <h3 class="hub-trust-card__title">{section.title}</h3>
+            <p class="hub-trust-card__summary">{section.summary}</p>
+            {section.facts && (
+              <ul class="hub-trust-card__facts">
+                {section.facts.map((fact) => <li>{fact}</li>)}
+              </ul>
+            )}
+            {section.links && (
+              <div class="hub-trust-card__links">
+                {section.links.map((link) => (
+                  <a
+                    href={href(link.url)}
+                    target={link.url.includes('://') ? '_blank' : undefined}
+                    rel={link.url.includes('://') ? 'noopener' : undefined}
+                  >
+                    {link.label} →
+                  </a>
+                ))}
+              </div>
+            )}
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="hub-section">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{trust.verification.title}</h2>
+        <p class="hub-section__lead">{trust.verification.text}</p>
+      </div>
+
+      <ul class="hub-list dl-rise">
+        {trust.verification.checklist.map((item) => <li>{item}</li>)}
+      </ul>
+
+      <div class="hub-cta dl-rise">
+        <div class="hub-cta__inner">
+          <div>
+            <h2 class="hub-cta__title">{trust.cta.title}</h2>
+            <p class="hub-cta__text">{trust.cta.text}</p>
+          </div>
+          <div class="hub-cta__actions">
+            <a class="dl-btn dl-btn--primary" href={href(trust.cta.primary_url)}>{trust.cta.primary_label} →</a>
+            <a class="dl-btn dl-btn--line" href={href(trust.cta.secondary_url)}>{trust.cta.secondary_label}</a>
+          </div>
+        </div>
+      </div>
+
+      <p class="hub-disclaimer dl-rise">{trust.disclaimer}</p>
+    </div>
+  </section>
+
+  <section class="hub-section hub-section--alt">
+    <div class="dl-wrap">
+      <div class="hub-section__head dl-rise">
+        <h2 class="hub-section__title">{copy.relatedTitle}</h2>
+        <p class="hub-section__lead">{copy.relatedLead}</p>
+      </div>
+
+      <div class="hub-grid hub-grid--2 dl-rise">
+        {copy.related.map(([kicker, title, text, url, link]) => (
+          <article class="hub-card">
+            <div class="hub-card__kicker">{kicker}</div>
+            <h3 class="hub-card__title">{title}</h3>
+            <p class="hub-card__text">{text}</p>
+            <a class="hub-card__link" href={href(url)}>{link}</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</div>
+<HubReveal />
