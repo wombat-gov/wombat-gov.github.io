@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /translations/
 
 Sitemap: https://www.wombat-gov.dev/sitemap.xml

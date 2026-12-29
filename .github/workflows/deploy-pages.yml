@@ -46,8 +46,14 @@ jobs:
       - name: Build Astro marketing site
         run: npm --prefix astro run build
 
+      - name: Astro type check
+        run: npm --prefix astro run check
+
       - name: Verify golden parity
         run: npm --prefix astro run verify:golden
+
+      - name: Verify SEO and social metadata
+        run: npm --prefix astro run verify:seo
 
       - name: Build Antora documentation
         run: npx antora generate antora-playbook.yml --fetch

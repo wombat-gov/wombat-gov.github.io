@@ -82,7 +82,6 @@ if (!entry) throw new Error(`Unknown registry entry: ${entryId}`);
 
 const meta = entry.meta[lang] ?? entry.meta[canonicalLocale(entry)];
 const isRedirect = entry.kind === 'redirect' || meta?.layout === 'redirect';
-const canonical = SITE.url + url;
 
 const humanize = (value: string) =>
   value.replace(/_/g, ' ').replace(/\b\w/g, (char) => char.toUpperCase());
@@ -215,10 +214,11 @@ if (!isRedirect && entry.kind !== 'legacy' && entry.kind !== 'post' && entry.kin
 }
 
 const redirectTo = meta?.redirectTo || '/';
+const redirectCanonical = redirectTo.startsWith('http') ? redirectTo : SITE.url + redirectTo;
 ---
 
 {isRedirect ? (
-  <RedirectDocument lang={lang} to={redirectTo} canonical={canonical} />
+  <RedirectDocument lang={lang} to={redirectTo} canonical={redirectCanonical} />
 ) : entry.kind === 'legacy' ? (
   <Layout lang={lang} ref={entry.id as RouteId} meta={meta} scripts={scripts} pageType={pageType}>
     <Fragment set:html={body} />

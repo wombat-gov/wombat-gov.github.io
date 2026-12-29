@@ -109,6 +109,7 @@ function imageDimensions(file) {
 const problems = [];
 const warnings = [];
 const noindexUrls = new Set();
+const indexableUrls = new Set();
 const files = walk(DIST);
 
 for (const file of files) {
@@ -120,6 +121,7 @@ for (const file of files) {
     noindexUrls.add(url);
     continue;
   }
+  indexableUrls.add(url);
 
   for (const property of REQUIRED) {
     if (metaContent(head, property).length === 0) problems.push(`${url}: missing ${property}`);
@@ -215,6 +217,44 @@ for (const file of files) {
     } catch {
       problems.push(`${url}: invalid JSON-LD`);
     }
+  }
+}
+
+// robots.txt must be a real file, not unrendered Jekyll/Liquid.
+const robotsPath = path.join(DIST, 'robots.txt');
+if (!fs.existsSync(robotsPath)) {
+  problems.push('robots.txt missing');
+} else {
+  const robots = fs.readFileSync(robotsPath, 'utf8');
+  if (/\{\{|\{%|\bpermalink:|\blayout:/.test(robots)) {
+    problems.push('robots.txt contains unrendered Jekyll markup');
+  }
+  if (!/^Sitemap:\s+https:\/\/www\.wombat-gov\.dev\/sitemap\.xml$/m.test(robots)) {
+    problems.push('robots.txt has no absolute Sitemap directive');
+  }
+}
+
+// Sitemap URLs must resolve, and noindex pages must stay out of it.
+const sitemapPath = path.join(DIST, 'sitemap.xml');
+if (!fs.existsSync(sitemapPath)) {
+  problems.push('sitemap.xml missing');
+} else {
+  const xml = fs.readFileSync(sitemapPath, 'utf8');
+  const locs = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
+  for (const loc of locs) {
+    if (!loc.startsWith(SITE + '/')) {
+      problems.push(`sitemap: non-absolute URL ${loc}`);
+      continue;
+    }
+    const url = loc.slice(SITE.length);
+    if (noindexUrls.has(url)) problems.push(`sitemap: noindex page listed ${url}`);
+    const target = url.endsWith('/') ? path.join(DIST, url.slice(1), 'index.html') : path.join(DIST, url.slice(1));
+    if (!fs.existsSync(target)) problems.push(`sitemap: missing page ${url}`);
+  }
+  if (locs.length === 0) problems.push('sitemap.xml is empty');
+  const sitemapSet = new Set(locs.map((loc) => loc.slice(SITE.length)));
+  for (const url of indexableUrls) {
+    if (!sitemapSet.has(url)) problems.push(`sitemap: indexable page missing ${url}`);
   }
 }
 
