@@ -16,7 +16,10 @@ export default defineConfig({
     toHaveScreenshot: {
       animations: 'disabled',
       caret: 'hide',
-      maxDiffPixelRatio: 0.002,
+      // Monospace text falls back to the host font; GitHub runners and the
+      // Playwright container rasterise it slightly differently. Keep this
+      // tight enough to catch layout/content regressions, not font hints.
+      maxDiffPixelRatio: 0.015,
     },
   },
   use: {
