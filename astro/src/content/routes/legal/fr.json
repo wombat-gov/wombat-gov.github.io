@@ -61,7 +61,7 @@
     "ul.lgl-card__list:text#7": "Attribution obligatoire",
     "ul.lgl-card__list:text#8": "— vous devez créditer Wombat de manière appropriée, fournir un lien vers la licence et indiquer si des modifications ont été apportées.",
     "div.lgl-highlight:text#1": "Exemple :",
-    "div.lgl-highlight:text#2": "« D'après la documentation Wombat, CC BY 4.0 — www.wombat-gov.dev »",
+    "div.lgl-highlight:text#2": "« D'après la documentation Wombat, CC BY 4.0 — wombat-gov.dev »",
     "a.wf6-btn:attr-href#5": "https://creativecommons.org/licenses/by/4.0/",
     "a.wf6-btn:text#5": "Voir les détails de la licence CC BY 4.0",
     "h2.dl-heading:text#4": "Clause de non-responsabilité et contributions.",

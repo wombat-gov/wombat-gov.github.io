@@ -17,6 +17,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 30
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -28,6 +29,9 @@ jobs:
         with:
           node-version: "24"
           cache: "npm"
+          cache-dependency-path: |
+            package-lock.json
+            astro/package-lock.json
 
       - name: Install root dependencies (Antora + checks)
         run: npm ci
@@ -43,17 +47,26 @@ jobs:
       - name: Install asciidoctor-pdf
         run: gem install asciidoctor-pdf -v '~> 2.3' --no-document
 
+      - name: Unit tests
+        run: npm --prefix astro run test
+
       - name: Build Astro marketing site
         run: npm --prefix astro run build
 
       - name: Astro type check
         run: npm --prefix astro run check
 
+      - name: Verify route contract
+        run: npm --prefix astro run verify:routes
+
       - name: Verify golden parity
         run: npm --prefix astro run verify:golden
 
       - name: Verify SEO and social metadata
         run: npm --prefix astro run verify:seo
+
+      - name: Verify feed and redirects
+        run: npm --prefix astro run verify:build
 
       - name: Build Antora documentation
         run: npx antora generate antora-playbook.yml --fetch
@@ -63,6 +76,9 @@ jobs:
           mkdir -p astro/dist/docs
           cp -R _site/docs/. astro/dist/docs/
           test -f astro/dist/docs/index.html
+
+      - name: Check links in the merged artifact
+        run: SITE_DIR=astro/dist node scripts/check-links.mjs --all
 
       - name: Setup Pages
         uses: actions/configure-pages@v5
@@ -78,6 +94,7 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     runs-on: ubuntu-latest
     needs: build
+    timeout-minutes: 10
     steps:
       - name: Deploy to GitHub Pages
         id: deployment

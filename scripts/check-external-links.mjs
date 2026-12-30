@@ -47,7 +47,7 @@ const sorted = [...urls].sort()
 
 async function check(url) {
   const headers = {
-    'User-Agent': 'Wombat link check (https://www.wombat-gov.dev)',
+    'User-Agent': 'Wombat link check (https://wombat-gov.dev)',
     Accept: 'text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8',
   }
   try {

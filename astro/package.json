@@ -8,10 +8,14 @@
     "dev": "astro dev",
     "build": "astro build && node scripts/copy-public.mjs",
     "check": "astro check",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "smoke": "node scripts/smoke.mjs",
     "verify:golden": "node scripts/verify-golden.mjs",
     "verify:seo": "node scripts/verify-seo.mjs",
-    "golden:sync-meta": "node scripts/sync-golden-meta.mjs"
+    "golden:sync-meta": "node scripts/sync-golden-meta.mjs",
+    "verify:build": "node scripts/verify-build.mjs",
+    "verify:routes": "node scripts/verify-routes.mjs"
   },
   "dependencies": {
     "astro": "^7.5.4"
@@ -19,8 +23,12 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.4",
     "@types/node": "^26.6.12",
+    "@vitest/coverage-v8": "^5.1.2",
+    "fast-xml-parser": "^5.12.2",
+    "fast-xml-validator": "^1.4.4",
     "js-yaml": "^4.1.0",
     "sass": "^1.83.0",
-    "typescript": "^5.7.2"
+    "typescript": "^5.7.2",
+    "vitest": "^5.1.2"
   }
 }

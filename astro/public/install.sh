@@ -1,11 +1,11 @@
 #!/usr/bin/env sh
 # WOMBATpass one-line installer
-# https://www.wombat-gov.dev/wombatpass-install/
+# https://wombat-gov.dev/wombatpass-install/
 #
 # Usage:
-#   curl -fsSL https://www.wombat-gov.dev/install.sh | sh
-#   curl -fsSL https://www.wombat-gov.dev/install.sh | sh -s -- --venv
-#   curl -fsSL https://www.wombat-gov.dev/install.sh | sh -s -- --dry-run
+#   curl -fsSL https://wombat-gov.dev/install.sh | sh
+#   curl -fsSL https://wombat-gov.dev/install.sh | sh -s -- --venv
+#   curl -fsSL https://wombat-gov.dev/install.sh | sh -s -- --dry-run
 
 set -eu
 

@@ -23,9 +23,17 @@ npm --prefix astro ci
 npm --prefix astro run dev          # dev server
 npm --prefix astro run build        # -> astro/dist
 npm --prefix astro run check        # astro check
+npm --prefix astro run test         # Vitest unit suite
+npm --prefix astro run test:coverage
+npm --prefix astro run verify:routes
 npm --prefix astro run verify:golden
 npm --prefix astro run verify:seo   # OG/Twitter/JSON-LD completeness
+npm --prefix astro run verify:build # Atom feed + redirect targets
 npm --prefix astro run smoke        # Playwright, needs BASE_URL
+npm run test:a11y                   # axe WCAG A/AA, needs BASE_URL
+npm run test:cross-browser          # Chromium, Firefox, WebKit
+npm run test:visual                 # Playwright visual snapshots
+npm run verify:live                 # production cutover check
 ```
 
 Documentation:
@@ -86,13 +94,29 @@ docs/                            Antora docs submodule (do not edit casually)
 ## Tests and gates
 
 - `astro check` must be clean.
-- `verify:golden` is the regression gate (strict at cutover).
+- `npm --prefix astro run test:coverage` must pass; unit coverage covers
+  `src/lib`, `src/routes` and `src/data`.
+- `verify:routes` is the durable 514-URL route contract.
+- `verify:golden` is the temporary migration text snapshot; see
+  `astro/tests/golden/README.md` for retirement criteria.
 - `verify:seo` requires every indexable page to carry canonical, hreflang,
   Open Graph, Twitter Card and JSON-LD metadata, with real image dimensions.
-- `check-links --all` and `check-html` run against `astro/dist`.
+- `verify:build` checks feed entries, entry URLs, redirect targets, canonicals and cycles.
+- `check-links --all` and `check-html` run against `astro/dist`; with Antora output present, the link check also validates marketing links into `/docs/`. Use `--docs` to include docs pages themselves.
 - Playwright smoke covers pages, widgets, language switching and the apps.
+- `npm run test:a11y` runs axe-core WCAG 2.1 A/AA checks on representative
+  pages, themes and viewports; it must report 0 violations.
+- `npx playwright test` runs cross-browser core journeys and visual snapshots.
+  Visual baselines are platform-specific (`visual-linux`, `visual-darwin`).
+- `site-checks.yml` has separate static and browser jobs; both have timeouts and
+  browser failures upload `test-results` for traces and screenshots.
 
 ## Deployment
+
+`live-checks.yml` runs after a successful Pages deploy and weekly. It checks the
+apex canonical host, `www` redirect, robots, sitemap, feed, installers, docs and
+security.txt. The site is served from `https://wombat-gov.dev`; canonical URLs
+must never use `www`.
 
 `.github/workflows/deploy-pages.yml` is the production deploy.
 The old `jekyll-gh-pages.yml` workflow was removed together with the Jekyll

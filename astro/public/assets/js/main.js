@@ -223,13 +223,16 @@
 
 
 (function () {
-  // Remember when a visitor explicitly picks a language via the switcher,
-  // so the auto-redirect does not override their choice on later visits.
+  // Persist the language the visitor picked, even when the current page has no
+  // translation and the switcher falls back to English. The head bootstrap in
+  // Layout.astro then moves the next translated page to that language.
   document.addEventListener('click', function (e) {
     var link = e.target.closest('[data-lang-option]');
     if (!link) return;
+    var lang = link.getAttribute('data-lang-option');
+    if (!lang) return;
     try {
-      localStorage.setItem('lang-override', '1');
+      localStorage.setItem('wombat-lang', lang);
       sessionStorage.setItem('lang-redirect-done', '1');
     } catch (err) {}
   });

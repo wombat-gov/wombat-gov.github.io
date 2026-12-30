@@ -2434,7 +2434,7 @@
     "div.rfc-empty:text#18": "Geen vervangen ADR's.",
     "div.rfc-registry__body:text#1": "Machineleesbaar beslissingsregister",
     "div.rfc-registry__body:text#2": "Alle RFC's en ADR's zijn ook beschikbaar als één YAML-bestand dat tools, scripts en downstream-systemen kunnen verwerken. Het register bevat statussen, categorieën, repositories, tags en directe links naar elk item.",
-    "a.wf6-btn:attr-href#5": "https://www.wombat-gov.dev/decisions/registry.yml",
+    "a.wf6-btn:attr-href#5": "https://wombat-gov.dev/decisions/registry.yml",
     "a.wf6-btn:text#5": "registry.yml downloaden",
     "h2.dl-heading:text#3": "Wanneer is een RFC nodig?",
     "p.dl-lead:text#3": "Niet elke wijziging heeft een RFC nodig, alleen belangrijke. Gebruik de tabel hieronder om te beslissen.",

@@ -2,10 +2,10 @@
   "schema": "wombat-provider-data/1",
   "license": "CC BY 4.0",
   "license_url": "https://creativecommons.org/licenses/by/4.0/",
-  "license_file": "https://www.wombat-gov.dev/assets/data/LICENSE.txt",
+  "license_file": "https://wombat-gov.dev/assets/data/LICENSE.txt",
   "attribution": "Wombat Community, derived from the WOMBATpass dashboard and the Wombat framework control pack",
   "source": "https://github.com/WAF2p/waf2p.github.io",
-  "methodology": "https://www.wombat-gov.dev/cloud/methodology/",
+  "methodology": "https://wombat-gov.dev/cloud/methodology/",
   "disclaimer": "Provider names, coverage levels, control counts and region labels are compiled from the WOMBATpass dashboard and the Wombat framework control pack. The data is not cross-validated with the providers and may be incomplete, approximate or outdated. It is provided for general orientation only, without warranty, and is not a guarantee of service availability, a datacenter address or provider certification.",
   "region_data_updated": "2026-10-31",
   "providers": [
@@ -62,8 +62,8 @@
         "sovereign": 11,
         "agentic": 11
       },
-      "url": "https://www.wombat-gov.dev/cloud/aws/",
-      "de_url": "https://www.wombat-gov.dev/de/cloud/aws/",
+      "url": "https://wombat-gov.dev/cloud/aws/",
+      "de_url": "https://wombat-gov.dev/de/cloud/aws/",
       "correction_email": "mailto:page@wombat-gov.dev?subject=Correction%3A%20AWS%20provider%20data",
       "correction_issue": "https://github.com/WAF2p/waf2p.github.io/issues/new?template=provider-data-correction.yml&title=%5BProvider%20data%5D%20AWS"
     },
@@ -132,8 +132,8 @@
         "sovereign": 11,
         "agentic": 10
       },
-      "url": "https://www.wombat-gov.dev/cloud/azure/",
-      "de_url": "https://www.wombat-gov.dev/de/cloud/azure/",
+      "url": "https://wombat-gov.dev/cloud/azure/",
+      "de_url": "https://wombat-gov.dev/de/cloud/azure/",
       "correction_email": "mailto:page@wombat-gov.dev?subject=Correction%3A%20Azure%20provider%20data",
       "correction_issue": "https://github.com/WAF2p/waf2p.github.io/issues/new?template=provider-data-correction.yml&title=%5BProvider%20data%5D%20Azure"
     },
@@ -197,8 +197,8 @@
         "sovereign": 11,
         "agentic": 10
       },
-      "url": "https://www.wombat-gov.dev/cloud/gcp/",
-      "de_url": "https://www.wombat-gov.dev/de/cloud/gcp/",
+      "url": "https://wombat-gov.dev/cloud/gcp/",
+      "de_url": "https://wombat-gov.dev/de/cloud/gcp/",
       "correction_email": "mailto:page@wombat-gov.dev?subject=Correction%3A%20Google%20Cloud%20provider%20data",
       "correction_issue": "https://github.com/WAF2p/waf2p.github.io/issues/new?template=provider-data-correction.yml&title=%5BProvider%20data%5D%20Google%20Cloud"
     },
@@ -227,8 +227,8 @@
         "sovereign": 9,
         "agentic": 10
       },
-      "url": "https://www.wombat-gov.dev/cloud/hetzner/",
-      "de_url": "https://www.wombat-gov.dev/de/cloud/hetzner/",
+      "url": "https://wombat-gov.dev/cloud/hetzner/",
+      "de_url": "https://wombat-gov.dev/de/cloud/hetzner/",
       "correction_email": "mailto:page@wombat-gov.dev?subject=Correction%3A%20Hetzner%20Cloud%20provider%20data",
       "correction_issue": "https://github.com/WAF2p/waf2p.github.io/issues/new?template=provider-data-correction.yml&title=%5BProvider%20data%5D%20Hetzner%20Cloud"
     },
@@ -266,8 +266,8 @@
         "sovereign": 9,
         "agentic": 10
       },
-      "url": "https://www.wombat-gov.dev/cloud/ovh/",
-      "de_url": "https://www.wombat-gov.dev/de/cloud/ovh/",
+      "url": "https://wombat-gov.dev/cloud/ovh/",
+      "de_url": "https://wombat-gov.dev/de/cloud/ovh/",
       "correction_email": "mailto:page@wombat-gov.dev?subject=Correction%3A%20OVHcloud%20provider%20data",
       "correction_issue": "https://github.com/WAF2p/waf2p.github.io/issues/new?template=provider-data-correction.yml&title=%5BProvider%20data%5D%20OVHcloud"
     },
@@ -297,8 +297,8 @@
         "sovereign": 10,
         "agentic": 10
       },
-      "url": "https://www.wombat-gov.dev/cloud/stackit/",
-      "de_url": "https://www.wombat-gov.dev/de/cloud/stackit/",
+      "url": "https://wombat-gov.dev/cloud/stackit/",
+      "de_url": "https://wombat-gov.dev/de/cloud/stackit/",
       "correction_email": "mailto:page@wombat-gov.dev?subject=Correction%3A%20STACKIT%20provider%20data",
       "correction_issue": "https://github.com/WAF2p/waf2p.github.io/issues/new?template=provider-data-correction.yml&title=%5BProvider%20data%5D%20STACKIT"
     },
@@ -317,8 +317,8 @@
         "Singapore"
       ],
       "pillars": {},
-      "url": "https://www.wombat-gov.dev/cloud/alicloud/",
-      "de_url": "https://www.wombat-gov.dev/de/cloud/alicloud/",
+      "url": "https://wombat-gov.dev/cloud/alicloud/",
+      "de_url": "https://wombat-gov.dev/de/cloud/alicloud/",
       "correction_email": "mailto:page@wombat-gov.dev?subject=Correction%3A%20Alibaba%20Cloud%20provider%20data",
       "correction_issue": "https://github.com/WAF2p/waf2p.github.io/issues/new?template=provider-data-correction.yml&title=%5BProvider%20data%5D%20Alibaba%20Cloud"
     },
@@ -340,8 +340,8 @@
         "Toronto, Canada"
       ],
       "pillars": {},
-      "url": "https://www.wombat-gov.dev/cloud/oci/",
-      "de_url": "https://www.wombat-gov.dev/de/cloud/oci/",
+      "url": "https://wombat-gov.dev/cloud/oci/",
+      "de_url": "https://wombat-gov.dev/de/cloud/oci/",
       "correction_email": "mailto:page@wombat-gov.dev?subject=Correction%3A%20Oracle%20Cloud%20Infrastructure%20provider%20data",
       "correction_issue": "https://github.com/WAF2p/waf2p.github.io/issues/new?template=provider-data-correction.yml&title=%5BProvider%20data%5D%20Oracle%20Cloud%20Infrastructure"
     },
@@ -355,8 +355,8 @@
         "Moscow, Russia"
       ],
       "pillars": {},
-      "url": "https://www.wombat-gov.dev/cloud/yandex/",
-      "de_url": "https://www.wombat-gov.dev/de/cloud/yandex/",
+      "url": "https://wombat-gov.dev/cloud/yandex/",
+      "de_url": "https://wombat-gov.dev/de/cloud/yandex/",
       "correction_email": "mailto:page@wombat-gov.dev?subject=Correction%3A%20Yandex%20Cloud%20provider%20data",
       "correction_issue": "https://github.com/WAF2p/waf2p.github.io/issues/new?template=provider-data-correction.yml&title=%5BProvider%20data%5D%20Yandex%20Cloud"
     },
@@ -372,8 +372,8 @@
         "Frankfurt, Germany"
       ],
       "pillars": {},
-      "url": "https://www.wombat-gov.dev/cloud/cyso/",
-      "de_url": "https://www.wombat-gov.dev/de/cloud/cyso/",
+      "url": "https://wombat-gov.dev/cloud/cyso/",
+      "de_url": "https://wombat-gov.dev/de/cloud/cyso/",
       "correction_email": "mailto:page@wombat-gov.dev?subject=Correction%3A%20CYSO%20provider%20data",
       "correction_issue": "https://github.com/WAF2p/waf2p.github.io/issues/new?template=provider-data-correction.yml&title=%5BProvider%20data%5D%20CYSO"
     },
@@ -392,8 +392,8 @@
         "London, UK"
       ],
       "pillars": {},
-      "url": "https://www.wombat-gov.dev/cloud/cleura/",
-      "de_url": "https://www.wombat-gov.dev/de/cloud/cleura/",
+      "url": "https://wombat-gov.dev/cloud/cleura/",
+      "de_url": "https://wombat-gov.dev/de/cloud/cleura/",
       "correction_email": "mailto:page@wombat-gov.dev?subject=Correction%3A%20Cleura%20provider%20data",
       "correction_issue": "https://github.com/WAF2p/waf2p.github.io/issues/new?template=provider-data-correction.yml&title=%5BProvider%20data%5D%20Cleura"
     },
@@ -410,8 +410,8 @@
         "Paris, France"
       ],
       "pillars": {},
-      "url": "https://www.wombat-gov.dev/cloud/exoscale/",
-      "de_url": "https://www.wombat-gov.dev/de/cloud/exoscale/",
+      "url": "https://wombat-gov.dev/cloud/exoscale/",
+      "de_url": "https://wombat-gov.dev/de/cloud/exoscale/",
       "correction_email": "mailto:page@wombat-gov.dev?subject=Correction%3A%20Exoscale%20provider%20data",
       "correction_issue": "https://github.com/WAF2p/waf2p.github.io/issues/new?template=provider-data-correction.yml&title=%5BProvider%20data%5D%20Exoscale"
     },
@@ -431,8 +431,8 @@
         "Las Vegas, USA"
       ],
       "pillars": {},
-      "url": "https://www.wombat-gov.dev/cloud/ionos/",
-      "de_url": "https://www.wombat-gov.dev/de/cloud/ionos/",
+      "url": "https://wombat-gov.dev/cloud/ionos/",
+      "de_url": "https://wombat-gov.dev/de/cloud/ionos/",
       "correction_email": "mailto:page@wombat-gov.dev?subject=Correction%3A%20IONOS%20provider%20data",
       "correction_issue": "https://github.com/WAF2p/waf2p.github.io/issues/new?template=provider-data-correction.yml&title=%5BProvider%20data%5D%20IONOS"
     },
@@ -448,8 +448,8 @@
         "Geneva, Switzerland"
       ],
       "pillars": {},
-      "url": "https://www.wombat-gov.dev/cloud/infomaniak/",
-      "de_url": "https://www.wombat-gov.dev/de/cloud/infomaniak/",
+      "url": "https://wombat-gov.dev/cloud/infomaniak/",
+      "de_url": "https://wombat-gov.dev/de/cloud/infomaniak/",
       "correction_email": "mailto:page@wombat-gov.dev?subject=Correction%3A%20Infomaniak%20provider%20data",
       "correction_issue": "https://github.com/WAF2p/waf2p.github.io/issues/new?template=provider-data-correction.yml&title=%5BProvider%20data%5D%20Infomaniak"
     },
@@ -468,8 +468,8 @@
         "Paris, France"
       ],
       "pillars": {},
-      "url": "https://www.wombat-gov.dev/cloud/leafcloud/",
-      "de_url": "https://www.wombat-gov.dev/de/cloud/leafcloud/",
+      "url": "https://wombat-gov.dev/cloud/leafcloud/",
+      "de_url": "https://wombat-gov.dev/de/cloud/leafcloud/",
       "correction_email": "mailto:page@wombat-gov.dev?subject=Correction%3A%20Leafcloud%20provider%20data",
       "correction_issue": "https://github.com/WAF2p/waf2p.github.io/issues/new?template=provider-data-correction.yml&title=%5BProvider%20data%5D%20Leafcloud"
     },
@@ -484,8 +484,8 @@
         "Fremont, USA"
       ],
       "pillars": {},
-      "url": "https://www.wombat-gov.dev/cloud/leaseweb/",
-      "de_url": "https://www.wombat-gov.dev/de/cloud/leaseweb/",
+      "url": "https://wombat-gov.dev/cloud/leaseweb/",
+      "de_url": "https://wombat-gov.dev/de/cloud/leaseweb/",
       "correction_email": "mailto:page@wombat-gov.dev?subject=Correction%3A%20Leaseweb%20provider%20data",
       "correction_issue": "https://github.com/WAF2p/waf2p.github.io/issues/new?template=provider-data-correction.yml&title=%5BProvider%20data%5D%20Leaseweb"
     },
@@ -500,8 +500,8 @@
         "Den Helder, Netherlands"
       ],
       "pillars": {},
-      "url": "https://www.wombat-gov.dev/cloud/numspot/",
-      "de_url": "https://www.wombat-gov.dev/de/cloud/numspot/",
+      "url": "https://wombat-gov.dev/cloud/numspot/",
+      "de_url": "https://wombat-gov.dev/de/cloud/numspot/",
       "correction_email": "mailto:page@wombat-gov.dev?subject=Correction%3A%20Numspot%20provider%20data",
       "correction_issue": "https://github.com/WAF2p/waf2p.github.io/issues/new?template=provider-data-correction.yml&title=%5BProvider%20data%5D%20Numspot"
     },
@@ -517,8 +517,8 @@
         "Hong Kong"
       ],
       "pillars": {},
-      "url": "https://www.wombat-gov.dev/cloud/open-telekom-cloud/",
-      "de_url": "https://www.wombat-gov.dev/de/cloud/open-telekom-cloud/",
+      "url": "https://wombat-gov.dev/cloud/open-telekom-cloud/",
+      "de_url": "https://wombat-gov.dev/de/cloud/open-telekom-cloud/",
       "correction_email": "mailto:page@wombat-gov.dev?subject=Correction%3A%20Open%20Telekom%20Cloud%20provider%20data",
       "correction_issue": "https://github.com/WAF2p/waf2p.github.io/issues/new?template=provider-data-correction.yml&title=%5BProvider%20data%5D%20Open%20Telekom%20Cloud"
     },
@@ -533,8 +533,8 @@
         "Paris, France"
       ],
       "pillars": {},
-      "url": "https://www.wombat-gov.dev/cloud/outscale/",
-      "de_url": "https://www.wombat-gov.dev/de/cloud/outscale/",
+      "url": "https://wombat-gov.dev/cloud/outscale/",
+      "de_url": "https://wombat-gov.dev/de/cloud/outscale/",
       "correction_email": "mailto:page@wombat-gov.dev?subject=Correction%3A%20Outscale%20provider%20data",
       "correction_issue": "https://github.com/WAF2p/waf2p.github.io/issues/new?template=provider-data-correction.yml&title=%5BProvider%20data%5D%20Outscale"
     },
@@ -550,8 +550,8 @@
         "Frankfurt, Germany"
       ],
       "pillars": {},
-      "url": "https://www.wombat-gov.dev/cloud/sina-cloud/",
-      "de_url": "https://www.wombat-gov.dev/de/cloud/sina-cloud/",
+      "url": "https://wombat-gov.dev/cloud/sina-cloud/",
+      "de_url": "https://wombat-gov.dev/de/cloud/sina-cloud/",
       "correction_email": "mailto:page@wombat-gov.dev?subject=Correction%3A%20SINA%20Cloud%20provider%20data",
       "correction_issue": "https://github.com/WAF2p/waf2p.github.io/issues/new?template=provider-data-correction.yml&title=%5BProvider%20data%5D%20SINA%20Cloud"
     },
@@ -567,8 +567,8 @@
         "Gradignan, France"
       ],
       "pillars": {},
-      "url": "https://www.wombat-gov.dev/cloud/scaleway/",
-      "de_url": "https://www.wombat-gov.dev/de/cloud/scaleway/",
+      "url": "https://wombat-gov.dev/cloud/scaleway/",
+      "de_url": "https://wombat-gov.dev/de/cloud/scaleway/",
       "correction_email": "mailto:page@wombat-gov.dev?subject=Correction%3A%20Scaleway%20provider%20data",
       "correction_issue": "https://github.com/WAF2p/waf2p.github.io/issues/new?template=provider-data-correction.yml&title=%5BProvider%20data%5D%20Scaleway"
     },
@@ -583,8 +583,8 @@
         "Rome, Italy"
       ],
       "pillars": {},
-      "url": "https://www.wombat-gov.dev/cloud/seeweb/",
-      "de_url": "https://www.wombat-gov.dev/de/cloud/seeweb/",
+      "url": "https://wombat-gov.dev/cloud/seeweb/",
+      "de_url": "https://wombat-gov.dev/de/cloud/seeweb/",
       "correction_email": "mailto:page@wombat-gov.dev?subject=Correction%3A%20Seeweb%20provider%20data",
       "correction_issue": "https://github.com/WAF2p/waf2p.github.io/issues/new?template=provider-data-correction.yml&title=%5BProvider%20data%5D%20Seeweb"
     },
@@ -599,8 +599,8 @@
         "Munich, Germany"
       ],
       "pillars": {},
-      "url": "https://www.wombat-gov.dev/cloud/syselev/",
-      "de_url": "https://www.wombat-gov.dev/de/cloud/syselev/",
+      "url": "https://wombat-gov.dev/cloud/syselev/",
+      "de_url": "https://wombat-gov.dev/de/cloud/syselev/",
       "correction_email": "mailto:page@wombat-gov.dev?subject=Correction%3A%20Syselev%20provider%20data",
       "correction_issue": "https://github.com/WAF2p/waf2p.github.io/issues/new?template=provider-data-correction.yml&title=%5BProvider%20data%5D%20Syselev"
     },
@@ -619,8 +619,8 @@
         "San Jose, USA"
       ],
       "pillars": {},
-      "url": "https://www.wombat-gov.dev/cloud/upcloud/",
-      "de_url": "https://www.wombat-gov.dev/de/cloud/upcloud/",
+      "url": "https://wombat-gov.dev/cloud/upcloud/",
+      "de_url": "https://wombat-gov.dev/de/cloud/upcloud/",
       "correction_email": "mailto:page@wombat-gov.dev?subject=Correction%3A%20UpCloud%20provider%20data",
       "correction_issue": "https://github.com/WAF2p/waf2p.github.io/issues/new?template=provider-data-correction.yml&title=%5BProvider%20data%5D%20UpCloud"
     },
@@ -635,8 +635,8 @@
         "Frankfurt, Germany"
       ],
       "pillars": {},
-      "url": "https://www.wombat-gov.dev/cloud/plusserver/",
-      "de_url": "https://www.wombat-gov.dev/de/cloud/plusserver/",
+      "url": "https://wombat-gov.dev/cloud/plusserver/",
+      "de_url": "https://wombat-gov.dev/de/cloud/plusserver/",
       "correction_email": "mailto:page@wombat-gov.dev?subject=Correction%3A%20plusserver%20provider%20data",
       "correction_issue": "https://github.com/WAF2p/waf2p.github.io/issues/new?template=provider-data-correction.yml&title=%5BProvider%20data%5D%20plusserver"
     }

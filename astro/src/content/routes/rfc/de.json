@@ -2434,7 +2434,7 @@
     "div.rfc-empty:text#18": "Keine ersetzten ADRs.",
     "div.rfc-registry__body:text#1": "Maschinenlesbares Entscheidungsregister",
     "div.rfc-registry__body:text#2": "Alle RFCs und ADRs stehen auch als einzelne YAML-Datei bereit, die Tools, Skripte und nachgelagerte Systeme auswerten können. Das Register enthält Status, Kategorien, Repositories, Tags und direkte Links zu jedem Eintrag.",
-    "a.wf6-btn:attr-href#5": "https://www.wombat-gov.dev/decisions/registry.yml",
+    "a.wf6-btn:attr-href#5": "https://wombat-gov.dev/decisions/registry.yml",
     "a.wf6-btn:text#5": "registry.yml herunterladen",
     "h2.dl-heading:text#3": "Was ist ein Fall für einen RFC?",
     "p.dl-lead:text#3": "Nicht jede Änderung braucht einen RFC, nur wesentliche. Die Tabelle unten hilft bei der Entscheidung.",

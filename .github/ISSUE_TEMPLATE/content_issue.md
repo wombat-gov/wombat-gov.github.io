@@ -1,12 +1,12 @@
 ---
 name: Content Issue
-description: Report a typo, factual error, outdated information, or missing translation on www.wombat-gov.dev
+description: Report a typo, factual error, outdated information, or missing translation on wombat-gov.dev
 labels: ["content", "good first issue"]
 ---
 
 ## What page is affected?
 
-<!-- Full URL, e.g. https://www.wombat-gov.dev/contributing/ -->
+<!-- Full URL, e.g. https://wombat-gov.dev/contributing/ -->
 
 ## What is the problem?
 

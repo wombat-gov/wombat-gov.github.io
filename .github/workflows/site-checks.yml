@@ -15,8 +15,10 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  build-and-check:
+  static-checks:
+    name: Static, unit and contract checks
     runs-on: ubuntu-latest
+    timeout-minutes: 15
     steps:
       - name: Checkout
         uses: actions/checkout@v4
@@ -26,6 +28,9 @@ jobs:
         with:
           node-version: "24"
           cache: "npm"
+          cache-dependency-path: |
+            package-lock.json
+            astro/package-lock.json
 
       - name: Install root dependencies
         run: npm ci
@@ -38,17 +43,35 @@ jobs:
           node scripts/generate-provider-data.mjs
           git diff --exit-code astro/public/assets/data/providers.json astro/public/assets/data/providers.csv
 
+      - name: Unit tests and coverage
+        run: npm --prefix astro run test:coverage
+
+      - name: Upload unit coverage
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: unit-coverage
+          path: astro/coverage
+          retention-days: 7
+          if-no-files-found: ignore
+
       - name: Build Astro marketing site
         run: npm --prefix astro run build
 
       - name: Astro type check
         run: npm --prefix astro run check
 
+      - name: Route contract
+        run: npm --prefix astro run verify:routes
+
       - name: Golden parity gate
         run: npm --prefix astro run verify:golden
 
       - name: SEO and social metadata gate
         run: npm --prefix astro run verify:seo
+
+      - name: Feed and redirect contracts
+        run: npm --prefix astro run verify:build
 
       - name: Check local links
         run: node scripts/check-links.mjs --all
@@ -60,10 +83,36 @@ jobs:
         env:
           SITE_DIR: astro/dist
 
-      - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
+  browser-checks:
+    name: Browser, accessibility and visual checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
 
-      - name: Run smoke tests against the built site
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: |
+            package-lock.json
+            astro/package-lock.json
+
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Install Astro dependencies
+        run: npm --prefix astro ci
+
+      - name: Build Astro marketing site
+        run: npm --prefix astro run build
+
+      - name: Install Playwright browsers
+        run: npx playwright install --with-deps chromium firefox webkit
+
+      - name: Run smoke and accessibility tests against the built site
         run: |
           python3 -m http.server 4000 -d astro/dist >/tmp/site-server.log 2>&1 &
           server_pid=$!
@@ -75,3 +124,16 @@ jobs:
             sleep 1
           done
           BASE_URL=http://127.0.0.1:4000 npm --prefix astro run smoke
+          BASE_URL=http://127.0.0.1:4000 npm run test:a11y
+
+      - name: Run cross-browser and visual tests
+        run: npx playwright test
+
+      - name: Upload Playwright failures
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playwright-failures
+          path: test-results
+          retention-days: 7
+          if-no-files-found: ignore

@@ -42,7 +42,7 @@ Usage
 -----
 For community, press and project use. Do not imply endorsement of a
 product or service the Wombat project has not endorsed. Questions:
-https://www.wombat-gov.dev/governance-community/
+https://wombat-gov.dev/governance-community/
 
 Generated from the Wombat brand system. Source SVGs live under
 images/brand/ in the website repository.

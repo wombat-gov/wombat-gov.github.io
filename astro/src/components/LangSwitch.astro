@@ -1,7 +1,8 @@
 ---
-import { LOCALES, routes, type Locale, type RouteId } from '../i18n/routes';
+import { routes, type Locale, type RouteId } from '../i18n/routes';
 import { dictionaries } from '../i18n';
 import { FLAGS, SWITCHER_ARIA } from '../i18n/ui';
+import { buildLanguageOptions } from '../lib/language-switch';
 
 interface Props {
   lang: Locale;
@@ -14,19 +15,11 @@ const currentName = dictionaries[lang].lang_name;
 const aria = SWITCHER_ARIA[lang].replace('{name}', currentName);
 
 // Prefer explicit alternates (posts/staff/component pages); otherwise use the
-// legacy route table. Only locales with a real equivalent page are listed.
+// legacy route table. The Jekyll site always exposed all eight languages and
+// fell back to the English equivalent when a translation did not exist, so
+// keep every flag visible instead of hiding untranslated locales.
 const sources = alternates ?? (ref ? routes[ref] : undefined) ?? {};
-
-const items = LOCALES.flatMap((target) => {
-  const href = sources[target];
-  if (!href) return [];
-  return [{
-    lang: target,
-    name: dictionaries[target].lang_name,
-    flag: FLAGS[target],
-    href,
-  }];
-});
+const items = buildLanguageOptions(sources);
 ---
 
 {items.length > 1 && (
@@ -46,9 +39,10 @@ const items = LOCALES.flatMap((target) => {
         <a
           class:list={['lang-option', { 'is-current': item.lang === lang }]}
           href={item.href}
-          hreflang={item.lang}
+          hreflang={item.fallback ? undefined : item.lang}
           lang={item.lang}
-          data-lang-option
+          data-lang-option={item.lang}
+          data-lang-fallback={item.fallback ? 'true' : undefined}
           aria-current={item.lang === lang ? 'true' : undefined}
         >
           <span aria-hidden="true">{item.flag}</span>

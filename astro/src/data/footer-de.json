@@ -139,7 +139,7 @@
       },
       {
         "name": "RSS",
-        "link": "https://www.wombat-gov.dev/feed.xml",
+        "link": "https://wombat-gov.dev/feed.xml",
         "new_window": true,
         "social_icon": "RSS"
       }

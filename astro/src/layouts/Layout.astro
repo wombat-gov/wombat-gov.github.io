@@ -67,6 +67,14 @@ const seo = buildSeo({
   profile,
 });
 
+const languageAlternates: Record<string, string> = {};
+for (const alternate of seo.alternates) {
+  languageAlternates[alternate.lang] = alternate.href.startsWith(SITE.url)
+    ? alternate.href.slice(SITE.url.length)
+    : alternate.href;
+}
+languageAlternates[lang] = path;
+
 const pageType: PageSchemaType =
   pageTypeOverride ?? (ogType === 'article' ? 'article' : ogType === 'profile' ? 'profile' : 'website');
 
@@ -131,7 +139,7 @@ const events = upcomingConferences.length
       (function () {
         var host = (location.hostname || '').toLowerCase();
         if (host === 'waf2p.dev' || host === 'www.waf2p.dev') {
-          location.replace('https://www.wombat-gov.dev' + location.pathname + location.search + location.hash);
+          location.replace('https://wombat-gov.dev' + location.pathname + location.search + location.hash);
         }
       })();
     </script>
@@ -141,6 +149,30 @@ const events = upcomingConferences.length
         try {
           var t = localStorage.getItem('theme');
           if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+        } catch (e) {}
+      })();
+    </script>
+
+    <script
+      type="application/json"
+      id="lang-alternates"
+      set:html={JSON.stringify(languageAlternates).replace(/</g, '\\u003c')}
+    ></script>
+    <script is:inline>
+      (function () {
+        try {
+          var preferred = localStorage.getItem('wombat-lang');
+          if (!preferred) return;
+          var current = document.documentElement.lang;
+          if (preferred === current) return;
+          var alternates = JSON.parse(
+            document.getElementById('lang-alternates').textContent || '{}'
+          );
+          // If the page has no translation in the chosen language, use its
+          // English equivalent; if it is already English, stay there.
+          var target = alternates[preferred] || (current !== 'en' ? alternates.en : null);
+          if (!target || target === location.pathname) return;
+          location.replace(target + location.search + location.hash);
         } catch (e) {}
       })();
     </script>

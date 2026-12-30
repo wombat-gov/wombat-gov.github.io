@@ -21,7 +21,8 @@ const ROOT = process.cwd()
 const SITE = process.env.SITE_DIR
   ? path.resolve(ROOT, process.env.SITE_DIR)
   : path.join(ROOT, 'astro', 'dist')
-const SKIP = new Set(['docs'])
+const INCLUDE_DOCS = process.argv.includes('--docs')
+const SKIP = INCLUDE_DOCS ? new Set() : new Set(['docs'])
 
 const config = JSON.parse(readFileSync(path.join(ROOT, '.htmlvalidate.json'), 'utf8'))
 const htmlvalidate = new HtmlValidate(config)

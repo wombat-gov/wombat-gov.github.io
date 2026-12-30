@@ -54,7 +54,7 @@
     <div class="wfpm-grid dl-rise">
       <div class="wfpm-card">
         <h3 class="wfpm-card__title">@@I18N:h3.wfpm-card__title:text#1@@</h3>
-        <p class="wfpm-card__desc">@@I18N:p.wfpm-card__desc:text#1@@ <code>wafpass-server</code>@@I18N:p.wfpm-card__desc:text#2@@</p>
+        <p class="wfpm-card__desc">@@I18N:p.wfpm-card__desc:text#1@@ <code>wombat-server</code>@@I18N:p.wfpm-card__desc:text#2@@</p>
       </div>
       <div class="wfpm-card">
         <h3 class="wfpm-card__title">@@I18N:h3.wfpm-card__title:text#2@@</h3>
@@ -97,13 +97,13 @@
             <span class="code-window__dot"></span>
             <span class="code-window__title">@@I18N:span.code-window__title:text#1@@</span>
           </div>
-          <pre class="code-window__body"><code>git clone https://github.com/WAF2p/wafpass-mcp.git
-cd wafpass-mcp
+          <pre class="code-window__body"><code>git clone https://github.com/wombat-gov/wombat-mcp.git
+cd wombat-mcp
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -e ".[dev]"
 
-wafpass-mcp-configure
+wombat-mcp-configure
 # Enter WOMBATpass API URL, username and password</code></pre>
         </div>
       </div>
@@ -118,8 +118,8 @@ wafpass-mcp-configure
           </div>
           <pre class="code-window__body"><code>{
   "mcpServers": {
-    "wafpass": {
-      "command": "/path/to/wombatpass-mcp/.venv/bin/wafpass-mcp-stdio"
+    "wombat": {
+      "command": "/path/to/wombatpass-mcp/.venv/bin/wombat-mcp-stdio"
     }
   }
 }</code></pre>
@@ -135,8 +135,8 @@ wafpass-mcp-configure
             <span class="code-window__title">@@I18N:span.code-window__title:text#3@@</span>
           </div>
           <pre class="code-window__body"><code># From the Wombat repository root
-docker compose up -d wafpass-mcp
-docker compose logs -f wafpass-mcp
+docker compose up -d wombat-mcp
+docker compose logs -f wombat-mcp
 
 # SSE endpoint: http://localhost:3001/sse
 # Override WAFPASS_TOKEN_MODE or WAFPASS_JWT_SECRET in .env</code></pre>

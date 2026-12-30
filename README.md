@@ -3,7 +3,7 @@
 Offizielle Website für das **Wombat**-Projekt — ein community-geführtes,
 cloud-agnostisches Framework für sichere und nachhaltige Cloud-Architekturen.
 
-**Live-Site**: https://www.wombat-gov.dev/
+**Live-Site**: https://wombat-gov.dev/
 
 ## Architektur
 
