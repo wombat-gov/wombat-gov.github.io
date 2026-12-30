@@ -172,11 +172,11 @@
 }
 
 .wsc-status--ok {
-  color: #2ba36b;
+  color: color-mix(in srgb, #2ba36b 62%, var(--dl-ink));
 }
 
 .wsc-status--error {
-  color: #c94f4f;
+  color: color-mix(in srgb, #c94f4f 62%, var(--dl-ink));
 }
 
 .wsc-help {

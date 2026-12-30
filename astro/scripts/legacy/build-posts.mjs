@@ -167,7 +167,7 @@ fs.writeFileSync(path.join(OUT, 'staff.json'), JSON.stringify(staff, null, 2));
 const feedHtml = fs.readFileSync(path.join(SITE, 'feed.xml'), 'utf8');
 const feedOrder = new Map();
 for (const [index, match] of [...feedHtml.matchAll(/<entry\b[^>]*>[\s\S]*?<link[^>]*href=["']([^"']+)["']/g)].entries()) {
-  feedOrder.set(match[1].replace('https://www.wombat-gov.dev', ''), index);
+  feedOrder.set(match[1].replace('https://wombat-gov.dev', ''), index);
 }
 for (const post of posts) post.feedOrder = feedOrder.get(post.url) ?? 999;
 fs.writeFileSync(path.join(OUT, 'posts.json'), JSON.stringify(posts, null, 2));

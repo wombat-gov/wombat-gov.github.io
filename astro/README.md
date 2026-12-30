@@ -26,7 +26,9 @@ description, `<main>` text and body links.
 
 ```bash
 # regression gate (strict)
+npm run verify:routes  # durable 514-URL contract
 npm run verify:golden
+npm run verify:build   # feed + redirects
 
 # progress mode during a large change (allows known gaps)
 npm run verify:golden -- --allow-missing
@@ -89,19 +91,41 @@ npm install
 npm run dev        # http://localhost:4321
 npm run build      # -> astro/dist
 npm run check      # astro check (TypeScript strict)
+npm test           # Vitest unit suite
+npm run test:coverage
+npm run verify:routes  # durable 514-URL contract
 npm run verify:golden
+npm run verify:build   # feed + redirects
 npm run smoke      # needs a server, see below
 ```
 
 `npm run build` is self-contained: styles, data and assets are vendored under
 `src/styles`, `src/data` and `public/`.
 
-Smoke test:
+Smoke and accessibility tests:
 
 ```bash
 python3 -m http.server 4010 -d dist &
 BASE_URL=http://127.0.0.1:4010 npm run smoke
+cd .. && BASE_URL=http://127.0.0.1:4010 npm run test:a11y
 ```
+
+The accessibility gate uses axe-core (WCAG 2.1 A/AA) on representative pages,
+light/dark themes, desktop and mobile.
+
+From the repository root, Playwright Test covers Chromium, Firefox and WebKit:
+
+```bash
+npm run test:cross-browser
+npm run test:visual              # platform-specific baselines
+npm run test:visual:update       # regenerate baselines on the current OS
+```
+
+The Playwright config starts `tests/serve.mjs` automatically, so no separate
+server is needed for these runs. Baselines live under
+`tests/browser/__screenshots__/visual-<platform>/`; regenerate the Linux set with
+the `mcr.microsoft.com/playwright:v1.66.1-noble` container before changing
+snapshots.
 
 ## Architecture
 
@@ -125,11 +149,16 @@ astro/
 │  │  ├─ <lang>.json         named strings, scripts, metadata for that locale
 │  │  └─ template.<lang>.html  only when that locale's markup genuinely differs
 │  ├─ lib/nav.ts             localized href resolution + active state
+│  ├─ lib/language-switch.ts language menu + English fallback rules
 │  └─ styles/screen.scss     entry; imports src/styles/_sass (vendored)
+├─ tests/unit/               Vitest tests for lib, routes and data
+├─ vitest.config.ts          unit-test and coverage configuration
 └─ scripts/
    ├─ copy-public.mjs        relocates 404 directories to 404.html
    ├─ verify-golden.mjs      frozen-baseline regression gate
    ├─ verify-seo.mjs         OG/Twitter/canonical/JSON-LD completeness gate
+   ├─ verify-routes.mjs       durable legacy URL, redirect and page-shell contract
+   ├─ verify-build.mjs       Atom feed + redirect target contracts
    ├─ sync-golden-meta.mjs   title/description refresh after intentional SEO edits
    ├─ smoke.mjs              Playwright checks on all page families
    └─ legacy/                archived Jekyll migration tools (not run in CI)
@@ -216,8 +245,10 @@ npm ci                          # root: Antora + checks
 npm --prefix astro ci
 npm --prefix astro run build    # -> astro/dist
 npm --prefix astro run check
+npm --prefix astro run verify:routes
 npm --prefix astro run verify:golden
 npm --prefix astro run verify:seo
+npm --prefix astro run verify:build
 npx antora antora-playbook.yml  # -> _site/docs
 mkdir -p astro/dist/docs
 cp -R _site/docs/. astro/dist/docs/
@@ -225,10 +256,14 @@ cp -R _site/docs/. astro/dist/docs/
 ```
 
 `.github/workflows/deploy-pages.yml` does exactly this on every push to `main`.
+The canonical host is the apex domain `https://wombat-gov.dev` (see `CNAME`);
+canonical, Open Graph, JSON-LD, robots, sitemap, feed and installer URLs must
+not use `www`. `live-checks.yml` verifies this after deployment.
 The old `jekyll-gh-pages.yml` workflow was removed with the Jekyll tree; rollback
-is via git history / the pre-cleanup tag. `site-checks.yml` builds Astro,
-runs `astro check`, strict `verify:golden`, `verify:seo`, full link/HTML checks
-against `astro/dist`, and the Playwright smoke suite.
+is via git history / the pre-cleanup tag. `site-checks.yml` runs static and browser jobs in parallel. Static checks cover
+`astro check`, `verify:golden`, `verify:seo`, `verify:build`, link/HTML checks
+and Vitest coverage. Browser checks cover smoke, axe accessibility,
+cross-browser journeys and visual snapshots.
 
 Rules that matter:
 

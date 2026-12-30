@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.wombat-gov.dev/sitemap.xml
+Sitemap: https://wombat-gov.dev/sitemap.xml

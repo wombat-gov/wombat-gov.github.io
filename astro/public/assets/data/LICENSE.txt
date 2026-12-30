@@ -10,7 +10,7 @@ Attribution
 -----------
 Wombat Community, derived from the WOMBATpass dashboard and the Wombat framework control pack.
 Source: https://github.com/WAF2p/waf2p.github.io
-Methodology: https://www.wombat-gov.dev/cloud/methodology/
+Methodology: https://wombat-gov.dev/cloud/methodology/
 
 No warranty
 -----------

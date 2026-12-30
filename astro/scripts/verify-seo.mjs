@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const DIST = path.resolve(__dirname, '../dist');
 const PUBLIC = path.resolve(__dirname, '../public');
-const SITE = 'https://www.wombat-gov.dev';
+const SITE = 'https://wombat-gov.dev';
 const SKIP_DIRS = new Set([
   'docs', 'assets', 'images', 'css', 'js', 'badges', 'downloads', 'node_modules', '_astro',
 ]);
@@ -236,7 +236,7 @@ if (!fs.existsSync(robotsPath)) {
   if (/\{\{|\{%|\bpermalink:|\blayout:/.test(robots)) {
     problems.push('robots.txt contains unrendered Jekyll markup');
   }
-  if (!/^Sitemap:\s+https:\/\/www\.wombat-gov\.dev\/sitemap\.xml$/m.test(robots)) {
+  if (!/^Sitemap:\s+https:\/\/wombat-gov\.dev\/sitemap\.xml$/m.test(robots)) {
     problems.push('robots.txt has no absolute Sitemap directive');
   }
 }

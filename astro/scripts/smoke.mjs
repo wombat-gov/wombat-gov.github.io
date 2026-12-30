@@ -29,17 +29,17 @@ const routes = [
   ['/de/pillars/security/', 8], ['/press/', 8], ['/de/press/', 8],
   ['/legal/', 8], ['/de/legal/', 8], ['/impressum/', 8], ['/de/impressum/', 8],
   ['/404.html', 8], ['/de/404.html', 8], ['/advent/', 8], ['/de/advent/', 8],
-  ['/cloud/', 2], ['/de/cloud/aws/', 2], ['/cloud/coverage/', 2],
-  ['/compliance/nis2/', 2], ['/de/compliance/', 2],
-  ['/for/', 2], ['/de/for/', 2], ['/for/cisos/', 2], ['/de/for/finops/', 2],
-  ['/contributors/', 2], ['/de/contributors/ranks/', 2],
-  ['/trust/', 2], ['/de/trust/', 2], ['/swiss-market/', 2], ['/de/swiss-market/', 2],
-  ['/sovereignty/', 2], ['/de/sovereignty/', 2], ['/newsletter/', 2], ['/de/newsletter/', 2],
-  ['/brand/', 2], ['/de/brand/', 2],
-  ['/blog/', 2], ['/de/blog/', 2], ['/blog/category/cloud/', 2], ['/de/blog/category/cloud/', 2],
-  ['/category/cloud/', 0], ['/staff_members/sascha/', 2], ['/de/staff_members/sascha/', 2],
-  ['/cloud/2025/11/25/waf-a-new-approach/', 2], ['/cloud/2025/11/25/waf-ein-neuer-ansatz/', 2],
-  ['/wombat/', 2], ['/de/wombat/', 2], ['/wombatpass/scorecard/', 2], ['/de/wombatpass/scorecard/', 2],
+  ['/cloud/', 8], ['/de/cloud/aws/', 8], ['/cloud/coverage/', 8],
+  ['/compliance/nis2/', 8], ['/de/compliance/', 8],
+  ['/for/', 8], ['/de/for/', 8], ['/for/cisos/', 8], ['/de/for/finops/', 8],
+  ['/contributors/', 8], ['/de/contributors/ranks/', 8],
+  ['/trust/', 8], ['/de/trust/', 8], ['/swiss-market/', 8], ['/de/swiss-market/', 8],
+  ['/sovereignty/', 8], ['/de/sovereignty/', 8], ['/newsletter/', 8], ['/de/newsletter/', 8],
+  ['/brand/', 8], ['/de/brand/', 8],
+  ['/blog/', 8], ['/de/blog/', 8], ['/blog/category/cloud/', 8], ['/de/blog/category/cloud/', 8],
+  ['/category/cloud/', 8], ['/staff_members/sascha/', 8], ['/de/staff_members/sascha/', 8],
+  ['/cloud/2025/11/25/waf-a-new-approach/', 8], ['/cloud/2025/11/25/waf-ein-neuer-ansatz/', 8],
+  ['/wombat/', 8], ['/de/wombat/', 8], ['/wombatpass/scorecard/', 8], ['/de/wombatpass/scorecard/', 8],
 ];
 
 const results = [];
@@ -171,6 +171,28 @@ for (const [route, expectedLocales] of routes) {
   await page.click('#nav-toggle');
   check('mobile nav opens', await page.locator('body').evaluate((body) => body.classList.contains('nav-open') || getComputedStyle(document.querySelector('.nav')).display !== 'none'));
   await page.close();
+}
+
+// Language preference survives an English fallback and applies to the next
+// translated page (cloud/aws has no Polish translation; about does).
+{
+  const langContext = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  const page = await langContext.newPage();
+  await page.goto(BASE_URL + '/cloud/aws/', { waitUntil: 'domcontentloaded' });
+  if (await page.isVisible('#cookie-consent')) {
+    await page.click('[data-cookie-accept]');
+  }
+  await page.click('.lang-switch__trigger');
+  await page.click('[data-lang-option="pl"]');
+  await page.waitForLoadState('domcontentloaded');
+  check('untranslated page stays English', new URL(page.url()).pathname === '/cloud/aws/');
+  check('language preference stored', (await page.evaluate(() => localStorage.getItem('wombat-lang'))) === 'pl');
+
+  await page.goto(BASE_URL + '/about/', { waitUntil: 'domcontentloaded' });
+  await page.waitForURL('**/pl/about/');
+  check('translated page follows preference', new URL(page.url()).pathname === '/pl/about/');
+  check('translated page language is Polish', (await page.getAttribute('html', 'lang')) === 'pl');
+  await langContext.close();
 }
 
 await browser.close();

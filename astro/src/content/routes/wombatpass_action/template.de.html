@@ -55,7 +55,7 @@
     <div class="wfpa-grid dl-rise">
       <div class="wfpa-card">
         <h3 class="wfpa-card__title">@@I18N:h3.wfpa-card__title:text#1@@</h3>
-        <p class="wfpa-card__desc">@@I18N:p.wfpa-card__desc:text#1@@ <code>wafpass-core</code> @@I18N:p.wfpa-card__desc:text#2@@</p>
+        <p class="wfpa-card__desc">@@I18N:p.wfpa-card__desc:text#1@@ <code>wombat-core</code> @@I18N:p.wfpa-card__desc:text#2@@</p>
       </div>
       <div class="wfpa-card">
         <h3 class="wfpa-card__title">@@I18N:h3.wfpa-card__title:text#2@@</h3>
@@ -63,7 +63,7 @@
       </div>
       <div class="wfpa-card">
         <h3 class="wfpa-card__title">@@I18N:h3.wfpa-card__title:text#3@@</h3>
-        <p class="wfpa-card__desc">@@I18N:p.wfpa-card__desc:text#4@@ <code>wafpass-result.json</code> @@I18N:p.wfpa-card__desc:text#5@@ <code>POST /api/v1/runs</code> @@I18N:p.wfpa-card__desc:text#6@@</p>
+        <p class="wfpa-card__desc">@@I18N:p.wfpa-card__desc:text#4@@ <code>wombat-result.json</code> @@I18N:p.wfpa-card__desc:text#5@@ <code>POST /api/v1/runs</code> @@I18N:p.wfpa-card__desc:text#6@@</p>
       </div>
       <div class="wfpa-card">
         <h3 class="wfpa-card__title">@@I18N:h3.wfpa-card__title:text#4@@</h3>
@@ -105,13 +105,13 @@ on:
   pull_request:
 
 jobs:
-  wafpass:
+  wombat:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
 
       - name: Run WOMBATpass
-        uses: WAF2p/wafpass-action@v0.1.1
+        uses: wombat-gov/wombat-action@v0.1.1
         with:
           server_url: ${{ vars.WAFPASS_SERVER_URL }}
           api_key: ${{ secrets.WAFPASS_API_KEY }}
@@ -131,7 +131,7 @@ jobs:
           <span class="code-window__title">@@I18N:span.code-window__title:text#2@@</span>
         </div>
         <pre class="code-window__body"><code>      - name: Run WOMBATpass
-        uses: WAF2p/wafpass-action@v0.1.1
+        uses: wombat-gov/wombat-action@v0.1.1
         with:
           server_url: ${{ vars.WAFPASS_SERVER_URL }}
           api_key: ${{ secrets.WAFPASS_API_KEY }}

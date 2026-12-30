@@ -16,8 +16,8 @@
   date: "2026-10-28"
   changes:
     - type: breaking
-      text_en: "Rebrand: WAF++ is now Wombat, the software is WOMBATpass and the CLI command is wombat. New wombat logo, favicon and press assets; the site moves to www.wombat-gov.dev and the one-line installers to wombat-cli.dev"
-      text_de: "Rebranding: Aus WAF++ wird Wombat, die Software heißt WOMBATpass und das CLI-Kommando wombat. Neues Wombat-Logo, Favicon und Presse-Assets; die Website zieht auf www.wombat-gov.dev um, die One-Line-Installer auf wombat-cli.dev"
+      text_en: "Rebrand: WAF++ is now Wombat, the software is WOMBATpass and the CLI command is wombat. New wombat logo, favicon and press assets; the site moves to wombat-gov.dev and the one-line installers to wombat-cli.dev"
+      text_de: "Rebranding: Aus WAF++ wird Wombat, die Software heißt WOMBATpass und das CLI-Kommando wombat. Neues Wombat-Logo, Favicon und Presse-Assets; die Website zieht auf wombat-gov.dev um, die One-Line-Installer auf wombat-cli.dev"
     - type: improvement
       text_en: "New 404 page \"Lost in the underground\" with the wombat illustration, in all eight languages"
       text_de: "Neue 404-Seite „Im Untergrund verloren“ mit Wombat-Illustration, in allen acht Sprachen"
@@ -158,8 +158,8 @@
       text_en: "Press page redesigned — brand asset gallery with live previews, approved boilerplate copy, Do/Don't guidelines, press contact updated to page@waf2p.dev"
       text_de: "Presse-Seite neu gestaltet — Brand-Asset-Galerie mit Live-Vorschau, freigegebener Boilerplate-Text, Dos/Don'ts, Pressekontakt auf page@waf2p.dev aktualisiert"
     - type: improvement
-      text_en: "Brand guidelines updated: canonical URL changed to www.wombat-gov.dev"
-      text_de: "Brand-Richtlinien aktualisiert: Kanonische URL auf www.wombat-gov.dev geändert"
+      text_en: "Brand guidelines updated: canonical URL changed to wombat-gov.dev"
+      text_de: "Brand-Richtlinien aktualisiert: Kanonische URL auf wombat-gov.dev geändert"
     - type: new
       text_en: "Community pages added: Contributing, Code of Conduct, Use Cases, Press & Media, Changelog, Stay Updated (EN + DE)"
       text_de: "Community-Seiten hinzugefügt: Mitmachen, Verhaltenskodex, Anwendungsfälle, Presse & Medien, Changelog, Auf dem Laufenden (EN + DE)"

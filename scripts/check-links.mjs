@@ -24,6 +24,7 @@ const SITE = process.env.SITE_DIR
 const DOCS_BUILT = existsSync(path.join(SITE, 'docs'))
 const SKIP_PREFIXES = DOCS_BUILT ? [] : ['/docs/']
 const ALL = process.argv.includes('--all')
+const INCLUDE_DOCS = process.argv.includes('--docs')
 const OWNED_PREFIXES = [
   'cloud/', 'de/cloud/',
   'compliance/', 'de/compliance/',
@@ -80,7 +81,7 @@ if (!existsSync(SITE)) {
 
 const pages = walk(SITE).filter((file) => {
   const relative = path.relative(SITE, file).split(path.sep).join('/')
-  if (relative.startsWith('docs/')) return false
+  if (relative.startsWith('docs/') && !INCLUDE_DOCS) return false
   if (ALL) return true
   return OWNED_PREFIXES.some((prefix) => relative.startsWith(prefix)) ||
     relative === 'index.html' ||

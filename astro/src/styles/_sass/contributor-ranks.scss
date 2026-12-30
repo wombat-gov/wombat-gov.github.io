@@ -34,7 +34,7 @@
   align-items: center;
   padding: 3px 9px;
   border-radius: var(--dl-radius-pill);
-  color: var(--rank-color, var(--dl-accent));
+  color: color-mix(in srgb, var(--rank-color, var(--dl-accent)) 22%, var(--wf6-text, var(--dl-ink)));
   background: color-mix(in srgb, var(--rank-color, var(--dl-accent)) 13%, transparent);
   border: 1px solid color-mix(in srgb, var(--rank-color, var(--dl-accent)) 34%, transparent);
   font-family: var(--dl-font-mono);

@@ -23,7 +23,7 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '../..');
 const SITE = path.join(ROOT, '_site');
 const OUT = path.resolve(__dirname, '../tests/golden');
-const SITE_URL = 'https://www.wombat-gov.dev';
+const SITE_URL = 'https://wombat-gov.dev';
 
 const SKIP_DIRS = new Set([
   'docs', 'assets', 'images', 'css', 'js', 'badges', 'downloads',

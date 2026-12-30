@@ -26,6 +26,9 @@
   --wf6-muted: var(--dl-muted);
   --wf6-border: var(--dl-border);
   --wf6-accent: var(--dl-accent);
+  /* Accent for text on the page surface; 70% accent + running text stays
+     above 4.5:1 in both light and dark themes. */
+  --wf6-accent-text: color-mix(in srgb, var(--wf6-accent) 70%, var(--wf6-text));
   --wf6-gold: var(--dl-gold);
   --wf6-purple: var(--dl-purple);
   --wf6-ink: #0a0e1a;
@@ -102,6 +105,7 @@
 
 .wf6-section--dark .wf6-lead,
 .wf6-section--dark .wf6-value__desc,
+.wf6-section--dark .wf6-member__name,
 .wf6-section--dark .wf6-member__fact,
 .wf6-section--dark .wf6-member__role {
   color: rgba(255, 255, 255, 0.72);
@@ -243,7 +247,7 @@ a.wf6-arrow {
   font-family: var(--wf6-font-body);
   font-weight: 600;
   font-size: 1rem;
-  color: var(--wf6-accent);
+  color: var(--wf6-accent-text);
   text-decoration: none;
 }
 
@@ -712,7 +716,7 @@ code, pre { font-family: var(--wf6-font-mono); }
   font-size: var(--wf6-size-small);
 }
 
-.wf6-feature__meta strong { color: var(--wf6-accent); }
+.wf6-feature__meta strong { color: var(--wf6-accent-text); }
 
 @media (max-width: 860px) {
   .wf6-feature, .wf6-feature--reverse { grid-template-columns: 1fr; }
@@ -751,7 +755,7 @@ code, pre { font-family: var(--wf6-font-mono); }
   font-family: var(--wf6-font-body);
   font-weight: 500;
   font-size: 0.8125rem;
-  color: var(--wf6-accent);
+  color: var(--wf6-accent-text);
   margin-left: 10px;
 }
 
@@ -827,7 +831,7 @@ code, pre { font-family: var(--wf6-font-mono); }
   font-family: var(--wf6-font-body);
   font-weight: 700;
   font-size: 1rem;
-  color: var(--wf6-accent);
+  color: var(--wf6-accent-text);
   flex: none;
   width: 6ch;
   padding-top: 4px;
@@ -954,7 +958,7 @@ code, pre { font-family: var(--wf6-font-mono); }
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--wf6-accent);
+  color: var(--wf6-accent-text);
   margin-bottom: 12px;
 }
 
@@ -1286,11 +1290,12 @@ code, pre { font-family: var(--wf6-font-mono); }
 
 .wf6-cta__secondary a {
   color: var(--wf6-accent);
-  text-decoration: none;
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 .wf6-cta__secondary a:hover {
-  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
 
 /* ---------- frontpage / pil-page footer — flush dark continuation of the CTA band ---------- */

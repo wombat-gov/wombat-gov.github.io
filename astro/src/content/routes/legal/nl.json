@@ -61,7 +61,7 @@
     "ul.lgl-card__list:text#7": "Naamsvermelding vereist",
     "ul.lgl-card__list:text#8": "— je moet Wombat correct vermelden, naar de licentie linken en aangeven of er wijzigingen zijn aangebracht.",
     "div.lgl-highlight:text#1": "Voorbeeld:",
-    "div.lgl-highlight:text#2": "‘Gebaseerd op de Wombat-documentatie, CC BY 4.0 — www.wombat-gov.dev’",
+    "div.lgl-highlight:text#2": "‘Gebaseerd op de Wombat-documentatie, CC BY 4.0 — wombat-gov.dev’",
     "a.wf6-btn:attr-href#5": "https://creativecommons.org/licenses/by/4.0/",
     "a.wf6-btn:text#5": "Details van de CC BY 4.0-licentie bekijken",
     "h2.dl-heading:text#4": "Disclaimer &amp; bijdragen.",

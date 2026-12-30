@@ -25,7 +25,7 @@ const SITE = path.join(ROOT, '_site');
 const OUT = path.join(ASTRO, 'src');
 
 const LOCALES = ['en', 'de', 'fr', 'nl', 'es', 'it', 'pl', 'pt'];
-const SITE_URL = 'https://www.wombat-gov.dev';
+const SITE_URL = 'https://wombat-gov.dev';
 const SITE_TITLE = 'Wombat';
 const SITE_DESCRIPTION =
   'Wombat ist ein community-getriebenes, cloud-agnostisches Open-Source-Framework für Architektur, Security, Governance und Reifegradmodelle.';

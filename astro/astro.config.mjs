@@ -5,7 +5,7 @@ import { fileURLToPath } from 'node:url';
 const here = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig({
-  site: 'https://www.wombat-gov.dev',
+  site: 'https://wombat-gov.dev',
   output: 'static',
   trailingSlash: 'always',
   build: {

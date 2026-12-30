@@ -11,17 +11,26 @@
     "check:links": "node scripts/check-links.mjs --all",
     "check:html": "node scripts/check-html.mjs",
     "check:external": "node scripts/check-external-links.mjs",
-    "test:smoke": "node tests/site-smoke.mjs",
+    "test:a11y": "node tests/a11y.mjs",
     "astro:dev": "npm --prefix astro run dev",
     "astro:build": "npm --prefix astro run build",
     "astro:check": "npm --prefix astro run check",
+    "astro:test": "npm --prefix astro run test",
+    "astro:test:coverage": "npm --prefix astro run test:coverage",
     "astro:smoke": "npm --prefix astro run smoke",
     "verify:golden": "npm --prefix astro run verify:golden",
     "verify:seo": "npm --prefix astro run verify:seo",
     "docs:build": "npx antora generate antora-playbook.yml --fetch",
     "docs:build:local": "npx antora generate antora-playbook-local.yml --fetch",
     "docs:serve": "npx antora generate antora-playbook-local.yml && python3 -m http.server 8000 -d _site",
-    "site:build": "npm run astro:build && npm run docs:build:local && mkdir -p astro/dist/docs && cp -R _site/docs/. astro/dist/docs/"
+    "site:build": "npm run astro:build && npm run docs:build:local && mkdir -p astro/dist/docs && cp -R _site/docs/. astro/dist/docs/",
+    "astro:verify-build": "npm --prefix astro run verify:build",
+    "test:browser": "playwright test",
+    "test:cross-browser": "playwright test --project=chromium --project=firefox --project=webkit",
+    "test:visual": "playwright test --project=visual",
+    "test:visual:update": "playwright test --project=visual --update-snapshots",
+    "astro:verify-routes": "npm --prefix astro run verify:routes",
+    "verify:live": "node tests/live.mjs"
   },
   "keywords": [
     "waf",
@@ -38,10 +47,12 @@
     "@antora/site-generator": "^3.1.0",
     "@asciidoctor/tabs": "^1.0.0-beta.6",
     "@axe-core/playwright": "^4.14.0",
+    "@playwright/test": "1.66.1",
     "asciidoctor-kroki": "^0.18.1",
     "asciidoctor-treeview": "^1.0.1",
     "html-validate": "^11.17.0",
-    "lunr-languages": "^1.14.0"
+    "lunr-languages": "^1.14.0",
+    "playwright": "1.66.1"
   },
   "dependencies": {
     "@fontsource/league-spartan": "^5.3.0",
@@ -50,7 +61,6 @@
     "highlight.js": "^11.12.0",
     "js-yaml": "^5.5.0",
     "jszip": "^3.10.2",
-    "lucide": "^1.59.0",
-    "playwright": "^1.63.0"
+    "lucide": "^1.59.0"
   }
 }

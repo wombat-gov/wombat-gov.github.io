@@ -2434,7 +2434,7 @@
     "div.rfc-empty:text#18": "Nessun ADR sostituito.",
     "div.rfc-registry__body:text#1": "Registro delle decisioni leggibile dalle macchine",
     "div.rfc-registry__body:text#2": "Tutti gli RFC e gli ADR sono disponibili anche come singolo file YAML, utilizzabile da strumenti, script e sistemi a valle. Il registro include stati, categorie, repository, tag e link diretti a ogni voce.",
-    "a.wf6-btn:attr-href#5": "https://www.wombat-gov.dev/decisions/registry.yml",
+    "a.wf6-btn:attr-href#5": "https://wombat-gov.dev/decisions/registry.yml",
     "a.wf6-btn:text#5": "Scarica registry.yml",
     "h2.dl-heading:text#3": "Cosa richiede un RFC?",
     "p.dl-lead:text#3": "Non tutte le modifiche richiedono un RFC, solo quelle rilevanti. Usa la tabella qui sotto per decidere.",

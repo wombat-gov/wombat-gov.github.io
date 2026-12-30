@@ -25,3 +25,12 @@ scripts/__pycache__/
 # Local one-off helpers
 /.cleanup.sh
 /.replace_ga.py
+
+# Test coverage
+coverage/
+astro/coverage/
+
+# Playwright
+/test-results/
+/playwright-report/
+/blob-report/

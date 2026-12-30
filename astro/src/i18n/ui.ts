@@ -76,7 +76,7 @@ export const FRONT_PAGE_REFS = new Set([
 export const ASSET_VERSION = Date.now().toString(36);
 
 export const SITE = {
-  url: 'https://www.wombat-gov.dev',
+  url: 'https://wombat-gov.dev',
   title: 'Wombat',
   description:
     'Wombat ist ein community-getriebenes, cloud-agnostisches Open-Source-Framework für Architektur, Security, Governance und Reifegradmodelle.',

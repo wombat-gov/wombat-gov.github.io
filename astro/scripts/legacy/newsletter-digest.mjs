@@ -29,7 +29,7 @@ const DATA_DIR = path.join(ROOT, '_data')
 const ISSUES_DIR = path.join(ROOT, '_newsletters')
 const CONFIG_FILE = path.join(DATA_DIR, 'newsletter.yml')
 
-const SITE_URL = 'https://www.wombat-gov.dev'
+const SITE_URL = 'https://wombat-gov.dev'
 
 const opts = {
   dryRun: true,

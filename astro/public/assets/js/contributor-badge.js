@@ -53,8 +53,8 @@
 
     var label = contributor.badge_label;
     showSnippet(
-      '[![' + label + '](https://www.wombat-gov.dev' + contributor.badge + ')]' +
-      '(https://www.wombat-gov.dev/contributors/)'
+      '[![' + label + '](https://wombat-gov.dev' + contributor.badge + ')]' +
+      '(https://wombat-gov.dev/contributors/)'
     );
   }
 

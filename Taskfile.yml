@@ -36,6 +36,21 @@ tasks:
     cmds:
       - npm --prefix astro run check
 
+  astro:test:
+    desc: Run the Astro unit tests with coverage
+    cmds:
+      - npm --prefix astro run test:coverage
+
+  test:a11y:
+    desc: Run the axe accessibility gate against astro/dist
+    cmds:
+      - node tests/a11y.mjs
+
+  test:browser:
+    desc: Run cross-browser and visual Playwright tests
+    cmds:
+      - npx playwright test
+
   # Documentation
   docs:build:
     desc: Build Antora documentation from the remote framework branches

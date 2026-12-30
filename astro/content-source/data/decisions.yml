@@ -4,7 +4,7 @@ project:
   full_name: Wombat
   org: WAF2p
   repo: WAF2p/decisions
-  website: https://www.wombat-gov.dev/rfc/
+  website: https://wombat-gov.dev/rfc/
   generated_at: '2026-09-17'
   license: CC-BY-4.0
 status_lifecycle:

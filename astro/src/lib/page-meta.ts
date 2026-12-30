@@ -70,7 +70,7 @@ const ENTITIES: Record<string, string> = {
 };
 
 /** Single-pass decode: output is never re-scanned for another entity. */
-function decodeEntities(value: string): string {
+export function decodeEntities(value: string): string {
   return value.replace(/&(amp|lt|gt|quot|#0*39|#x27|nbsp);/gi, (entity, name: string) => {
     const key = name.toLowerCase().replace(/^#0+/, '#');
     return ENTITIES[key] ?? entity;

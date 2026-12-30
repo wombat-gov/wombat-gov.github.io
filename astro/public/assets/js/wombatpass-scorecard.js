@@ -530,8 +530,8 @@
     }
     window.setTimeout(function () { URL.revokeObjectURL(badgeUrl); }, 10000);
 
-    var md = '[![WOMBATpass ' + data.score + '/100](wombat-pass-badge.svg)](https://www.wombat-gov.dev/wombatpass/)';
-    var html = '<a href="https://www.wombat-gov.dev/wombatpass/"><img src="wombat-pass-badge.svg" alt="WOMBATpass ' + data.score + '/100"></a>';
+    var md = '[![WOMBATpass ' + data.score + '/100](wombat-pass-badge.svg)](https://wombat-gov.dev/wombatpass/)';
+    var html = '<a href="https://wombat-gov.dev/wombatpass/"><img src="wombat-pass-badge.svg" alt="WOMBATpass ' + data.score + '/100"></a>';
     if (els.md) els.md.textContent = md;
     if (els.html) els.html.textContent = html;
     if (els.png) els.png.disabled = false;

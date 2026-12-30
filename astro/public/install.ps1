@@ -1,9 +1,9 @@
 # WOMBATpass installer for Windows (PowerShell)
-# https://www.wombat-gov.dev/wombatpass-install/
+# https://wombat-gov.dev/wombatpass-install/
 #
 # Usage:
-#   irm https://www.wombat-gov.dev/install.ps1 | iex
-#   irm https://www.wombat-gov.dev/install.ps1 | iex -Version 1.2.0
+#   irm https://wombat-gov.dev/install.ps1 | iex
+#   irm https://wombat-gov.dev/install.ps1 | iex -Version 1.2.0
 
 #Requires -Version 5.1
 
