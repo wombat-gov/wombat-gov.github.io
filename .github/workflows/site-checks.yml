@@ -11,7 +11,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: site-checks
+  group: site-checks-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -137,3 +137,37 @@ jobs:
           path: test-results
           retention-days: 7
           if-no-files-found: ignore
+
+  docs-checks:
+    name: Antora docs build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: "npm"
+          cache-dependency-path: |
+            package-lock.json
+            astro/package-lock.json
+
+      - name: Setup Ruby for the Antora PDF extension
+        uses: ruby/setup-ruby@v1
+        with:
+          ruby-version: "3.2"
+
+      - name: Install asciidoctor-pdf
+        run: gem install asciidoctor-pdf -v '~> 2.3' --no-document
+
+      - name: Install root dependencies
+        run: npm ci
+
+      - name: Build Antora documentation
+        run: npx antora generate antora-playbook.yml --fetch
+
+      - name: Assert docs artifact
+        run: test -f _site/docs/index.html

@@ -113,7 +113,8 @@ docs/                            Antora docs submodule (do not edit casually)
 
 ## Deployment
 
-`live-checks.yml` runs after a successful Pages deploy and weekly. It checks the
+`site-checks.yml` also has an `Antora docs build` job so docs-tooling bumps are
+tested before deploy. `live-checks.yml` runs after a successful Pages deploy and weekly. It checks the
 apex canonical host, `www` redirect, robots, sitemap, feed, installers, docs and
 security.txt. The site is served from `https://wombat-gov.dev`; canonical URLs
 must never use `www`.

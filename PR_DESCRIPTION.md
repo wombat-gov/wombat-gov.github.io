@@ -74,7 +74,9 @@ The migration preserves all existing marketing URLs and content, adds German cov
 - `site-checks.yml` and `deploy-pages.yml` now run the unit suite; coverage thresholds cover `src/lib`, `src/routes` and `src/data`.
 - Added an axe-core accessibility gate for representative pages, light/dark themes, desktop and mobile.
 - Added Playwright Test coverage for Chromium, Firefox and WebKit core journeys.
-- Split site checks into parallel static and browser jobs with timeouts and failure artifacts.
+- Split site checks into parallel static, browser and Antora docs jobs with timeouts and failure artifacts.
+- Prevented Dependabot PRs from cancelling each other via a ref-scoped CI concurrency group.
+- Added Dependabot guards for TypeScript 7 and Asciidoctor Kroki 2 while their upstream peer ranges are incompatible.
 - Added weekly Dependabot updates for root, Astro and GitHub Actions dependencies.
 - Added visual snapshots for key pages, themes and viewports, with per-platform baselines.
 - Fixed WCAG AA contrast and focusability issues found by the gate on the home, team, community, Swiss-market and scorecard sections.
