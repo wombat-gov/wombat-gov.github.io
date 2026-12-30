@@ -260,7 +260,7 @@ The canonical host is the apex domain `https://wombat-gov.dev` (see `CNAME`);
 canonical, Open Graph, JSON-LD, robots, sitemap, feed and installer URLs must
 not use `www`. `live-checks.yml` verifies this after deployment.
 The old `jekyll-gh-pages.yml` workflow was removed with the Jekyll tree; rollback
-is via git history / the pre-cleanup tag. `site-checks.yml` runs static and browser jobs in parallel. Static checks cover
+is via git history / the pre-cleanup tag. `site-checks.yml` runs static, browser and Antora docs jobs in parallel. Static checks cover
 `astro check`, `verify:golden`, `verify:seo`, `verify:build`, link/HTML checks
 and Vitest coverage. Browser checks cover smoke, axe accessibility,
 cross-browser journeys and visual snapshots.

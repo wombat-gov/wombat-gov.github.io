@@ -10,6 +10,10 @@ updates:
       root-minor:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+    ignore:
+      # Antora 3.x uses Asciidoctor 2.2; kroki 2.x requires Asciidoctor 4.
+      - dependency-name: "asciidoctor-kroki"
+        versions: [">=2.0.0"]
 
   - package-ecosystem: npm
     directory: /astro
@@ -21,6 +25,10 @@ updates:
       astro-minor:
         patterns: ["*"]
         update-types: ["minor", "patch"]
+    ignore:
+      # Volar/@astrojs/check peer range is still typescript "<7".
+      - dependency-name: "typescript"
+        versions: [">=7.0.0"]
 
   - package-ecosystem: github-actions
     directory: /
@@ -28,3 +36,6 @@ updates:
       interval: weekly
       day: monday
     open-pull-requests-limit: 5
+    groups:
+      github-actions:
+        patterns: ["*"]
