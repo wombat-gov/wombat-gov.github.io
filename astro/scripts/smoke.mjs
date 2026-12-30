@@ -177,11 +177,25 @@ for (const [route, expectedLocales] of routes) {
 // translated page (cloud/aws has no Polish translation; about does).
 {
   const langContext = await browser.newContext({ viewport: { width: 1280, height: 900 } });
+  await langContext.addInitScript(() => {
+    try {
+      localStorage.setItem(
+        'wafpp-cookie-consent',
+        JSON.stringify({
+          necessary: true,
+          version: 1,
+          updated: new Date().toISOString(),
+          analytics: false,
+          functional: true,
+          marketing: false,
+        })
+      );
+    } catch {
+      /* ignore */
+    }
+  });
   const page = await langContext.newPage();
   await page.goto(BASE_URL + '/cloud/aws/', { waitUntil: 'domcontentloaded' });
-  if (await page.isVisible('#cookie-consent')) {
-    await page.click('[data-cookie-accept]');
-  }
   await page.click('.lang-switch__trigger');
   await page.click('[data-lang-option="pl"]');
   await page.waitForLoadState('domcontentloaded');
